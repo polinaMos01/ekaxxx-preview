@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css?v=20261223-8">
-  <link rel="stylesheet" href="css/main.css?v=20261224-14">
+  <link rel="stylesheet" href="css/main.css?v=20261224-15">
 </head>
 <body>
 
@@ -85,7 +85,7 @@
 
         <nav class="header-nav" aria-label="Основные категории">
           <a href="#catalog" class="header-nav__link is-active" data-nav-filter="all">Поиск</a>
-          <a href="#new-profiles" class="header-nav__link" data-nav-filter="new">Новенькие</a>
+          <a href="#catalog" class="header-nav__link" data-nav-filter="new">Новенькие</a>
           <a href="#catalog" class="header-nav__link" data-nav-filter="premium">Премиум</a>
           <a href="#catalog" class="header-nav__link" data-nav-filter="elite">Элитные</a>
           <a href="#catalog" class="header-nav__link" data-nav-filter="verified">Проверенные</a>
@@ -770,180 +770,21 @@
           <button type="button" class="btn-gradient" data-filter-reset>Сбросить все фильтры</button>
         </div>
 
-        <div class="section-more-wrap">
-          <button type="button" class="btn-outline" id="loadMoreBtn">Показать ещё анкеты</button>
-        </div>
-      </section>
-
-      <!-- ================= NEW PROFILES SECTION (Figma 1:4256) ================= -->
-      <section class="catalog-section" id="new-profiles">
-        <div class="catalog-section__head">
-          <h2 class="catalog-section__title">Новенькие</h2>
-          <div class="subcat-tabs">
-            <button type="button" class="subcat-tab is-active" data-subcat-tab="all">Девушки</button>
-            <button type="button" class="subcat-tab" data-subcat-tab="bdsm">BDSM</button>
-            <button type="button" class="subcat-tab" data-subcat-tab="massage">Массажистки</button>
-            <button type="button" class="subcat-tab" data-subcat-tab="duo">Подружки</button>
+                <nav class="catalog-pagination" aria-label="Навигация по страницам" data-pagination data-total-pages="19" data-current-page="1">
+          <button type="button" class="catalog-pagination__arrow" data-page-prev aria-label="Предыдущая страница" disabled>
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4.5L7 10L12.5 15.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="catalog-pagination__pages" data-pagination-pages>
+            <button type="button" class="catalog-pagination__num is-active" data-page="1" aria-current="page">1</button>
+            <button type="button" class="catalog-pagination__num" data-page="2">2</button>
+            <button type="button" class="catalog-pagination__num" data-page="3">3</button>
+            <span class="catalog-pagination__dots" aria-hidden="true">…</span>
+            <button type="button" class="catalog-pagination__num" data-page="19">19</button>
           </div>
-        </div>
-
-        <div class="cards-grid">
-          <article class="profile-card" data-subcat="all">
-            <a href="product.html" class="profile-card__media">
-              <img src="img/catalog/item-5.jpg" srcset="img/catalog/item-5@2x.jpg 2x" alt="Беатрис, 22" class="profile-card__img">
-              <div class="card-badges">
-                <span class="badge-pill badge-pill--verified">
-                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.8 8.8L9.8 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span>Фото проверено</span>
-                </span>
-              </div>
-              <button type="button" class="card-fav-btn" data-fav-id="9101" aria-label="В избранное">
-                <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 16.4C10 16.4 3.4 12.1 3.4 7.3C3.4 5.2 5 3.6 7 3.6C8.3 3.6 9.4 4.2 10 5.2C10.6 4.2 11.7 3.6 13 3.6C15 3.6 16.6 5.2 16.6 7.3C16.6 12.1 10 16.4 10 16.4Z" stroke="currentColor" stroke-width="1.7"/></svg>
-              </button>
-            </a>
-            <div class="profile-card__body">
-              <a href="product.html" class="profile-card__title-row"><span class="profile-card__name">Беатрис</span><span class="profile-card__age">, 22</span></a>
-              <span class="profile-card__cat">Элитные</span>
-              <div class="profile-card__loc"><span>Площадь 1905 года</span></div>
-              <div class="profile-card__rates">
-                <div class="profile-card__rate"><span class="profile-card__price">7 000 ₽</span><span class="profile-card__unit">1 час</span></div>
-                <div class="profile-card__rate"><span class="profile-card__price">36 000 ₽</span><span class="profile-card__unit">Ночь</span></div>
-              </div>
-            </div>
-          </article>
-
-          <article class="profile-card" data-subcat="massage">
-            <a href="product.html" class="profile-card__media">
-              <img src="img/catalog/item-6.jpg" srcset="img/catalog/item-6@2x.jpg 2x" alt="Аделина, 23" class="profile-card__img">
-              <div class="card-badges">
-                <span class="badge-pill badge-pill--verified">
-                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.8 8.8L9.8 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span>Фото проверено</span>
-                </span>
-                <span class="badge-pill badge-pill--video">
-                  <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3.5 2.5L9.5 6L3.5 9.5V2.5Z" fill="currentColor"/></svg>
-                  <span>Видео</span>
-                </span>
-              </div>
-              <button type="button" class="card-fav-btn" data-fav-id="9102" aria-label="В избранное">
-                <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 16.4C10 16.4 3.4 12.1 3.4 7.3C3.4 5.2 5 3.6 7 3.6C8.3 3.6 9.4 4.2 10 5.2C10.6 4.2 11.7 3.6 13 3.6C15 3.6 16.6 5.2 16.6 7.3C16.6 12.1 10 16.4 10 16.4Z" stroke="currentColor" stroke-width="1.7"/></svg>
-              </button>
-            </a>
-            <div class="profile-card__body">
-              <a href="product.html" class="profile-card__title-row"><span class="profile-card__name">Аделина SPA</span><span class="profile-card__age">, 23</span></a>
-              <span class="profile-card__cat">Массажистки</span>
-              <div class="profile-card__loc"><span>Геологическая</span></div>
-              <div class="profile-card__rates">
-                <div class="profile-card__rate"><span class="profile-card__price">4 000 ₽</span><span class="profile-card__unit">1 час</span></div>
-                <div class="profile-card__rate"><span class="profile-card__price">20 000 ₽</span><span class="profile-card__unit">Ночь</span></div>
-              </div>
-            </div>
-          </article>
-
-          <article class="profile-card" data-subcat="bdsm">
-            <a href="product.html" class="profile-card__media">
-              <img src="img/catalog/item-7.jpg" srcset="img/catalog/item-7@2x.jpg 2x" alt="Доминика, 28" class="profile-card__img">
-              <div class="card-badges">
-                <span class="badge-pill badge-pill--verified">
-                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.8 8.8L9.8 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span>Фото проверено</span>
-                </span>
-              </div>
-              <button type="button" class="card-fav-btn" data-fav-id="9103" aria-label="В избранное">
-                <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 16.4C10 16.4 3.4 12.1 3.4 7.3C3.4 5.2 5 3.6 7 3.6C8.3 3.6 9.4 4.2 10 5.2C10.6 4.2 11.7 3.6 13 3.6C15 3.6 16.6 5.2 16.6 7.3C16.6 12.1 10 16.4 10 16.4Z" stroke="currentColor" stroke-width="1.7"/></svg>
-              </button>
-            </a>
-            <div class="profile-card__body">
-              <a href="product.html" class="profile-card__title-row"><span class="profile-card__name">Доминика</span><span class="profile-card__age">, 28</span></a>
-              <span class="profile-card__cat">BDSM</span>
-              <div class="profile-card__loc"><span>Динамо</span></div>
-              <div class="profile-card__rates">
-                <div class="profile-card__rate"><span class="profile-card__price">8 000 ₽</span><span class="profile-card__unit">1 час</span></div>
-                <div class="profile-card__rate"><span class="profile-card__price">38 000 ₽</span><span class="profile-card__unit">Ночь</span></div>
-              </div>
-            </div>
-          </article>
-
-          <article class="profile-card" data-subcat="duo">
-            <a href="product.html" class="profile-card__media">
-              <img src="img/catalog/item-8.jpg" srcset="img/catalog/item-8@2x.jpg 2x" alt="Алиса и Мэнди, 21" class="profile-card__img">
-              <div class="card-badges">
-                <span class="badge-pill badge-pill--verified">
-                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.8 8.8L9.8 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span>Фото проверено</span>
-                </span>
-                <span class="badge-pill badge-pill--video">
-                  <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3.5 2.5L9.5 6L3.5 9.5V2.5Z" fill="currentColor"/></svg>
-                  <span>Видео</span>
-                </span>
-              </div>
-              <button type="button" class="card-fav-btn" data-fav-id="9104" aria-label="В избранное">
-                <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 16.4C10 16.4 3.4 12.1 3.4 7.3C3.4 5.2 5 3.6 7 3.6C8.3 3.6 9.4 4.2 10 5.2C10.6 4.2 11.7 3.6 13 3.6C15 3.6 16.6 5.2 16.6 7.3C16.6 12.1 10 16.4 10 16.4Z" stroke="currentColor" stroke-width="1.7"/></svg>
-              </button>
-            </a>
-            <div class="profile-card__body">
-              <a href="product.html" class="profile-card__title-row"><span class="profile-card__name">Алиса и Мэнди</span><span class="profile-card__age">, 21</span></a>
-              <span class="profile-card__cat">Подружки</span>
-              <div class="profile-card__loc"><span>Центр · ВИЗ</span></div>
-              <div class="profile-card__rates">
-                <div class="profile-card__rate"><span class="profile-card__price">9 500 ₽</span><span class="profile-card__unit">1 час</span></div>
-                <div class="profile-card__rate"><span class="profile-card__price">44 000 ₽</span><span class="profile-card__unit">Ночь</span></div>
-              </div>
-            </div>
-          </article>
-
-          <article class="profile-card" data-subcat="all">
-            <a href="product.html" class="profile-card__media">
-              <img src="img/catalog/item-1.jpg" srcset="img/catalog/item-1@2x.jpg 2x" alt="Ванесса, 20" class="profile-card__img">
-              <div class="card-badges">
-                <span class="badge-pill badge-pill--verified">
-                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.8 8.8L9.8 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span>Фото проверено</span>
-                </span>
-              </div>
-              <button type="button" class="card-fav-btn" data-fav-id="9105" aria-label="В избранное">
-                <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 16.4C10 16.4 3.4 12.1 3.4 7.3C3.4 5.2 5 3.6 7 3.6C8.3 3.6 9.4 4.2 10 5.2C10.6 4.2 11.7 3.6 13 3.6C15 3.6 16.6 5.2 16.6 7.3C16.6 12.1 10 16.4 10 16.4Z" stroke="currentColor" stroke-width="1.7"/></svg>
-              </button>
-            </a>
-            <div class="profile-card__body">
-              <a href="product.html" class="profile-card__title-row"><span class="profile-card__name">Ванесса</span><span class="profile-card__age">, 20</span></a>
-              <span class="profile-card__cat">Индивидуалки</span>
-              <div class="profile-card__loc"><span>Чкаловская</span></div>
-              <div class="profile-card__rates">
-                <div class="profile-card__rate"><span class="profile-card__price">5 000 ₽</span><span class="profile-card__unit">1 час</span></div>
-                <div class="profile-card__rate"><span class="profile-card__price">26 000 ₽</span><span class="profile-card__unit">Ночь</span></div>
-              </div>
-            </div>
-          </article>
-
-          <article class="profile-card" data-subcat="all">
-            <a href="product.html" class="profile-card__media">
-              <img src="img/catalog/item-2.jpg" srcset="img/catalog/item-2@2x.jpg 2x" alt="Стейси, 23" class="profile-card__img">
-              <div class="card-badges">
-                <span class="badge-pill badge-pill--verified">
-                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.8 8.8L9.8 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span>Фото проверено</span>
-                </span>
-                <span class="badge-pill badge-pill--video">
-                  <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3.5 2.5L9.5 6L3.5 9.5V2.5Z" fill="currentColor"/></svg>
-                  <span>Видео</span>
-                </span>
-              </div>
-              <button type="button" class="card-fav-btn" data-fav-id="9106" aria-label="В избранное">
-                <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 16.4C10 16.4 3.4 12.1 3.4 7.3C3.4 5.2 5 3.6 7 3.6C8.3 3.6 9.4 4.2 10 5.2C10.6 4.2 11.7 3.6 13 3.6C15 3.6 16.6 5.2 16.6 7.3C16.6 12.1 10 16.4 10 16.4Z" stroke="currentColor" stroke-width="1.7"/></svg>
-              </button>
-            </a>
-            <div class="profile-card__body">
-              <a href="product.html" class="profile-card__title-row"><span class="profile-card__name">Стейси</span><span class="profile-card__age">, 23</span></a>
-              <span class="profile-card__cat">Девушки</span>
-              <div class="profile-card__loc"><span>Ботаническая</span></div>
-              <div class="profile-card__rates">
-                <div class="profile-card__rate"><span class="profile-card__price">5 000 ₽</span><span class="profile-card__unit">1 час</span></div>
-                <div class="profile-card__rate"><span class="profile-card__price">24 000 ₽</span><span class="profile-card__unit">Ночь</span></div>
-              </div>
-            </div>
-          </article>
-        </div>
+          <button type="button" class="catalog-pagination__arrow" data-page-next aria-label="Следующая страница">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5L13 10L7.5 15.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </nav>
       </section>
 
       <!-- ================= REGIONAL SEO BLOCK (Yekaterinburg) ================= -->
@@ -1036,7 +877,7 @@
         <div class="footer-nav-col">
           <a href="#catalog">Поиск по фильтру</a>
           <a href="#top-profiles">ТОП анкеты</a>
-          <a href="#new-profiles">Новенькие</a>
+          <a href="#catalog" data-nav-filter="new">Новенькие</a>
           <a href="#catalog">Фото проверено</a>
           <a href="#catalog">Анкеты с видео</a>
           <a href="#catalog">Премиум</a>
@@ -1246,7 +1087,7 @@
     <div class="drawer__body">
       <div class="menu-drawer-list">
         <a href="home.html" data-drawer-close><span>Все анкеты Екатеринбурга</span><span>328</span></a>
-        <a href="#new-profiles" data-drawer-close><span>Новенькие</span><span>42</span></a>
+        <a href="#catalog" data-drawer-close data-nav-filter="new"><span>Новенькие</span><span>42</span></a>
         <a href="#top-profiles" data-drawer-close><span>ТОП и Элитные</span><span>36</span></a>
         <a href="#catalog" data-drawer-close data-quick-filter="verified"><span>Фото проверено</span><span>238</span></a>
         <a href="#catalog" data-drawer-close data-quick-filter="video"><span>С видео</span><span>84</span></a>

@@ -66,7 +66,58 @@
         showToast('Добавлено в избранное');
       }
       saveFavs(favs);
-      syncFavUI();
+      /* =========================================================================
+     9. CATALOG PAGINATION (demo interactive switcher)
+     ========================================================================= */
+  (function initPagination() {
+    const nav = qs('[data-pagination]');
+    if (!nav) return;
+    const pagesBox = qs('[data-pagination-pages]', nav);
+    const prevBtn = qs('[data-page-prev]', nav);
+    const nextBtn = qs('[data-page-next]', nav);
+    const total = Number(nav.getAttribute('data-total-pages') || 19);
+    let current = Number(nav.getAttribute('data-current-page') || 1);
+
+    function buildRange(cur, tot) {
+      if (tot <= 5) return Array.from({ length: tot }, (_, i) => i + 1);
+      if (cur <= 3) return [1, 2, 3, '…', tot];
+      if (cur >= tot - 2) return [1, '…', tot - 2, tot - 1, tot];
+      return [1, '…', cur - 1, cur, cur + 1, '…', tot];
+    }
+
+    function render(scroll) {
+      nav.setAttribute('data-current-page', String(current));
+      prevBtn.disabled = current <= 1;
+      nextBtn.disabled = current >= total;
+      const items = buildRange(current, total);
+      pagesBox.innerHTML = items.map((it) => {
+        if (it === '…') return '<span class="catalog-pagination__dots" aria-hidden="true">…</span>';
+        const active = it === current ? ' is-active" aria-current="page' : '';
+        return `<button type="button" class="catalog-pagination__num${active}" data-page="${it}">${it}</button>`;
+      }).join('');
+      if (scroll) {
+        const cat = qs('#catalog');
+        if (cat) cat.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast(`Страница ${current} из ${total}`);
+      }
+    }
+
+    nav.addEventListener('click', (e) => {
+      const num = e.target.closest('[data-page]');
+      if (num) {
+        const p = Number(num.getAttribute('data-page'));
+        if (p && p !== current) { current = p; render(true); }
+        return;
+      }
+      if (e.target.closest('[data-page-prev]') && current > 1) {
+        current -= 1; render(true);
+      } else if (e.target.closest('[data-page-next]') && current < total) {
+        current += 1; render(true);
+      }
+    });
+  })();
+
+  syncFavUI();
       favBtn.classList.remove('is-pop');
       void favBtn.offsetWidth;
       favBtn.classList.add('is-pop');
@@ -116,17 +167,22 @@
       bar.style.opacity = '0';
       return;
     }
-    const wrapRect = tabsWrap.getBoundingClientRect();
-    const tabRect = active.getBoundingClientRect();
-    const left = tabRect.left - wrapRect.left;
+    const left = active.offsetLeft;
+    const width = active.offsetWidth;
     if (instant) bar.style.transition = 'none';
     bar.style.opacity = '1';
-    bar.style.width = `${tabRect.width}px`;
+    bar.style.width = `${width}px`;
     bar.style.transform = `translateX(${left}px)`;
     if (instant) {
       void bar.offsetWidth;
       bar.style.transition = '';
     }
+  }
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      qsa('.auth-card').forEach((card) => positionAuthIndicator(card, true));
+    });
   }
 
   function switchAuthTab(container, tabName) {
@@ -1063,6 +1119,57 @@
     document.addEventListener('click', () => closeAll(null));
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeAll(null);
+    });
+  })();
+
+  /* =========================================================================
+     9. CATALOG PAGINATION (demo interactive switcher)
+     ========================================================================= */
+  (function initPagination() {
+    const nav = qs('[data-pagination]');
+    if (!nav) return;
+    const pagesBox = qs('[data-pagination-pages]', nav);
+    const prevBtn = qs('[data-page-prev]', nav);
+    const nextBtn = qs('[data-page-next]', nav);
+    const total = Number(nav.getAttribute('data-total-pages') || 19);
+    let current = Number(nav.getAttribute('data-current-page') || 1);
+
+    function buildRange(cur, tot) {
+      if (tot <= 5) return Array.from({ length: tot }, (_, i) => i + 1);
+      if (cur <= 3) return [1, 2, 3, '…', tot];
+      if (cur >= tot - 2) return [1, '…', tot - 2, tot - 1, tot];
+      return [1, '…', cur - 1, cur, cur + 1, '…', tot];
+    }
+
+    function render(scroll) {
+      nav.setAttribute('data-current-page', String(current));
+      prevBtn.disabled = current <= 1;
+      nextBtn.disabled = current >= total;
+      const items = buildRange(current, total);
+      pagesBox.innerHTML = items.map((it) => {
+        if (it === '…') return '<span class="catalog-pagination__dots" aria-hidden="true">…</span>';
+        const active = it === current ? ' is-active" aria-current="page' : '';
+        return `<button type="button" class="catalog-pagination__num${active}" data-page="${it}">${it}</button>`;
+      }).join('');
+      if (scroll) {
+        const cat = qs('#catalog');
+        if (cat) cat.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast(`Страница ${current} из ${total}`);
+      }
+    }
+
+    nav.addEventListener('click', (e) => {
+      const num = e.target.closest('[data-page]');
+      if (num) {
+        const p = Number(num.getAttribute('data-page'));
+        if (p && p !== current) { current = p; render(true); }
+        return;
+      }
+      if (e.target.closest('[data-page-prev]') && current > 1) {
+        current -= 1; render(true);
+      } else if (e.target.closest('[data-page-next]') && current < total) {
+        current += 1; render(true);
+      }
     });
   })();
 
