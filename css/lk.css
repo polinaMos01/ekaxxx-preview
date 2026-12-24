@@ -1835,3 +1835,27 @@ body.lk-body {
   flex-wrap: wrap;
   margin-top: 12px;
 }
+
+.lk-bl-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent-violet);
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--radius-xs);
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+.lk-bl-toggle:hover {
+  background: var(--accent-soft);
+}
+.lk-bl-toggle__chev {
+  color: currentColor;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+.lk-bl-toggle[aria-expanded="true"] .lk-bl-toggle__chev {
+  transform: rotate(180deg);
+}

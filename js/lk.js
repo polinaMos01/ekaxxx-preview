@@ -186,6 +186,7 @@
       const box = item && qs('.lk-bl-comments', item);
       if (!box) return;
       box.hidden = !box.hidden;
+      btn.setAttribute('aria-expanded', String(!box.hidden));
     });
   });
 
