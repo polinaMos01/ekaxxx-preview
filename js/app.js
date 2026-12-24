@@ -1122,6 +1122,78 @@
     });
   })();
 
+  /* =========================================================================
+     10. GLOBAL CUSTOM FORM VALIDATION (no ugly native browser popups)
+     ========================================================================= */
+  (function initCustomValidation() {
+    qsa('form').forEach((f) => { f.noValidate = true; });
+
+    function clearErr(field) {
+      field.classList.remove('is-invalid');
+      const cs = field.closest('.cselect');
+      if (cs) cs.classList.remove('is-invalid');
+      const wrap = field.closest('.form-field, .lk-check-inline, .lk-bl-comment-form') || field.parentElement;
+      if (!wrap) return;
+      const msg = qs('.field-err', wrap);
+      if (msg) msg.remove();
+    }
+
+    function errTextFor(field) {
+      const v = field.validity;
+      if (v.valueMissing) {
+        if (field.type === 'checkbox') return 'Отметьте это поле для продолжения';
+        return 'Заполните это поле';
+      }
+      if (v.typeMismatch && field.type === 'email') return 'Введите корректный E-mail';
+      if (v.rangeUnderflow) return `Минимальное значение: ${field.min}`;
+      if (v.rangeOverflow) return `Максимальное значение: ${field.max}`;
+      if (v.tooShort) return `Минимум ${field.minLength} символов`;
+      return 'Проверьте корректность значения';
+    }
+
+    function showErr(field) {
+      clearErr(field);
+      field.classList.add('is-invalid');
+      const cs = field.closest('.cselect');
+      if (cs) cs.classList.add('is-invalid');
+      const wrap = field.closest('.form-field, .lk-check-inline, .lk-bl-comment-form') || field.parentElement;
+      if (!wrap) return;
+      const el = document.createElement('div');
+      el.className = 'field-err';
+      el.textContent = errTextFor(field);
+      wrap.appendChild(el);
+    }
+
+    document.addEventListener('input', (e) => {
+      if (e.target.matches('input, textarea, select')) clearErr(e.target);
+    });
+    document.addEventListener('change', (e) => {
+      if (e.target.matches('input, textarea, select')) clearErr(e.target);
+    });
+
+    document.addEventListener('submit', (e) => {
+      const form = e.target;
+      if (!(form instanceof HTMLFormElement)) return;
+      form.noValidate = true;
+      const fields = qsa('input, textarea, select', form).filter((f) => !f.disabled && f.type !== 'hidden' && f.type !== 'submit' && f.type !== 'button');
+      let firstInvalid = null;
+      fields.forEach((f) => {
+        if (!f.checkValidity()) {
+          showErr(f);
+          if (!firstInvalid) firstInvalid = f;
+        } else {
+          clearErr(f);
+        }
+      });
+      if (firstInvalid) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        firstInvalid.focus({ preventScroll: false });
+        showToast('Заполните обязательные поля');
+      }
+    }, true);
+  })();
+
   syncFavUI();
   initCaptchas();
   qsa('.auth-card').forEach((card) => positionAuthIndicator(card, true));
