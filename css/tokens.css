@@ -1,0 +1,77 @@
+:root {
+  /* Fonts — airy rounded grotesk close in character to cumpot's Mulish, without copying it */
+  --font-display: 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Surfaces */
+  --bg-page: #ffffff;
+  --bg-subtle: #f7f6fc;
+  --bg-elevated: #f0edfa;
+  --bg-card: #ffffff;
+  --bg-footer: #14121d;
+  --bg-overlay: rgba(20, 18, 29, 0.52);
+  --bg-glass-dark: rgba(20, 18, 29, 0.64);
+
+  /* Typography colors (WCAG AA compliant) */
+  --text-primary: #1a1829;
+  --text-secondary: #645f7a;
+  --text-muted: #7a7490;
+  --text-on-accent: #ffffff;
+
+  /* Borders & dividers */
+  --border-subtle: #eeebf7;
+  --border-default: #ded8ee;
+  --border-strong: #c6bddf;
+  --border-dark: #2c283b;
+
+  /* Brand palette — Airy Cornflower -> Soft Lilac -> Petal Rose (shifted from cumpot) */
+  --accent-violet: #7c5ce6;
+  --accent-orchid: #a77bf3;
+  --accent-rose: #eb5ca8;
+  --accent-link: #7c5ce6;
+  --accent-stat: #8b6fe8;
+  --accent-soft: #f5f1ff;
+  --accent-border: #d9ccff;
+
+  --gradient-brand: linear-gradient(100deg, #6e8bff 0%, #a77bf3 48%, #f06bb4 100%);
+  --gradient-brand-hover: linear-gradient(100deg, #5b79f5 0%, #9665eb 48%, #e558a5 100%);
+  --gradient-header-wash: radial-gradient(65% 130% at 24% 100%, rgba(167, 123, 243, 0.08) 0%, rgba(110, 139, 255, 0.04) 45%, rgba(255, 255, 255, 0) 100%);
+
+  /* Semantic & messenger badges */
+  --color-verified: #10b981;
+  --color-verified-ink: #059669;
+  --color-verified-bg: rgba(255, 255, 255, 0.9);
+  --color-video-ink: #7c5ce6;
+  --color-video-bg: rgba(255, 255, 255, 0.9);
+  --color-top: #f59e0b;
+  --color-whatsapp: #25d366;
+  --color-telegram: #2aabee;
+  --gradient-max: linear-gradient(135deg, #2b8cff 0%, #6d4aff 52%, #a855f7 100%);
+
+  /* Layout & geometry */
+  --container-max: 1304px;
+  --container-pad: 20px;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* Shadows (soft, airy, non-garish) */
+  --shadow-xs: 0 1px 2px rgba(26, 24, 41, 0.05);
+  --shadow-sm: 0 4px 14px rgba(42, 34, 78, 0.06);
+  --shadow-md: 0 12px 32px rgba(42, 34, 78, 0.1);
+  --shadow-lg: 0 24px 56px rgba(20, 18, 29, 0.2);
+  --shadow-brand: 0 6px 18px rgba(139, 108, 246, 0.24);
+  --shadow-brand-glow: 0 12px 28px -4px rgba(139, 108, 246, 0.34);
+  --shadow-card-hover: 0 16px 32px -10px rgba(124, 92, 230, 0.16), 0 4px 12px rgba(26, 24, 41, 0.05);
+
+  /* Motion curves */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Mobile bar heights */
+  --mob-header-h: 58px;
+  --mob-tabbar-h: 64px;
+}

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мои анкеты — Личный кабинет EKAXXX Екатеринбург</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=20261224-3">
+  <link rel="stylesheet" href="css/main.css?v=20261224-14">
+  <link rel="stylesheet" href="css/lk.css?v=20261224-12">
+</head>
+<body class="lk-body">
+
+  <!-- ================= LK HEADER ================= -->
+  <header class="site-header">
+    <div class="container">
+      <div class="lk-header-bar">
+        <div class="lk-header-left">
+          <a href="home.html" class="brand-logo" aria-label="EKAXXX Екатеринбург">
+            <span>EKA<span class="brand-logo__accent">XXX</span></span>
+            <span class="brand-logo__age">18+</span>
+          </a>
+          <a href="home.html" class="lk-back-site">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M12.5 5L7.5 10L12.5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>На сайт</span>
+          </a>
+        </div>
+
+        <div class="lk-header-right">
+          <div class="lk-balance-pill">
+            <span>Баланс: <span class="lk-balance-pill__val">15 120 ₽</span></span>
+            <a href="lk-payment.html" class="lk-balance-pill__topup">Пополнить</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= LK MAIN LAYOUT ================= -->
+  <main class="lk-main">
+    <div class="container">
+      <!-- Mobile LK Drawer Trigger -->
+      <button type="button" class="lk-mob-bar" data-lk-drawer-open aria-label="Открыть меню личного кабинета">
+        <span class="lk-mob-bar__left">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.6"/><path d="M4 12.5H20M4 17.5H15.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          <span><span class="lk-mob-bar__label">Меню ЛК · </span>Мои анкеты</span>
+        </span>
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <div class="lk-layout">
+        <!-- Left Sidebar -->
+        <aside class="lk-sidebar" aria-label="Меню личного кабинета">
+          <div class="lk-user-card">
+            <div class="lk-user-avatar"><img src="img/catalog/item-1.jpg" alt="Аватар аккаунта"></div>
+            <div class="lk-user-meta">
+              <div class="lk-user-meta__label">Email / Логин</div>
+              <div class="lk-user-meta__email">ankety-xxx@mail.ru</div>
+              <div class="lk-user-meta__id">ID аккаунта: 24</div>
+            </div>
+          </div>
+
+          <nav class="lk-nav">
+            <a href="lk-profiles.html" class="lk-nav__item is-active"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7"/></svg><span>Мои анкеты</span></span><span class="lk-nav__badge">4</span></a>
+            <a href="lk-add.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.7"/><path d="M12 8.2V15.8M8.2 12H15.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Добавить анкету</span></span></a>
+            <a href="lk-payment.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3.2" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.7"/><path d="M3 10H21" stroke="currentColor" stroke-width="1.7"/><circle cx="16.8" cy="14.2" r="1.3" fill="currentColor"/></svg><span>Пополнить баланс</span></span></a>
+            <a href="lk-tariffs.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2L14.7 8.8L20.8 9.7L16.4 14L17.4 20.1L12 17.2L6.6 20.1L7.6 14L3.2 9.7L9.3 8.8L12 3.2Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>Тарифы</span></span></a>
+            <a href="lk-finance.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="12" width="4" height="8" rx="1.4" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.6"/><rect x="10" y="5" width="4" height="15" rx="1.4" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.6"/><rect x="16" y="9" width="4" height="11" rx="1.4" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.6"/></svg><span>Статистика пополнений</span></span></a>
+            <a href="lk-messages.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6.5C4 5.1 5.1 4 6.5 4H17.5C18.9 4 20 5.1 20 6.5V14C20 15.4 18.9 16.5 17.5 16.5H9.6L5 20V16.5C4.4 16.1 4 15.2 4 14V6.5Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 9.5H15.5M8.5 12.8H13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Сообщения</span></span><span class="lk-nav__badge">0/58</span></a>
+            <a href="lk-blacklist.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.7"/><path d="M6.4 17.6L17.6 6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Чёрный список</span></span><span class="lk-nav__badge">0/20</span></a>
+            <a href="lk-transfer.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity="0.16"/><path d="M5.5 9H18.5M15 5.5L18.5 9L15 12.5M18.5 15H5.5M9 11.5L5.5 15L9 18.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Перевод пользователю</span></span></a>
+            <a href="lk-settings.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.4" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.7"/><path d="M12 3.2V5.4M12 18.6V20.8M3.2 12H5.4M18.6 12H20.8M5.8 5.8L7.4 7.4M16.6 16.6L18.2 18.2M18.2 5.8L16.6 7.4M7.4 16.6L5.8 18.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Настройки</span></span></a>
+            <div class="lk-nav__sep"></div>
+            <a href="auth.html" class="lk-nav__item lk-nav__item--logout"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 6.5V5.2C14.5 4.2 13.7 3.5 12.7 3.5H5.8C4.8 3.5 4 4.2 4 5.2V18.8C4 19.8 4.8 20.5 5.8 20.5H12.7C13.7 20.5 14.5 19.8 14.5 18.8V17.5" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M10 12H20M16.8 8.8L20 12L16.8 15.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Выйти</span></span></a>
+          </nav>
+        </aside>
+
+        <!-- Right Page Content -->
+        <div class="lk-content">
+          
+<div class="lk-page-head">
+  <h1 class="lk-page-title">Мои анкеты</h1>
+  <a href="lk-add.html" class="btn-gradient" style="height: 42px; padding: 0 20px;">Добавить анкету</a>
+</div>
+
+<!-- 3 KPI Cards -->
+<section class="lk-kpi-grid" aria-label="Сводка по аккаунту">
+  <div class="lk-kpi-card">
+    <h3 class="lk-kpi-card__title">Статус анкет</h3>
+    <div class="lk-kpi-list">
+      <div class="lk-kpi-row"><span>Активны:</span><strong>1</strong></div>
+      <div class="lk-kpi-row"><span>В ТОП:</span><strong>1</strong></div>
+      <div class="lk-kpi-row"><span>Отключены:</span><strong>2</strong></div>
+      <div class="lk-kpi-row"><span>С подтверждёнными фото:</span><strong>1</strong></div>
+    </div>
+  </div>
+
+  <div class="lk-kpi-card">
+    <h3 class="lk-kpi-card__title">Просмотры</h3>
+    <div class="lk-kpi-list">
+      <div class="lk-kpi-row"><span>Сегодня:</span><strong>14</strong></div>
+      <div class="lk-kpi-row"><span>Вчера:</span><strong>29</strong></div>
+      <div class="lk-kpi-row"><span>За неделю:</span><strong>148</strong></div>
+      <div class="lk-kpi-row"><span>За месяц:</span><strong>512</strong></div>
+    </div>
+  </div>
+
+  <div class="lk-kpi-card">
+    <h3 class="lk-kpi-card__title">Расходы</h3>
+    <div class="lk-kpi-list">
+      <div class="lk-kpi-row"><span>В день:</span><strong>50 ₽</strong></div>
+      <div class="lk-kpi-row"><span>В неделю:</span><strong>350 ₽</strong></div>
+      <div class="lk-kpi-row"><span>В месяц:</span><strong>1 500 ₽</strong></div>
+      <div class="lk-kpi-row"><span>Средств до:</span><strong>22.10.2027 23:59</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- Rules & Tips (Collapsible) -->
+<details class="lk-notice-details">
+  <summary class="lk-notice-details__sum">
+    <span class="lk-notice-details__left">
+      <span class="lk-notice__ico">!</span>
+      <span>Правила размещения и поднятия в ТОП · Всего анкет: 4</span>
+    </span>
+    <svg class="lk-notice-details__chev" width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </summary>
+  <div class="lk-notice-details__body">
+    <ul>
+      <li>В ТОП можно поднимать только анкеты с подтверждёнными фото.</li>
+      <li>Анкеты проверяются модератором в течение суток.</li>
+      <li>Если ТОП-анкета была отправлена на модерацию, время действия ТОП продлевается автоматически.</li>
+      <li>Для перехода на страницу анкеты нажмите на её фотографию.</li>
+      <li>Запрещено дублировать анкеты с одними и теми же фотографиями.</li>
+      <li>Для смены аватарки на странице редактирования фото нажмите «Сделать главной».</li>
+    </ul>
+  </div>
+</details>
+
+<!-- Bulk Actions + Search + Sort -->
+<div class="lk-toolbar">
+  <div class="lk-toolbar__group">
+    <label class="lk-check-inline">
+      <input type="checkbox" id="lkSelectAll">
+      <span>Выбрать все анкеты</span>
+    </label>
+    <button type="button" class="btn-outline lk-btn-sm" data-lk-bulk>Включить анкеты</button>
+    <button type="button" class="btn-outline lk-btn-sm" data-lk-bulk>Поднять в ТОП</button>
+    <button type="button" class="btn-outline lk-btn-sm" data-lk-bulk>Отключить анкеты</button>
+  </div>
+  <div class="lk-toolbar__group">
+    <input type="search" id="lkSearchInput" class="lk-input-sm" placeholder="Поиск по имени, метро, тел.">
+    <select id="lkSortSelect" class="lk-select" aria-label="Сортировать по">
+      <option value="default">Сортировать: По умолчанию</option>
+      <option value="top">ТОП</option>
+      <option value="paid">Платные</option>
+      <option value="free">Бесплатные</option>
+      <option value="off">Отключённые</option>
+      <option value="verified">С подтверждёнными фото</option>
+      <option value="unverified">Без подтверждённых фото</option>
+    </select>
+  </div>
+</div>
+
+<!-- 4 Profile Management Cards -->
+<section class="lk-profiles-list">
+  <!-- Card 1: На модерации -->
+  <article class="lk-anketa" data-status="mod" data-verified="0" data-top="0" data-search="ева 25 площадь 1905 года +79122338173">
+    <div class="lk-anketa__media">
+      <a href="product.html"><img src="img/catalog/item-1.jpg" alt="Ева, 25"></a>
+      <input type="checkbox" class="lk-anketa__check" aria-label="Выбрать Ева">
+    </div>
+    <div class="lk-anketa__body">
+      <div class="lk-anketa__top">
+        <div>
+          <h3 class="lk-anketa__title">
+            <a href="product.html">Ева — 25</a>
+            <span class="lk-status-pill lk-status-pill--mod">На модерации</span>
+            <span class="lk-status-pill lk-status-pill--off">Выключена</span>
+          </h3>
+          <div class="lk-anketa__meta">
+            <span>м. Площадь 1905 года</span>
+            <span>от 6 000 ₽</span>
+            <span>+7 (912) 233-81-73</span>
+            <span>Отзывов: 0</span>
+          </div>
+        </div>
+        <div class="lk-anketa__tools">
+          <a href="lk-add.html" class="lk-tool-btn">Редактировать</a>
+          <button type="button" class="lk-tool-btn lk-tool-btn--danger" data-lk-remove=".lk-anketa">Удалить</button>
+        </div>
+      </div>
+      <div class="lk-anketa__actions">
+        <button type="button" class="btn-outline lk-btn-sm" data-lk-toggle data-on-text="Отзывы скрыты" data-off-text="Скрыть отзывы (500 ₽)" data-toast="Настройка отзывов обновлена">Скрыть отзывы (500 ₽)</button>
+      </div>
+    </div>
+  </article>
+
+  <!-- Card 2: Включена + Фото проверено + ТОП + Запланированные поднятия -->
+  <article class="lk-anketa" data-status="on" data-verified="1" data-top="1" data-search="кира 18 геологическая агентство +79221111111">
+    <div class="lk-anketa__media">
+      <a href="product.html"><img src="img/catalog/item-2.jpg" alt="Кира, 18"></a>
+      <input type="checkbox" class="lk-anketa__check" aria-label="Выбрать Кира">
+    </div>
+    <div class="lk-anketa__body">
+      <div class="lk-anketa__top">
+        <div>
+          <h3 class="lk-anketa__title">
+            <a href="product.html">Кира — 18</a>
+            <span class="lk-status-pill lk-status-pill--top">Агентство</span>
+            <span class="lk-status-pill lk-status-pill--active">✓ Фото проверено</span>
+            <span class="lk-status-pill lk-status-pill--active">Включена</span>
+          </h3>
+          <div class="lk-anketa__meta">
+            <span>м. Геологическая</span>
+            <span>от 5 000 ₽</span>
+            <span>+7 (922) 111-11-11</span>
+            <span>Отзывов: 0</span>
+          </div>
+        </div>
+        <div class="lk-anketa__tools">
+          <a href="lk-add.html" class="lk-tool-btn">Редактировать</a>
+          <button type="button" class="lk-tool-btn lk-tool-btn--danger" data-lk-remove=".lk-anketa">Удалить</button>
+        </div>
+      </div>
+
+      <div class="lk-anketa__stats">
+        <span>Просмотры: сегодня <strong>14</strong></span>
+        <span>вчера <strong>29</strong></span>
+        <span>неделя <strong>148</strong></span>
+        <span>месяц <strong>512</strong></span>
+      </div>
+
+      <div class="lk-anketa__actions">
+        <button type="button" class="btn-gradient lk-btn-sm" data-lk-toggle data-toast="Анкета поднята в ТОП (-250 ₽)">Обновить в ТОП (250 ₽)</button>
+        <button type="button" class="btn-outline lk-btn-sm" data-modal-open="topScheduleModal">Поднять в ТОП по времени</button>
+        <button type="button" class="btn-outline lk-btn-sm" data-modal-open="offScheduleModal">Отключить по времени</button>
+        <button type="button" class="btn-outline lk-btn-sm" data-lk-toggle data-on-text="Включить анкету" data-off-text="Отключить анкету">Отключить анкету</button>
+        <button type="button" class="btn-outline lk-btn-sm" data-lk-toggle data-on-text="Отзывы скрыты" data-off-text="Скрыть отзывы (500 ₽)">Скрыть отзывы (500 ₽)</button>
+      </div>
+
+      <div class="lk-top-schedule">
+        <div class="lk-top-schedule__row">
+          <strong>ТОП: до 24.12.2026 18:20 · Сейчас анкета находится в ТОП</strong>
+        </div>
+        <div class="lk-top-schedule__row" data-sched-row>
+          <span>Запланировано: <strong>25.12.2026 17:00</strong> — Анкета будет поднята в ТОП</span>
+          <button type="button" class="lk-tool-btn lk-tool-btn--danger" data-lk-remove="[data-sched-row]">Убрать</button>
+        </div>
+        <div class="lk-top-schedule__row" data-sched-row>
+          <span>Ежедневно в <strong>20:00</strong> — Анкета будет подниматься в ТОП каждый день</span>
+          <button type="button" class="lk-tool-btn lk-tool-btn--danger" data-lk-remove="[data-sched-row]">Убрать</button>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Card 3: Отключена + одобрена модератором -->
+  <article class="lk-anketa" data-status="off" data-verified="1" data-top="0" data-search="ника 23 чкаловская +79319636656">
+    <div class="lk-anketa__media">
+      <a href="product.html"><img src="img/catalog/item-3.jpg" alt="Ника, 23"></a>
+      <input type="checkbox" class="lk-anketa__check" aria-label="Выбрать Ника">
+    </div>
+    <div class="lk-anketa__body">
+      <div class="lk-anketa__top">
+        <div>
+          <h3 class="lk-anketa__title">
+            <a href="product.html">Ника — 23</a>
+            <span class="lk-status-pill lk-status-pill--off">Анкета отключена</span>
+          </h3>
+          <div class="lk-anketa__meta">
+            <span>м. Чкаловская</span>
+            <span>от 4 500 ₽</span>
+            <span>+7 (931) 963-66-56</span>
+            <span>Отзывов: 0</span>
+          </div>
+        </div>
+        <div class="lk-anketa__tools">
+          <a href="lk-add.html" class="lk-tool-btn">Редактировать</a>
+          <button type="button" class="lk-tool-btn lk-tool-btn--danger" data-lk-remove=".lk-anketa">Удалить</button>
+        </div>
+      </div>
+      <div class="lk-mod-comment"><strong>Комментарий модератора:</strong> Ваша анкета одобрена</div>
+      <div class="lk-anketa__actions">
+        <button type="button" class="btn-gradient lk-btn-sm" data-lk-toggle data-on-text="Отключить анкету" data-off-text="Включить анкету" data-toast="Анкета включена">Включить анкету</button>
+        <button type="button" class="btn-outline lk-btn-sm" data-lk-toggle data-on-text="Отзывы скрыты" data-off-text="Скрыть отзывы (500 ₽)">Скрыть отзывы (500 ₽)</button>
+      </div>
+    </div>
+  </article>
+
+  <!-- Card 4: Отключена + комментарий об ошибке проверки -->
+  <article class="lk-anketa" data-status="off" data-verified="0" data-top="0" data-search="лола 23 динамо +79956077491">
+    <div class="lk-anketa__media">
+      <a href="product.html"><img src="img/catalog/item-4.jpg" alt="Лола, 23"></a>
+      <input type="checkbox" class="lk-anketa__check" aria-label="Выбрать Лола">
+    </div>
+    <div class="lk-anketa__body">
+      <div class="lk-anketa__top">
+        <div>
+          <h3 class="lk-anketa__title">
+            <a href="product.html">Лола — 23</a>
+            <span class="lk-status-pill lk-status-pill--off">Анкета отключена</span>
+          </h3>
+          <div class="lk-anketa__meta">
+            <span>м. Динамо</span>
+            <span>от 5 500 ₽</span>
+            <span>+7 (995) 607-74-91</span>
+            <span>Отзывов: 0</span>
+          </div>
+        </div>
+        <div class="lk-anketa__tools">
+          <a href="lk-add.html" class="lk-tool-btn">Редактировать</a>
+          <button type="button" class="lk-tool-btn lk-tool-btn--danger" data-lk-remove=".lk-anketa">Удалить</button>
+        </div>
+      </div>
+      <div class="lk-mod-comment lk-mod-comment--reject"><strong>Комментарий модератора:</strong> Фигура на проверочной видеопроходке не соответствует фотографиям в анкете.</div>
+      <div class="lk-anketa__actions">
+        <a href="lk-add.html#secCheck" class="btn-gradient lk-btn-sm">Загрузить видеопроходку</a>
+        <button type="button" class="btn-outline lk-btn-sm" data-lk-toggle data-on-text="Отключить анкету" data-off-text="Включить анкету">Включить анкету</button>
+        <button type="button" class="btn-outline lk-btn-sm" data-lk-toggle data-on-text="Отзывы скрыты" data-off-text="Скрыть отзывы (500 ₽)">Скрыть отзывы (500 ₽)</button>
+      </div>
+    </div>
+  </article>
+</section>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= MOBILE BOTTOM APP TABBAR ================= -->
+  <nav class="mob-tabbar mob-tabbar--4" aria-label="Нижняя навигация">
+    <a href="home.html" class="mob-tabbar__item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="15.8" cy="11.5" r="4.2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8"/><path d="M18.9 14.7L21.2 17M3.5 7H10.5M3.5 12H8.8M3.5 17H9.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Поиск</span>
+    </a>
+    <a href="lk-profiles.html" class="mob-tabbar__item is-active">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7"/></svg>
+      <span>Анкеты</span>
+    </a>
+    <a href="lk-payment.html" class="mob-tabbar__item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3.2" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8"/><path d="M3 10H21" stroke="currentColor" stroke-width="1.8"/><circle cx="16.8" cy="14.2" r="1.3" fill="currentColor"/></svg>
+      <span>Баланс</span>
+    </a>
+    <button type="button" class="mob-tabbar__item" data-lk-drawer-open>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.6"/><path d="M4 12.5H20M4 17.5H15.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <span>Меню</span>
+    </button>
+  </nav>
+
+  
+<!-- Modal: Schedule TOP -->
+<div class="modal-backdrop" id="topScheduleModal" role="dialog" aria-modal="true" aria-label="Поднятие анкеты в ТОП по времени">
+  <div class="auth-card">
+    <button type="button" class="modal-close-btn" data-modal-close aria-label="Закрыть"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <h2 class="lk-card__title" style="padding-right: 36px;">Поднятие анкеты в ТОП</h2>
+    <form class="form-stack" data-demo-form data-success-msg="Расписание поднятия в ТОП сохранено!">
+      <div id="lkTopTimesList">
+        <div class="lk-form-grid">
+          <div class="form-field"><label class="form-label">Выберите дату</label><input type="date" class="form-input" value="2026-12-24" required></div>
+          <div class="form-field"><label class="form-label">Выберите время</label><input type="time" class="form-input" value="18:00" required></div>
+        </div>
+      </div>
+      <label class="lk-check-inline"><input type="checkbox"><span>Поднимать ежедневно в это время</span></label>
+      <button type="button" class="btn-outline lk-btn-sm" id="lkAddTopTime">+ Добавить ещё одно время</button>
+      <p style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.45;">Минимум 10 мин от текущего времени. Когда анкета поднимается в ТОП по времени, каждый раз списывается 250 ₽.</p>
+      <div class="form-status"></div>
+      <div class="lk-form-grid">
+        <button type="button" class="btn-outline" data-modal-close>Отменить</button>
+        <button type="submit" class="btn-gradient" style="height: 44px;">Сохранить</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal: Schedule OFF -->
+<div class="modal-backdrop" id="offScheduleModal" role="dialog" aria-modal="true" aria-label="Отключение анкеты по времени">
+  <div class="auth-card">
+    <button type="button" class="modal-close-btn" data-modal-close aria-label="Закрыть"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <h2 class="lk-card__title" style="padding-right: 36px;">Отключение анкеты по времени</h2>
+    <form class="form-stack" data-demo-form data-success-msg="Отключение по расписанию сохранено!">
+      <div class="lk-form-grid">
+        <div class="form-field"><label class="form-label">Выберите дату</label><input type="date" class="form-input" value="2026-12-24" required></div>
+        <div class="form-field"><label class="form-label">Выберите время</label><input type="time" class="form-input" value="23:30" required></div>
+      </div>
+      <label class="lk-check-inline"><input type="checkbox"><span>Отключать всегда</span></label>
+      <p style="font-size: 12.5px; color: var(--text-secondary);">Если поставить галочку «Отключать всегда», анкета будет выключаться каждый день в указанное время.</p>
+      <div class="form-status"></div>
+      <div class="lk-form-grid">
+        <button type="button" class="btn-outline" data-modal-close>Отменить</button>
+        <button type="submit" class="btn-gradient" style="height: 44px;">Сохранить</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+  
+  <!-- Mobile LK Slide-out Drawer -->
+  <div class="lk-drawer-backdrop" id="lkMenuBackdrop"></div>
+  <aside class="lk-drawer" id="lkMenuDrawer" aria-label="Меню личного кабинета">
+    <div class="lk-drawer__head">
+      <div class="brand-logo" style="font-size: 20px;"><span>EKA<span class="brand-logo__accent">XXX</span></span></div>
+      <button type="button" class="lk-drawer__close" data-lk-drawer-close aria-label="Закрыть меню">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="lk-user-card">
+      <div class="lk-user-avatar"><img src="img/catalog/item-1.jpg" alt="Аватар аккаунта"></div>
+      <div class="lk-user-meta">
+        <div class="lk-user-meta__label">Email / Логин</div>
+        <div class="lk-user-meta__email">ankety-xxx@mail.ru</div>
+        <div class="lk-user-meta__id">ID аккаунта: 24</div>
+      </div>
+    </div>
+    <nav class="lk-nav">
+      <a href="lk-profiles.html" class="lk-nav__item is-active"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7"/></svg><span>Мои анкеты</span></span><span class="lk-nav__badge">4</span></a>
+            <a href="lk-add.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.7"/><path d="M12 8.2V15.8M8.2 12H15.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Добавить анкету</span></span></a>
+            <a href="lk-payment.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3.2" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.7"/><path d="M3 10H21" stroke="currentColor" stroke-width="1.7"/><circle cx="16.8" cy="14.2" r="1.3" fill="currentColor"/></svg><span>Пополнить баланс</span></span></a>
+            <a href="lk-tariffs.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2L14.7 8.8L20.8 9.7L16.4 14L17.4 20.1L12 17.2L6.6 20.1L7.6 14L3.2 9.7L9.3 8.8L12 3.2Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>Тарифы</span></span></a>
+            <a href="lk-finance.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="12" width="4" height="8" rx="1.4" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.6"/><rect x="10" y="5" width="4" height="15" rx="1.4" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.6"/><rect x="16" y="9" width="4" height="11" rx="1.4" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.6"/></svg><span>Статистика пополнений</span></span></a>
+            <a href="lk-messages.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6.5C4 5.1 5.1 4 6.5 4H17.5C18.9 4 20 5.1 20 6.5V14C20 15.4 18.9 16.5 17.5 16.5H9.6L5 20V16.5C4.4 16.1 4 15.2 4 14V6.5Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 9.5H15.5M8.5 12.8H13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Сообщения</span></span><span class="lk-nav__badge">0/58</span></a>
+            <a href="lk-blacklist.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.7"/><path d="M6.4 17.6L17.6 6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Чёрный список</span></span><span class="lk-nav__badge">0/20</span></a>
+            <a href="lk-transfer.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity="0.16"/><path d="M5.5 9H18.5M15 5.5L18.5 9L15 12.5M18.5 15H5.5M9 11.5L5.5 15L9 18.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Перевод пользователю</span></span></a>
+            <a href="lk-settings.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.4" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.7"/><path d="M12 3.2V5.4M12 18.6V20.8M3.2 12H5.4M18.6 12H20.8M5.8 5.8L7.4 7.4M16.6 16.6L18.2 18.2M18.2 5.8L16.6 7.4M7.4 16.6L5.8 18.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Настройки</span></span></a>
+            <div class="lk-nav__sep"></div>
+            <a href="auth.html" class="lk-nav__item lk-nav__item--logout"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 6.5V5.2C14.5 4.2 13.7 3.5 12.7 3.5H5.8C4.8 3.5 4 4.2 4 5.2V18.8C4 19.8 4.8 20.5 5.8 20.5H12.7C13.7 20.5 14.5 19.8 14.5 18.8V17.5" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M10 12H20M16.8 8.8L20 12L16.8 15.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Выйти</span></span></a>
+    </nav>
+  </aside>
+
+  <script src="js/app.js?v=20261224-14"></script>
+  <script src="js/lk.js?v=20261224-6"></script>
+</body>
+</html>

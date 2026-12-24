@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вёрстка «EKAXXX» — Этапы 1 и 2 (Разводная страница)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=20261224-1">
+  <link rel="stylesheet" href="css/main.css?v=20261224-14">
+  <style>
+    .hub-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 48px 20px 80px;
+    }
+    .hub-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 36px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .hub-badge {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent-violet);
+    }
+    .hub-section {
+      margin-bottom: 42px;
+    }
+    .hub-section__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .hub-section__title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .hub-section__sub {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .hub-card {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 20px 22px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-default);
+      background: var(--bg-card);
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.16s ease;
+    }
+    .hub-card:hover {
+      border-color: var(--accent-orchid);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-2px);
+    }
+    .hub-card--accent {
+      border-color: rgba(167, 123, 243, 0.35);
+      background: linear-gradient(180deg, rgba(110, 139, 255, 0.04) 0%, #FFFFFF 100%);
+    }
+    .hub-card__tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-orchid);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .hub-card__title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .hub-card__desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .hub-card__file {
+      margin-top: auto;
+      padding-top: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-violet);
+    }
+    .hub-notes {
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+    }
+    .hub-notes h2 {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .hub-notes ul {
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <main class="hub-wrap">
+    <div class="hub-head">
+      <div>
+        <div class="brand-logo" style="font-size: 30px; margin-bottom: 6px;">
+          <span>EKA<span class="brand-logo__accent">XXX</span></span>
+          <span class="brand-logo__age">18+</span>
+        </div>
+        <p style="color: var(--text-secondary); font-size: 15px;">Адаптивная HTML/CSS/JS-вёрстка под DLE (Екатеринбург) — Публичный сайт + Личный кабинет</p>
+      </div>
+      <span class="hub-badge">Этап 1 + Этап 2 · Десктоп и Мобильный</span>
+    </div>
+
+    <section class="hub-section" aria-label="Этап 1 — Публичные страницы">
+      <div class="hub-section__head">
+        <h1 class="hub-section__title">Этап 1 · Публичная часть сайта</h1>
+        <span class="hub-section__sub">5 экранов · Главная, Анкета, Авторизация</span>
+      </div>
+      <div class="hub-grid">
+        <a href="home.html" class="hub-card">
+          <span class="hub-card__tag">01 · main.tpl + shortstory.tpl</span>
+          <span class="hub-card__title">Главная и каталог</span>
+          <p class="hub-card__desc">Шапка с Избранным и поиском, десктопный пилл-фильтр и сортировка со счётчиком анкет, мобильная выезжающая шторка фильтра, нижний app-таббар и карточки с бейджами «Фото проверено» + «Видео».</p>
+          <span class="hub-card__file">Открыть home.html →</span>
+        </a>
+
+        <a href="product.html" class="hub-card">
+          <span class="hub-card__tag">02 · fullstory.tpl</span>
+          <span class="hub-card__title">Страница анкеты</span>
+          <p class="hub-card__desc">Галерея 4 фото + лайтбокс, карточки статов и цен, статус «Звонки и мессенджеры», раскрытие номера, кнопки WhatsApp / Telegram / MAX, вывод @логина Telegram, услуги, матрица тарифов День/Ночь и отзывы.</p>
+          <span class="hub-card__file">Открыть product.html →</span>
+        </a>
+
+        <a href="product.html?demo=1" class="hub-card">
+          <span class="hub-card__tag">02b · Демо режимов связи</span>
+          <span class="hub-card__title">Анкета: 3 статуса связи</span>
+          <p class="hub-card__desc">Режим предпросмотра для заказчика и DLE-разработчика с переключателем «Звонки и мессенджеры / Только звонки / Только мессенджеры» (скрыт от обычных гостей).</p>
+          <span class="hub-card__file">Открыть product.html?demo=1 →</span>
+        </a>
+
+        <a href="auth.html" class="hub-card">
+          <span class="hub-card__tag">03 · login.tpl + register.tpl</span>
+          <span class="hub-card__title">Вход — Рекламодатель</span>
+          <p class="hub-card__desc">Вкладка авторизации с Email, паролем, восстановлением пароля и капчей (без входа через Telegram и без входа по коду).</p>
+          <span class="hub-card__file">Открыть auth.html (Вход) →</span>
+        </a>
+
+        <a href="auth.html?tab=register" class="hub-card">
+          <span class="hub-card__tag">04 · register.tpl</span>
+          <span class="hub-card__title">Регистрация с капчей</span>
+          <p class="hub-card__desc">Упрощённая регистрация только для рекламодателей (без никнейма и без выбора типа пользователя) + проверка кода с картинки.</p>
+          <span class="hub-card__file">Открыть auth.html?tab=register →</span>
+        </a>
+
+        <a href="favorites.html" class="hub-card">
+          <span class="hub-card__tag">05 · favorites.tpl</span>
+          <span class="hub-card__title">Избранное (с пустым состоянием)</span>
+          <p class="hub-card__desc">Отдельная страница сохранённых анкет: удаление по сердечку, «Очистить избранное» и красивый экран пустого состояния.</p>
+          <span class="hub-card__file">Открыть favorites.html →</span>
+        </a>
+
+        <a href="home.html?age=1" class="hub-card">
+          <span class="hub-card__tag">05 · Поп-ап 18+</span>
+          <span class="hub-card__title">Подтверждение возраста (Да / Нет)</span>
+          <p class="hub-card__desc">Всплывающая плашка 18+ с размытием фона, кнопками «Да, мне есть 18» и «Нет, выйти» и сохранением выбора в браузере.</p>
+          <span class="hub-card__file">Открыть поп-ап 18+ →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="hub-section" aria-label="Этап 2 — Личный кабинет рекламодателя">
+      <div class="hub-section__head">
+        <h2 class="hub-section__title">Этап 2 · Личный кабинет рекламодателя</h2>
+        <span class="hub-section__sub">9 экранов · Все разделы ЛК в стиле EKAXXX</span>
+      </div>
+      <div class="hub-grid">
+        <a href="lk-profiles.html" class="hub-card hub-card--accent">
+          <span class="hub-card__tag">ЛК 01 · /panel/</span>
+          <span class="hub-card__title">Мои анкеты</span>
+          <p class="hub-card__desc">3 KPI-карточки, правила размещения, массовые действия, поиск/сортировка, 4 состояния анкет (Активна, Скрыта, На проверке, В ТОПе) и модалки расписаний ТОП / OFF.</p>
+          <span class="hub-card__file">Открыть lk-profiles.html →</span>
+        </a>
+
+        <a href="lk-add.html" class="hub-card hub-card--accent">
+          <span class="hub-card__tag">ЛК 02 · /panel/add/</span>
+          <span class="hub-card__title">Добавить / Редактировать анкету</span>
+          <p class="hub-card__desc">Все разделы анкеты: категории, 9 станций метро и 12 районов Екатеринбурга, параметры, контакты (телефон, режим связи, Telegram, WA, MAX с QR-инструкцией, VK), прайс, все 5 групп услуг с доплатами, теги (до 4), фото, проверочное видео и карта.</p>
+          <span class="hub-card__file">Открыть lk-add.html →</span>
+        </a>
+
+        <a href="lk-payment.html" class="hub-card hub-card--accent">
+          <span class="hub-card__tag">ЛК 03 · /panel/payment/</span>
+          <span class="hub-card__title">Пополнение счёта</span>
+          <p class="hub-card__desc">Freekassa СБП (+5%), ручное пополнение через Платона (@Platon_wmz, ID 24), Skydigital (СБП) и полная инструкция по работе с WebMoney (инструкция по Telegram-крипте убрана).</p>
+          <span class="hub-card__file">Открыть lk-payment.html →</span>
+        </a>
+
+        <a href="lk-tariffs.html" class="hub-card">
+          <span class="hub-card__tag">ЛК 04 · /panel/tariffs/</span>
+          <span class="hub-card__title">Тарифы и правила показа</span>
+          <p class="hub-card__desc">Стоимость суточного показа (50 ₽/сут), поднятия в ТОП (250 ₽), скрытия отзывов (500 ₽), порядок сортировки анкет в каталоге и правила размещения.</p>
+          <span class="hub-card__file">Открыть lk-tariffs.html →</span>
+        </a>
+
+        <a href="lk-finance.html" class="hub-card">
+          <span class="hub-card__tag">ЛК 05 · /panel/finance/</span>
+          <span class="hub-card__title">Финансовая статистика</span>
+          <p class="hub-card__desc">Вкладки «Поступления» и «Списания», фильтр по дате, сводка операций и адаптивные таблицы истории транзакций.</p>
+          <span class="hub-card__file">Открыть lk-finance.html →</span>
+        </a>
+
+        <a href="lk-messages.html" class="hub-card">
+          <span class="hub-card__tag">ЛК 06 · /panel/messages/</span>
+          <span class="hub-card__title">Сообщения</span>
+          <p class="hub-card__desc">Входящие уведомления модерации и поддержки, удаление сообщений и модальное окно «Написать сообщение».</p>
+          <span class="hub-card__file">Открыть lk-messages.html →</span>
+        </a>
+
+        <a href="lk-blacklist.html" class="hub-card">
+          <span class="hub-card__tag">ЛК 07 · /panel/blacklist/</span>
+          <span class="hub-card__title">Чёрный список</span>
+          <p class="hub-card__desc">Живой поиск по номеру телефона, счётчик записей, карточки нарушителей с описанием и модалка «Добавить номер в ЧС».</p>
+          <span class="hub-card__file">Открыть lk-blacklist.html →</span>
+        </a>
+
+        <a href="lk-transfer.html" class="hub-card">
+          <span class="hub-card__tag">ЛК 08 · /panel/transfer/</span>
+          <span class="hub-card__title">Перевод пользователю</span>
+          <p class="hub-card__desc">Мгновенный перевод баланса другому рекламодателю по ID (0% комиссия), отображение своего ID и валидация суммы.</p>
+          <span class="hub-card__file">Открыть lk-transfer.html →</span>
+        </a>
+
+        <a href="lk-settings.html" class="hub-card">
+          <span class="hub-card__tag">ЛК 09 · /panel/settings/</span>
+          <span class="hub-card__title">Настройка аккаунта</span>
+          <p class="hub-card__desc">Аватар, Email, ник для чёрного списка, смена пароля, тумблер уведомлений о низком балансе и зона удаления аккаунта.</p>
+          <span class="hub-card__file">Открыть lk-settings.html →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="hub-notes">
+      <h2>Что учтено для DLE-программиста</h2>
+      <ul>
+        <li>• Чистый HTML5 + CSS-переменные (<code>css/tokens.css</code>, <code>css/main.css?v=20261224-14

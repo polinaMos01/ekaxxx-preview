@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход и регистрация рекламодателя — EKAXXX Екатеринбург</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=20261223-8">
+  <link rel="stylesheet" href="css/main.css?v=20261224-14">
+</head>
+<body style="background: var(--bg-subtle);">
+
+  <!-- Compact Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-bottom" style="display: flex; min-height: 64px;">
+        <a href="home.html" class="brand-logo">
+          <span>EKA<span class="brand-logo__accent">XXX</span></span>
+          <span class="brand-logo__age">18+</span>
+        </a>
+        <a href="home.html" class="btn-outline" style="height: 38px; padding: 0 16px;">← На главную</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main" style="min-height: calc(100vh - 180px); display: flex; align-items: center;">
+    <div class="container">
+      <div class="auth-card auth-card--standalone">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab is-active" data-auth-tab="login">Вход</button>
+          <button type="button" class="auth-tab" data-auth-tab="register">Регистрация</button>
+        </div>
+
+        <!-- LOGIN (No Telegram login, No code login, + Captcha) -->
+        <div class="auth-pane is-active" data-auth-pane="login">
+          <form class="form-stack" data-demo-form data-success-msg="Вход выполнен. Переход в личный кабинет...">
+            <div class="form-field">
+              <label class="form-label" for="pageLoginEmail">Email</label>
+              <input class="form-input" id="pageLoginEmail" name="login_name" type="email" placeholder="Введите ваш Email" required>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="pageLoginPwd">Пароль</label>
+              <div class="input-wrap">
+                <input class="form-input" id="pageLoginPwd" name="login_password" type="password" placeholder="Пароль" required>
+                <button type="button" class="pwd-toggle" data-pwd-toggle aria-label="Показать пароль">
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M2.2 10C3.8 6.4 6.7 4.5 10 4.5C13.3 4.5 16.2 6.4 17.8 10C16.2 13.6 13.3 15.5 10 15.5C6.7 15.5 3.8 13.6 2.2 10Z" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2.4" stroke="currentColor" stroke-width="1.5"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <button type="button" class="auth-link" data-auth-tab="forgot">Забыли пароль?</button>
+
+            <div class="captcha-box" data-captcha>
+              <span class="form-label">Проверка безопасности (капча)</span>
+              <div class="captcha-box__row">
+                <div class="captcha-code-plate" data-captcha-code>8M4T2</div>
+                <button type="button" class="captcha-refresh" data-captcha-refresh title="Обновить код">
+                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M16 10A6 6 0 1 1 14.2 5.7M16 4V6.8H13.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <input type="text" class="captcha-input" name="sec_code" data-captcha-input placeholder="Код с картинки" required>
+              </div>
+            </div>
+
+            <div class="form-status"></div>
+
+            <button type="submit" class="btn-gradient auth-submit">Войти</button>
+
+            <div class="auth-switch-foot">
+              Нет аккаунта?
+              <button type="button" data-auth-tab="register">Регистрация</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- REGISTER (Advertisers only: NO Nickname, NO User/Advertiser toggle, NO Telegram/code, + Captcha) -->
+        <div class="auth-pane" data-auth-pane="register">
+          <form class="form-stack" data-demo-form data-success-msg="Кабинет рекламодателя зарегистрирован!">
+            <div class="form-field">
+              <label class="form-label" for="pageRegEmail">Email</label>
+              <input class="form-input" id="pageRegEmail" name="email" type="email" placeholder="Введите ваш Email" required>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="pageRegPwd1">Пароль для входа</label>
+              <div class="input-wrap">
+                <input class="form-input" id="pageRegPwd1" name="password1" type="password" placeholder="Придумайте пароль" minlength="6" required>
+                <button type="button" class="pwd-toggle" data-pwd-toggle aria-label="Показать пароль">
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M2.2 10C3.8 6.4 6.7 4.5 10 4.5C13.3 4.5 16.2 6.4 17.8 10C16.2 13.6 13.3 15.5 10 15.5C6.7 15.5 3.8 13.6 2.2 10Z" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2.4" stroke="currentColor" stroke-width="1.5"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="pageRegPwd2">Повторите пароль</label>
+              <input class="form-input" id="pageRegPwd2" name="password2" type="password" placeholder="Повторите ваш пароль" minlength="6" required>
+            </div>
+
+            <div class="captcha-box" data-captcha>
+              <span class="form-label">Введите код с картинки</span>
+              <div class="captcha-box__row">
+                <div class="captcha-code-plate" data-captcha-code>3W7K5</div>
+                <button type="button" class="captcha-refresh" data-captcha-refresh title="Обновить код">
+                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M16 10A6 6 0 1 1 14.2 5.7M16 4V6.8H13.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <input type="text" class="captcha-input" name="sec_code" data-captcha-input placeholder="Код капчи" required>
+              </div>
+            </div>
+
+            <label class="consent-check"><input type="checkbox" name="rules_agree" required><span>Мне исполнилось 18 лет, я принимаю <a href="#!" target="_blank" rel="noopener noreferrer">правила размещения</a> и <a href="#!" target="_blank" rel="noopener noreferrer">политику конфиденциальности</a></span></label>
+          <div class="form-status"></div>
+
+            <button type="submit" class="btn-gradient auth-submit">Зарегистрироваться по Email</button>
+
+            <div class="auth-switch-foot">
+              Уже есть аккаунт?
+              <button type="button" data-auth-tab="login">Войти на сайт</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- FORGOT PASSWORD -->
+        <div class="auth-pane" data-auth-pane="forgot">
+          <p class="auth-subtitle">Укажите Email вашего кабинета — мы отправим ссылку для восстановления</p>
+          <form class="form-stack" data-demo-form data-success-msg="Письмо со ссылкой отправлено на указанный Email.">
+            <div class="form-field">
+              <label class="form-label" for="pageForgotEmail">Email</label>
+              <input class="form-input" id="pageForgotEmail" name="email" type="email" placeholder="Введите ваш Email" required>
+            </div>
+
+            <div class="captcha-box" data-captcha>
+              <span class="form-label">Введите код с картинки</span>
+              <div class="captcha-box__row">
+                <div class="captcha-code-plate" data-captcha-code>2P9F4</div>
+                <button type="button" class="captcha-refresh" data-captcha-refresh title="Обновить код">
+                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M16 10A6 6 0 1 1 14.2 5.7M16 4V6.8H13.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <input type="text" class="captcha-input" name="sec_code" data-captcha-input placeholder="Код капчи" required>
+              </div>
+            </div>
+
+            <div class="form-status"></div>
+
+            <button type="submit" class="btn-gradient auth-submit">Восстановить пароль</button>
+
+            <div class="auth-switch-foot">
+              <button type="button" data-auth-tab="login">← Вернуться ко входу</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/app.js?v=20261224-14"></script>
+</body>
+</html>

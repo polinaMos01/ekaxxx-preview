@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Добавление анкеты — Личный кабинет EKAXXX Екатеринбург</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=20261224-3">
+  <link rel="stylesheet" href="css/main.css?v=20261224-14">
+  <link rel="stylesheet" href="css/lk.css?v=20261224-15">
+</head>
+<body class="lk-body">
+
+  <!-- ================= LK HEADER ================= -->
+  <header class="site-header">
+    <div class="container">
+      <div class="lk-header-bar">
+        <div class="lk-header-left">
+          <a href="home.html" class="brand-logo" aria-label="EKAXXX Екатеринбург">
+            <span>EKA<span class="brand-logo__accent">XXX</span></span>
+            <span class="brand-logo__age">18+</span>
+          </a>
+          <a href="home.html" class="lk-back-site">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M12.5 5L7.5 10L12.5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>На сайт</span>
+          </a>
+        </div>
+
+        <div class="lk-header-right">
+          <div class="lk-balance-pill">
+            <span>Баланс: <span class="lk-balance-pill__val">15 120 ₽</span></span>
+            <a href="lk-payment.html" class="lk-balance-pill__topup">Пополнить</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= LK MAIN LAYOUT ================= -->
+  <main class="lk-main">
+    <div class="container">
+      <!-- Mobile LK Drawer Trigger -->
+      <button type="button" class="lk-mob-bar" data-lk-drawer-open aria-label="Открыть меню личного кабинета">
+        <span class="lk-mob-bar__left">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.6"/><path d="M4 12.5H20M4 17.5H15.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          <span><span class="lk-mob-bar__label">Меню ЛК · </span>Добавить анкету</span>
+        </span>
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <div class="lk-layout">
+        <!-- Left Sidebar -->
+        <aside class="lk-sidebar" aria-label="Меню личного кабинета">
+          <div class="lk-user-card">
+            <div class="lk-user-avatar"><img src="img/catalog/item-1.jpg" alt="Аватар аккаунта"></div>
+            <div class="lk-user-meta">
+              <div class="lk-user-meta__label">Email / Логин</div>
+              <div class="lk-user-meta__email">ankety-xxx@mail.ru</div>
+              <div class="lk-user-meta__id">ID аккаунта: 24</div>
+            </div>
+          </div>
+
+          <nav class="lk-nav">
+            <a href="lk-profiles.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7"/></svg><span>Мои анкеты</span></span><span class="lk-nav__badge">4</span></a>
+            <a href="lk-add.html" class="lk-nav__item is-active"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.7"/><path d="M12 8.2V15.8M8.2 12H15.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Добавить анкету</span></span></a>
+            <a href="lk-payment.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3.2" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.7"/><path d="M3 10H21" stroke="currentColor" stroke-width="1.7"/><circle cx="16.8" cy="14.2" r="1.3" fill="currentColor"/></svg><span>Пополнить баланс</span></span></a>
+            <a href="lk-tariffs.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2L14.7 8.8L20.8 9.7L16.4 14L17.4 20.1L12 17.2L6.6 20.1L7.6 14L3.2 9.7L9.3 8.8L12 3.2Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>Тарифы</span></span></a>
+            <a href="lk-finance.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="12" width="4" height="8" rx="1.4" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.6"/><rect x="10" y="5" width="4" height="15" rx="1.4" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.6"/><rect x="16" y="9" width="4" height="11" rx="1.4" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.6"/></svg><span>Статистика пополнений</span></span></a>
+            <a href="lk-messages.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6.5C4 5.1 5.1 4 6.5 4H17.5C18.9 4 20 5.1 20 6.5V14C20 15.4 18.9 16.5 17.5 16.5H9.6L5 20V16.5C4.4 16.1 4 15.2 4 14V6.5Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 9.5H15.5M8.5 12.8H13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Сообщения</span></span><span class="lk-nav__badge">0/58</span></a>
+            <a href="lk-blacklist.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.7"/><path d="M6.4 17.6L17.6 6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Чёрный список</span></span><span class="lk-nav__badge">0/20</span></a>
+            <a href="lk-transfer.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity="0.16"/><path d="M5.5 9H18.5M15 5.5L18.5 9L15 12.5M18.5 15H5.5M9 11.5L5.5 15L9 18.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Перевод пользователю</span></span></a>
+            <a href="lk-settings.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.4" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.7"/><path d="M12 3.2V5.4M12 18.6V20.8M3.2 12H5.4M18.6 12H20.8M5.8 5.8L7.4 7.4M16.6 16.6L18.2 18.2M18.2 5.8L16.6 7.4M7.4 16.6L5.8 18.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Настройки</span></span></a>
+            <div class="lk-nav__sep"></div>
+            <a href="auth.html" class="lk-nav__item lk-nav__item--logout"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 6.5V5.2C14.5 4.2 13.7 3.5 12.7 3.5H5.8C4.8 3.5 4 4.2 4 5.2V18.8C4 19.8 4.8 20.5 5.8 20.5H12.7C13.7 20.5 14.5 19.8 14.5 18.8V17.5" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M10 12H20M16.8 8.8L20 12L16.8 15.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Выйти</span></span></a>
+          </nav>
+        </aside>
+
+        <!-- Right Page Content -->
+        <div class="lk-content">
+          
+<div class="lk-page-head">
+  <h1 class="lk-page-title">Добавление / редактирование анкеты</h1>
+  <a href="lk-profiles.html" class="btn-outline" style="height: 40px; padding: 0 16px;">← Назад в Мои анкеты</a>
+</div>
+
+<div class="lk-jump-bar" role="navigation" aria-label="Разделы формы">
+  <button type="button" class="lk-jump-btn is-active" data-lk-jump="#secParams">Параметры</button>
+  <button type="button" class="lk-jump-btn" data-lk-jump="#secPhotos">Фото</button>
+  <button type="button" class="lk-jump-btn" data-lk-jump="#secCheck">Проверка</button>
+  <button type="button" class="lk-jump-btn" data-lk-jump="#secVideo">Видео</button>
+  <button type="button" class="lk-jump-btn" data-lk-jump="#secLocation">Локация</button>
+</div>
+
+<form class="lk-content" data-demo-form data-success-msg="Анкета сохранена и отправлена на модерацию!">
+  <!-- SECTION 1: PARAMS -->
+  <section class="lk-card" id="secParams">
+    <h2 class="lk-card__title">Параметры анкеты</h2>
+    <p class="lk-card__sub">Выберите подходящую категорию. Поля со звёздочкой * обязательны. Анкеты с ИИ-фотографиями не публикуются.</p>
+
+    <div class="lk-cat-grid">
+      <label class="lk-cat-option">
+        <span class="lk-cat-option__head"><input type="radio" name="category" value="standard"><span>Стандартная анкета (для салонов)</span></span>
+        <span class="lk-cat-option__desc">Базовое размещение для салонных анкет и менеджеров.</span>
+      </label>
+      <label class="lk-cat-option">
+        <span class="lk-cat-option__head"><input type="radio" name="category" value="indi" checked><span>Индивидуалка</span></span>
+        <span class="lk-cat-option__desc">Только реальные инди у себя в апартаментах. Без видеопроходки значок Индивидуалка не появится.</span>
+      </label>
+      <label class="lk-cat-option">
+        <span class="lk-cat-option__head"><input type="radio" name="category" value="massage"><span>Массажистка</span></span>
+        <span class="lk-cat-option__desc">Обязательно отмечайте для массажисток, не оказывающих интим-услуги (секс, минет).</span>
+      </label>
+      <label class="lk-cat-option">
+        <span class="lk-cat-option__head"><input type="radio" name="category" value="agency"><span>Агентство</span></span>
+        <span class="lk-cat-option__desc">Для рекламных анкет салона с несколькими девушками и общим описанием.</span>
+      </label>
+    </div>
+
+    <h3 class="lk-section-sub">Локация (Екатеринбург)</h3>
+    <div class="lk-form-grid lk-form-grid--3">
+      <div class="form-field">
+        <label class="form-label">Метро *</label>
+        <select class="form-input" name="metro" required>
+          <option value="">Выберите станцию</option>
+          <option>Площадь 1905 года</option><option>Геологическая</option><option>Динамо</option><option>Чкаловская</option><option>Ботаническая</option><option>Уральская</option><option>Уралмаш</option><option>Проспект Космонавтов</option><option>Машиностроителей</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Район</label>
+        <select class="form-input" name="district">
+          <option value="">Выберите район</option>
+          <option>Центр</option><option>Автовокзал</option><option>Ботанический</option><option>ВИЗ</option><option>Пионерский</option><option>Академический</option><option>Уралмаш</option><option>ЖБИ</option><option>Эльмаш</option><option>Юго-Западный</option><option>Втузгородок</option><option>Сортировка</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Улица / ориентир</label>
+        <input class="form-input" type="text" name="street" placeholder="Например: пр. Ленина / ТЦ Гринвич">
+      </div>
+    </div>
+
+    <div class="lk-notice lk-notice--warn" style="margin-top: 14px;">
+      <span class="lk-notice__ico">!</span>
+      <div><strong>Внимание!</strong> Для новых анкет обязательно подтверждение фотографий проверочной видеопроходкой в разделе <a href="#secCheck">Проверка</a>.</div>
+    </div>
+
+    <h3 class="lk-section-sub">Персональная информация</h3>
+    <div class="lk-form-grid lk-form-grid--4">
+      <div class="form-field"><label class="form-label">Имя *</label><input class="form-input" type="text" name="name" placeholder="Прекрасная Эля" required></div>
+      <div class="form-field"><label class="form-label">Возраст *</label><input class="form-input" type="number" name="age" min="18" max="65" placeholder="23" required></div>
+      <div class="form-field"><label class="form-label">Рост (см) *</label><input class="form-input" type="number" name="height" min="140" max="205" placeholder="166" required></div>
+      <div class="form-field"><label class="form-label">Вес (кг) *</label><input class="form-input" type="number" name="weight" min="38" max="140" placeholder="53" required></div>
+      <div class="form-field">
+        <label class="form-label">Размер груди *</label>
+        <select class="form-input" name="bust" required><option value="">---</option><option>1</option><option>1.5</option><option>2</option><option>2.5</option><option selected>3</option><option>3.5</option><option>4</option><option>5</option><option>6</option><option>7</option></select>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Интимная стрижка *</label>
+        <select class="form-input" name="hair_intimate" required><option value="">---</option><option>Полная депиляция</option><option>Аккуратная стрижка</option><option>Натуральная</option></select>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Цвет волос *</label>
+        <select class="form-input" name="hair_color" required><option value="">---</option><option>Брюнетка</option><option>Шатенка</option><option>Блондинка</option><option>Рыжая</option><option>Русая</option><option>Цветная</option></select>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Телосложение *</label>
+        <select class="form-input" name="body_type" required><option value="">---</option><option>Худая</option><option>Стройная</option><option>Спортивная</option><option>Полная</option></select>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Внешность *</label>
+        <select class="form-input" name="appearance" required><option value="">---</option><option>Славянская</option><option>Европейская</option><option>Азиатская</option><option>Метиска</option><option>Кавказская</option><option>Латино</option><option>Мулатка</option><option>Татарка</option></select>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Национальность *</label>
+        <select class="form-input" name="nationality" required><option value="">---</option><option>Русская</option><option>Украинка</option><option>Белоруска</option><option>Татарка</option><option>Казашка</option><option>Армянка</option><option>Грузинка</option><option>Азиатка</option></select>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Боди-арт</label>
+        <select class="form-input" name="body_art"><option value="">Нет</option><option>Татуировки</option><option>Силикон в груди</option><option>Пирсинг</option></select>
+      </div>
+    </div>
+
+    <div class="form-field" style="margin-top: 14px;">
+      <label class="form-label">О себе</label>
+      <textarea class="form-textarea" name="about" placeholder="Расскажите об атмосфере встречи, предпочтениях и условиях приёма..."></textarea>
+    </div>
+
+    <h3 class="lk-section-sub">Голосовое сообщение</h3>
+    <label class="lk-dropzone">
+      <input type="file" accept="audio/*" hidden>
+      <span class="lk-dropzone__title">Нажмите, чтобы загрузить голосовое сообщение (mp3)</span>
+      <span class="lk-dropzone__hint">Выводится только на верифицированных анкетах · Рекомендуем 15–30 секунд в тихом месте без фонового шума</span>
+    </label>
+
+    <h3 class="lk-section-sub">Номер телефона, режим связи и мессенджеры</h3>
+    <div class="lk-form-grid lk-form-grid--3">
+      <div class="form-field"><label class="form-label">Телефон *</label><input class="form-input" type="tel" name="phone" placeholder="+7 (912) 000-00-00" required></div>
+      <div class="form-field">
+        <label class="form-label">Удобное время звонка *</label>
+        <select class="form-input" name="call_time"><option>Круглосуточно</option><option>с 10:00 до 02:00</option><option>с 12:00 до 00:00</option><option>с 09:00 до 23:00</option></select>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Режим связи *</label>
+        <select class="form-input" name="comm_mode">
+          <option value="both">Звонки и мессенджеры</option>
+          <option value="calls">Только звонки</option>
+          <option value="messengers">Только мессенджеры (скрыть номер)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="lk-form-grid" style="margin-top: 14px;">
+      <div class="form-field"><label class="form-label">Telegram (@логин)</label><input class="form-input" type="text" name="telegram" placeholder="@elya_ekb"></div>
+      <div class="form-field"><label class="form-label">WhatsApp (номер)</label><input class="form-input" type="tel" name="whatsapp" placeholder="+7 (912) 482-64-19"></div>
+      <div class="form-field"><label class="form-label">MAX (ссылка из QR-кода профиля)</label><input class="form-input" type="url" name="max_url" placeholder="https://max.ru/u/..."></div>
+      <div class="form-field"><label class="form-label">ВКонтакте</label><input class="form-input" type="url" name="vk_url" placeholder="https://vk.com/..."></div>
+    </div>
+
+    <div class="lk-max-guide">
+      <span class="lk-max-guide__icon" style="background: transparent; padding: 0; overflow: hidden;" aria-hidden="true">
+        <img src="img/max-logo.svg" alt="MAX" style="width: 100%; height: 100%; display: block;">
+      </span>
+      <div>
+        <div class="lk-max-guide__title">Как правильно указать ссылку MAX (не номер телефона)</div>
+        <div class="lk-max-guide__steps">
+          <span><strong>1.</strong> Откройте приложение <strong>MAX</strong> → раздел <strong>Профиль</strong>.</span>
+          <span><strong>2.</strong> Нажмите иконку <strong>QR-кода</strong> в левом верхнем углу → <strong>«Поделиться»</strong>.</span>
+          <span><strong>3.</strong> Скопируйте ссылку вида <code>https://max.ru/u/...</code> и вставьте в поле выше.</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="lk-section-sub">Цены (₽) и территория</h3>
+    <div class="lk-check-row">
+      <label class="lk-check-inline"><input type="checkbox" checked><span>Апартаменты</span></label>
+      <label class="lk-check-inline"><input type="checkbox" checked><span>Выезд</span></label>
+      <label class="lk-check-inline"><input type="checkbox" checked><span>На квартиру</span></label>
+      <label class="lk-check-inline"><input type="checkbox" checked><span>В гостиницу</span></label>
+      <label class="lk-check-inline"><input type="checkbox"><span>В загородный дом</span></label>
+      <label class="lk-check-inline"><input type="checkbox"><span>В сауну</span></label>
+    </div>
+
+    <div class="lk-form-grid lk-form-grid--4">
+      <div class="form-field"><label class="form-label">Днём · 1 час (апарт.)</label><input class="form-input" type="number" placeholder="5000"></div>
+      <div class="form-field"><label class="form-label">Днём · 1 час (выезд)</label><input class="form-input" type="number" placeholder="6000"></div>
+      <div class="form-field"><label class="form-label">Днём · 2 часа (апарт.)</label><input class="form-input" type="number" placeholder="9000"></div>
+      <div class="form-field"><label class="form-label">Днём · 2 часа (выезд)</label><input class="form-input" type="number" placeholder="11000"></div>
+      <div class="form-field"><label class="form-label">Ночью · 1 час (апарт.)</label><input class="form-input" type="number" placeholder="5500"></div>
+      <div class="form-field"><label class="form-label">Ночью · 1 час (выезд)</label><input class="form-input" type="number" placeholder="7000"></div>
+      <div class="form-field"><label class="form-label">За ночь (апарт.)</label><input class="form-input" type="number" placeholder="24000"></div>
+      <div class="form-field"><label class="form-label">Экспресс 30 мин</label><input class="form-input" type="number" placeholder="3000"></div>
+    </div>
+    <div class="form-field" style="margin-top: 12px;">
+      <label class="form-label">Комментарий к тарифам</label>
+      <input class="form-input" type="text" placeholder="Например: такси на выезд оплачивается отдельно">
+    </div>
+
+    <h3 class="lk-section-sub">Услуги (отметьте услуги, при необходимости укажите доплату +₽ и комментарий)</h3>
+    <div class="lk-service-cat"><div class="lk-service-cat__title">Секс</div><div class="lk-service-rows"><div class="lk-service-row is-checked"><label class="lk-check-inline"><input type="checkbox" name="services[]" checked><span>Секс классический</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" value="Входит в базовую стоимость встречи" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Секс анальный</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Секс групповой</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Секс в машине</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Секс лесбийский</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Услуги семейной паре</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Минет в резинке</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row is-checked"><label class="lk-check-inline"><input type="checkbox" name="services[]" checked><span>Минет без резинки</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" value="1000" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" value="Только при строгом соблюдении гигиены" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Глубокий минет</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Минет в машине</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Кунилингус</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Игрушки</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Окончание на грудь</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Окончание на лицо</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Окончание в рот</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div></div></div><div class="lk-service-cat"><div class="lk-service-cat__title">Разное</div><div class="lk-service-rows"><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Целуюсь</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Эскорт</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>GFE</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Стриптиз</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Лесби шоу</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Ролевые игры</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Фото/Видео съёмка</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Виртуальный секс</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Секс по телефону</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Готова к поездкам в другой город</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Интим для инвалидов</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div></div></div><div class="lk-service-cat"><div class="lk-service-cat__title">Экстрим</div><div class="lk-service-rows"><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Страпон</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Анилингус клиенту</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Анилингус мне</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Золотой дождь клиенту</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Золотой дождь мне</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Фистинг анальный клиенту</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Фистинг анальный мне</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Фистинг классический</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div></div></div><div class="lk-service-cat"><div class="lk-service-cat__title">БДСМ</div><div class="lk-service-rows"><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Госпожа</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Рабыня</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Доминация</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Бандаж</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Порка</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Фетиш</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Трамплинг</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div></div></div><div class="lk-service-cat"><div class="lk-service-cat__title">Массаж</div><div class="lk-service-rows"><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Расслабляющий массаж</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row is-checked"><label class="lk-check-inline"><input type="checkbox" name="services[]" checked><span>Эротический массаж</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" value="С тёплым маслом, входит в час" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Профессиональный массаж</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div><div class="lk-service-row"><label class="lk-check-inline"><input type="checkbox" name="services[]"><span>Урологический массаж</span></label><span class="lk-service-row__extra">+<input type="number" placeholder="0" min="0" step="500">₽</span><input type="text" class="lk-service-row__comment" name="service_comment[]" placeholder="Комментарий к услуге (необязательно)"></div></div></div>
+
+    <div class="lk-tags-head">
+      <div>
+        <h3 class="lk-section-sub" style="margin: 0; padding: 0; border: none;">Теги</h3>
+        <p class="lk-tags-head__sub">Выберите до 4 тегов</p>
+      </div>
+      <span class="lk-tags-counter" id="lkTagsCount">0 / 4</span>
+    </div>
+    <div class="lk-tags-grid"><label class="lk-tag-chip"><input type="checkbox" name="tags[]" value="Анал"><span>Анал</span></label><label class="lk-tag-chip"><input type="checkbox" name="tags[]" value="МЖМ"><span>МЖМ</span></label><label class="lk-tag-chip"><input type="checkbox" name="tags[]" value="МБР"><span>МБР</span></label><label class="lk-tag-chip"><input type="checkbox" name="tags[]" value="Целуюсь"><span>Целуюсь</span></label><label class="lk-tag-chip"><input type="checkbox" name="tags[]" value="Без трусов"><span>Без трусов</span></label><label class="lk-tag-chip"><input type="checkbox" name="tags[]" value="В мини-юбке"><span>В мини-юбке</span></label><label class="lk-tag-chip"><input type="checkbox" name="tags[]" value="В чулках"><span>В чулках</span></label><label class="lk-tag-chip"><input type="checkbox" name="tags[]" value="В машине"><span>В машине</span></label><label class="lk-tag-chip"><input type="checkbox" name="tags[]" value="В латексе"><span>В латексе</span></label><label class="lk-tag-chip"><input type="checkbox" name="tags[]" value="Вирт"><span>Вирт</span></label><label class="lk-tag-chip"><input type="checkbox" name="tags[]" value="Салон"><span>Салон</span></label><label class="lk-tag-chip"><input type="checkbox" name="tags[]" value="Менеджер"><span>Менеджер</span></label><label class="lk-tag-chip"><input type="checkbox" name="tags[]" value="Есть подруга"><span>Есть подруга</span></label><label class="lk-tag-chip"><input type="checkbox" name="tags[]" value="Милфы"><span>Милфы</span></label><label class="lk-tag-chip"><input type="checkbox" name="tags[]" value="Подружки"><span>Подружки</span></label><label class="lk-tag-chip"><input type="checkbox" name="tags[]" value="Эскорт"><span>Эскорт</span></label><label class="lk-tag-chip"><input type="checkbox" name="tags[]" value="С селфи"><span>С селфи</span></label><label class="lk-tag-chip"><input type="checkbox" name="tags[]" value="Татуировки"><span>Татуировки</span></label><label class="lk-tag-chip"><input type="checkbox" name="tags[]" value="Пирсинг"><span>Пирсинг</span></label><label class="lk-tag-chip"><input type="checkbox" name="tags[]" value="Силикон"><span>Силикон</span></label><label class="lk-tag-chip"><input type="checkbox" name="tags[]" value="Рабыня"><span>Рабыня</span></label><label class="lk-tag-chip"><input type="checkbox" name="tags[]" value="Госпожа"><span>Госпожа</span></label><label class="lk-tag-chip"><input type="checkbox" name="tags[]" value="Садо-мазо"><span>Садо-мазо</span></label></div>
+  </section>
+
+  <!-- SECTION 2: PHOTOS -->
+  <section class="lk-card" id="secPhotos">
+    <h2 class="lk-card__title">Фотографии анкеты</h2>
+    <p class="lk-card__sub">Минимум 3, максимум 30 фото (от 500 px). Без водяных знаков других сайтов. На всех снимках должна быть одна и та же девушка.</p>
+    <label class="lk-dropzone">
+      <input type="file" accept="image/*" multiple hidden>
+      <span class="lk-dropzone__title">Нажмите, чтобы загрузить фотографии (до 30 шт.)</span>
+      <span class="lk-dropzone__hint">JPG, PNG, WEBP · Главную фотографию можно выбрать кнопкой ниже</span>
+    </label>
+
+    <div class="lk-photo-grid">
+      <div class="lk-photo-slot is-main">
+        <img src="img/catalog/item-1.jpg" alt="Фото 1">
+        <div class="lk-photo-slot__bar">
+          <button type="button" class="lk-photo-slot__btn lk-photo-slot__btn--main" data-set-main-photo>Главная</button>
+          <button type="button" class="lk-photo-slot__btn" data-lk-remove=".lk-photo-slot">✕</button>
+        </div>
+      </div>
+      <div class="lk-photo-slot">
+        <img src="img/catalog/item-2.jpg" alt="Фото 2">
+        <div class="lk-photo-slot__bar">
+          <button type="button" class="lk-photo-slot__btn lk-photo-slot__btn--main" data-set-main-photo>Сделать главной</button>
+          <button type="button" class="lk-photo-slot__btn" data-lk-remove=".lk-photo-slot">✕</button>
+        </div>
+      </div>
+      <div class="lk-photo-slot">
+        <img src="img/catalog/item-3.jpg" alt="Фото 3">
+        <div class="lk-photo-slot__bar">
+          <button type="button" class="lk-photo-slot__btn lk-photo-slot__btn--main" data-set-main-photo>Сделать главной</button>
+          <button type="button" class="lk-photo-slot__btn" data-lk-remove=".lk-photo-slot">✕</button>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="lk-section-sub">Фотографии без ретуши (для модератора, мин. 3 фото)</h3>
+    <label class="lk-dropzone">
+      <input type="file" accept="image/*" multiple hidden>
+      <span class="lk-dropzone__title">Загрузить фотографии без обработки</span>
+      <span class="lk-dropzone__hint">Необходимы, если на основных фото закрыто лицо или сильная ретушь. Видит только модератор.</span>
+    </label>
+  </section>
+
+  <!-- SECTION 3: VERIFICATION VIDEO -->
+  <section class="lk-card" id="secCheck">
+    <h2 class="lk-card__title">Видеопроходка для подтверждения фотографий (обязательно!)</h2>
+    <div class="lk-notice" style="margin-bottom: 14px;">
+      <span class="lk-notice__ico">✓</span>
+      <div>
+        <strong>Требования к проверочной видеопроходке (15–20 сек, до 150 МБ):</strong>
+        <ul>
+          <li>Девушка в белье в полный рост держит листок A4 с надписью <strong>«EKAXXX и сегодняшняя дата»</strong> (дата действительна 7 дней).</li>
+          <li>Нужен оборот и обзор сзади без замедлений и фильтров — видео видит только модератор, на сайте оно не публикуется.</li>
+          <li>Проверка действует 1 год и открывает значок «Фото проверено» и поднятие в ТОП.</li>
+        </ul>
+      </div>
+    </div>
+    <label class="lk-dropzone">
+      <input type="file" accept="video/*" hidden>
+      <span class="lk-dropzone__title">Нажмите, чтобы загрузить проверочное видео (макс. 1 файл до 150 МБ)</span>
+      <span class="lk-dropzone__hint">Форматы: MP4, MOV, WEBM</span>
+    </label>
+  </section>
+
+  <!-- SECTION 4: PUBLIC VIDEO -->
+  <section class="lk-card" id="secVideo">
+    <h2 class="lk-card__title">Видео для страницы анкеты (рекомендуем)</h2>
+    <p class="lk-card__sub">Выводится на странице анкеты с подтверждёнными фото. Не загружайте сюда проверочное видео с листком!</p>
+    <label class="lk-dropzone">
+      <input type="file" accept="video/*" hidden>
+      <span class="lk-dropzone__title">Нажмите, чтобы загрузить видео-визитку (MP4, MOV, WEBM до 150 МБ)</span>
+      <span class="lk-dropzone__hint">Из-за наложения водяного знака загрузка может занять 1–2 минуты</span>
+    </label>
+  </section>
+
+  <!-- SECTION 5: MAP -->
+  <section class="lk-card" id="secLocation">
+    <h2 class="lk-card__title">Местоположение на карте (Екатеринбург)</h2>
+    <div class="lk-toolbar__group" style="margin-bottom: 14px;">
+      <input class="form-input" type="text" style="flex: 1 1 260px;" placeholder="Укажите адрес в Екатеринбурге (например: ул. Малышева, 36)">
+      <button type="button" class="btn-outline" style="height: 48px;">Найти</button>
+    </div>
+    <div class="location-map-card" style="margin-top: 0;">
+      <div class="location-map-card__visual" style="height: 240px;">
+        <img src="img/map-screen.jpg" alt="Карта Екатеринбурга">
+        <span class="location-map-card__pin">м. Площадь 1905 года · Центр</span>
+      </div>
+    </div>
+
+    <div class="form-status" style="margin-top: 16px;"></div>
+    <div style="margin-top: 20px; display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap;">
+      <a href="lk-profiles.html" class="btn-outline">Отмена</a>
+      <button type="submit" class="btn-gradient" style="height: 46px; padding: 0 28px;">Создать анкету</button>
+    </div>
+  </section>
+</form>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= MOBILE BOTTOM APP TABBAR ================= -->
+  <nav class="mob-tabbar mob-tabbar--4" aria-label="Нижняя навигация">
+    <a href="home.html" class="mob-tabbar__item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="15.8" cy="11.5" r="4.2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8"/><path d="M18.9 14.7L21.2 17M3.5 7H10.5M3.5 12H8.8M3.5 17H9.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Поиск</span>
+    </a>
+    <a href="lk-profiles.html" class="mob-tabbar__item">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7"/></svg>
+      <span>Анкеты</span>
+    </a>
+    <a href="lk-payment.html" class="mob-tabbar__item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3.2" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8"/><path d="M3 10H21" stroke="currentColor" stroke-width="1.8"/><circle cx="16.8" cy="14.2" r="1.3" fill="currentColor"/></svg>
+      <span>Баланс</span>
+    </a>
+    <button type="button" class="mob-tabbar__item" data-lk-drawer-open>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.6"/><path d="M4 12.5H20M4 17.5H15.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <span>Меню</span>
+    </button>
+  </nav>
+
+  
+
+  
+  <!-- Mobile LK Slide-out Drawer -->
+  <div class="lk-drawer-backdrop" id="lkMenuBackdrop"></div>
+  <aside class="lk-drawer" id="lkMenuDrawer" aria-label="Меню личного кабинета">
+    <div class="lk-drawer__head">
+      <div class="brand-logo" style="font-size: 20px;"><span>EKA<span class="brand-logo__accent">XXX</span></span></div>
+      <button type="button" class="lk-drawer__close" data-lk-drawer-close aria-label="Закрыть меню">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="lk-user-card">
+      <div class="lk-user-avatar"><img src="img/catalog/item-1.jpg" alt="Аватар аккаунта"></div>
+      <div class="lk-user-meta">
+        <div class="lk-user-meta__label">Email / Логин</div>
+        <div class="lk-user-meta__email">ankety-xxx@mail.ru</div>
+        <div class="lk-user-meta__id">ID аккаунта: 24</div>
+      </div>
+    </div>
+    <nav class="lk-nav">
+      <a href="lk-profiles.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7"/></svg><span>Мои анкеты</span></span><span class="lk-nav__badge">4</span></a>
+            <a href="lk-add.html" class="lk-nav__item is-active"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.7"/><path d="M12 8.2V15.8M8.2 12H15.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Добавить анкету</span></span></a>
+            <a href="lk-payment.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3.2" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.7"/><path d="M3 10H21" stroke="currentColor" stroke-width="1.7"/><circle cx="16.8" cy="14.2" r="1.3" fill="currentColor"/></svg><span>Пополнить баланс</span></span></a>
+            <a href="lk-tariffs.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2L14.7 8.8L20.8 9.7L16.4 14L17.4 20.1L12 17.2L6.6 20.1L7.6 14L3.2 9.7L9.3 8.8L12 3.2Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>Тарифы</span></span></a>
+            <a href="lk-finance.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="12" width="4" height="8" rx="1.4" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.6"/><rect x="10" y="5" width="4" height="15" rx="1.4" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.6"/><rect x="16" y="9" width="4" height="11" rx="1.4" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.6"/></svg><span>Статистика пополнений</span></span></a>
+            <a href="lk-messages.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6.5C4 5.1 5.1 4 6.5 4H17.5C18.9 4 20 5.1 20 6.5V14C20 15.4 18.9 16.5 17.5 16.5H9.6L5 20V16.5C4.4 16.1 4 15.2 4 14V6.5Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 9.5H15.5M8.5 12.8H13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Сообщения</span></span><span class="lk-nav__badge">0/58</span></a>
+            <a href="lk-blacklist.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.7"/><path d="M6.4 17.6L17.6 6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Чёрный список</span></span><span class="lk-nav__badge">0/20</span></a>
+            <a href="lk-transfer.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity="0.16"/><path d="M5.5 9H18.5M15 5.5L18.5 9L15 12.5M18.5 15H5.5M9 11.5L5.5 15L9 18.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Перевод пользователю</span></span></a>
+            <a href="lk-settings.html" class="lk-nav__item"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.4" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.7"/><path d="M12 3.2V5.4M12 18.6V20.8M3.2 12H5.4M18.6 12H20.8M5.8 5.8L7.4 7.4M16.6 16.6L18.2 18.2M18.2 5.8L16.6 7.4M7.4 16.6L5.8 18.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Настройки</span></span></a>
+            <div class="lk-nav__sep"></div>
+            <a href="auth.html" class="lk-nav__item lk-nav__item--logout"><span class="lk-nav__left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 6.5V5.2C14.5 4.2 13.7 3.5 12.7 3.5H5.8C4.8 3.5 4 4.2 4 5.2V18.8C4 19.8 4.8 20.5 5.8 20.5H12.7C13.7 20.5 14.5 19.8 14.5 18.8V17.5" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M10 12H20M16.8 8.8L20 12L16.8 15.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Выйти</span></span></a>
+    </nav>
+  </aside>
+
+  <script src="js/app.js?v=20261224-14"></script>
+  <script src="js/lk.js?v=20261224-6"></script>
+</body>
+</html>
