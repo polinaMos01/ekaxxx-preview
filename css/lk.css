@@ -675,13 +675,50 @@ body.lk-body {
 
 .lk-top-schedule {
   padding: 12px 14px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   background: var(--accent-soft);
   border: 1px solid var(--accent-border);
   font-size: 13px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
+}
+
+.lk-top-schedule__status {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.lk-top-schedule__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.lk-top-schedule__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.lk-top-schedule__text {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.lk-top-schedule__text strong {
+  color: var(--text-primary);
+}
+
+.lk-top-schedule__btn {
+  margin-top: auto;
 }
 
 .lk-top-schedule__row {
@@ -690,6 +727,12 @@ body.lk-body {
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .lk-top-schedule__grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .lk-mod-comment {
