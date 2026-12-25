@@ -1148,6 +1148,7 @@
       if (v.rangeUnderflow) return `Минимальное значение: ${field.min}`;
       if (v.rangeOverflow) return `Максимальное значение: ${field.max}`;
       if (v.tooShort) return `Минимум ${field.minLength} символов`;
+      if (v.customError && field.validationMessage) return field.validationMessage;
       return 'Проверьте корректность значения';
     }
 
@@ -1382,6 +1383,80 @@
     document.addEventListener('click', () => closeAllPickers(null));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllPickers(null); });
     window.__ekaxxxScanPickers = scanPickers;
+  })();
+
+  /* =========================================================================
+     12. RUSSIAN PHONE MASK (+7 (___) ___-__-__) — digits only, auto () and -
+     ========================================================================= */
+  (function initPhoneMask() {
+    function formatRuPhone(raw) {
+      let digits = String(raw || '').replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits[0] === '8' || digits[0] === '7') {
+        digits = digits.slice(1);
+      }
+      digits = digits.slice(0, 10);
+      if (!digits) return '+7 (';
+      let out = '+7 (' + digits.slice(0, 3);
+      if (digits.length >= 3) out += ') ';
+      if (digits.length > 3) out += digits.slice(3, 6);
+      if (digits.length > 6) out += '-' + digits.slice(6, 8);
+      if (digits.length > 8) out += '-' + digits.slice(8, 10);
+      return out;
+    }
+
+    function bindPhone(inp) {
+      if (inp.dataset.phoneMaskInit) return;
+      inp.dataset.phoneMaskInit = '1';
+      inp.setAttribute('inputmode', 'tel');
+      inp.setAttribute('maxlength', '18');
+      if (inp.value) inp.value = formatRuPhone(inp.value);
+
+      inp.addEventListener('keydown', (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const allowed = ['Backspace', 'Delete', 'Tab', 'ArrowLeft', 'ArrowRight', 'Home', 'End', 'Enter'];
+        if (allowed.includes(e.key)) {
+          if (e.key === 'Backspace' && inp.value.length <= 4) {
+            inp.value = '';
+            e.preventDefault();
+          }
+          return;
+        }
+        if (!/^\d$/.test(e.key)) {
+          e.preventDefault();
+        }
+      });
+
+      inp.addEventListener('input', () => {
+        const digits = inp.value.replace(/\D/g, '');
+        if (!digits || digits === '7') {
+          inp.value = '';
+          inp.setCustomValidity('');
+          return;
+        }
+        inp.value = formatRuPhone(inp.value);
+        const clean = inp.value.replace(/\D/g, '');
+        inp.setCustomValidity(clean.length > 0 && clean.length < 11 ? 'Введите полный номер телефона' : '');
+      });
+
+      inp.addEventListener('focus', () => {
+        if (!inp.value) inp.value = '+7 (';
+      });
+
+      inp.addEventListener('blur', () => {
+        const clean = inp.value.replace(/\D/g, '');
+        if (clean.length <= 1) {
+          inp.value = '';
+          inp.setCustomValidity('');
+        } else if (clean.length < 11) {
+          inp.setCustomValidity('Введите полный номер телефона');
+        } else {
+          inp.setCustomValidity('');
+        }
+      });
+    }
+
+    qsa('input[type="tel"]').forEach(bindPhone);
   })();
 
   syncFavUI();
