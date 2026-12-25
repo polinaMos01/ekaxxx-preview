@@ -609,6 +609,15 @@ ol {
   transition: opacity 0.18s var(--ease-out-expo), transform 0.2s var(--ease-out-expo), visibility 0.18s ease;
 }
 
+@media (max-width: 768px) {
+  .sort-dropdown__menu {
+    left: 0;
+    right: auto;
+    transform-origin: top left;
+    max-width: calc(100vw - 28px);
+  }
+}
+
 .sort-dropdown.is-open .sort-dropdown__menu {
   opacity: 1;
   visibility: visible;
