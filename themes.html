@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Варианты цветовых гамм и градиентов — EKAXXX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=20261225-final5">
+  <link rel="stylesheet" href="css/main.css?v=20261225-final5">
+  <style>
+    body { background: #f3f4f6; }
+    .th-wrap { max-width: 1360px; margin: 0 auto; padding: 24px 20px 48px; }
+    .th-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+    .th-head h1 { font-size: clamp(22px, 2.8vw, 30px); font-weight: 800; margin: 0; }
+    .th-head p { font-size: 14.5px; color: var(--text-secondary); margin: 6px 0 0; }
+    .th-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .th-card {
+      background: #fff; border: 2px solid var(--border-default); border-radius: 14px;
+      padding: 14px; text-align: left; cursor: pointer; transition: all 0.16s ease;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .th-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .th-card.is-active { border-color: #141625; box-shadow: 0 10px 28px rgba(20, 22, 37, 0.12); }
+    .th-swatch { height: 48px; border-radius: 10px; width: 100%; }
+    .th-name { font-size: 14.5px; font-weight: 800; color: var(--text-primary); }
+    .th-desc { font-size: 12px; line-height: 1.4; color: var(--text-muted); }
+    .th-controls {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .th-tabs { display: inline-flex; background: #fff; padding: 4px; border-radius: 10px; border: 1px solid var(--border-default); gap: 4px; }
+    .th-tab { padding: 7px 14px; border-radius: 7px; font-size: 13px; font-weight: 700; color: var(--text-secondary); }
+    .th-tab.is-active { background: #141625; color: #fff; }
+    .th-frame-box {
+      background: #fff; border-radius: 16px; border: 1px solid var(--border-default);
+      overflow: hidden; box-shadow: var(--shadow-md); height: 76vh; min-height: 620px;
+    }
+    .th-frame-box iframe { width: 100%; height: 100%; border: none; display: block; }
+    @media (max-width: 1080px) { .th-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 540px) { .th-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="th-wrap">
+    <div class="th-head">
+      <div>
+        <h1>Выбор цветовой гаммы и градиента</h1>
+        <p>Нажмите на любой вариант — живой сайт и личный кабинет ниже мгновенно перекрасятся в выбранную палитру.</p>
+      </div>
+      <a href="index.html" class="btn-outline" style="height: 40px; padding: 0 16px;">← Все страницы</a>
+    </div>
+
+    <div class="th-grid" id="themeCards"></div>
+
+    <div class="th-controls">
+      <div class="th-tabs" id="pageTabs">
+        <button type="button" class="th-tab is-active" data-src="home.html">Главная (каталог)</button>
+        <button type="button" class="th-tab" data-src="product.html">Страница анкеты</button>
+        <button type="button" class="th-tab" data-src="lk-profiles.html">Личный кабинет</button>
+        <button type="button" class="th-tab" data-src="map.html">Карта анкет</button>
+      </div>
+      <div id="activeThemeSummary" style="font-size: 13px; font-weight: 700; color: var(--text-secondary);"></div>
+    </div>
+
+    <div class="th-frame-box">
+      <iframe id="previewFrame" src="home.html" title="Предпросмотр цветовой гаммы"></iframe>
+    </div>
+  </div>
+
+  <script>
+    const THEMES = [
+      {
+        id: 'wine',
+        name: 'Бордо и Рубин',
+        desc: 'Статусный премиум-оттенок. Спокойный для глаз, дорого смотрится на светлом фоне.',
+        grad: 'linear-gradient(135deg, #9f1239 0%, #e11d48 100%)',
+        accent: '#be123c',
+        soft: 'rgba(190, 18, 60, 0.08)',
+        border: 'rgba(190, 18, 60, 0.24)',
+        link: '#9f1239',
+        bgSubtle: '#f5f5f7',
+      },
+      {
+        id: 'emerald',
+        name: 'Изумруд и Океан',
+        desc: 'Свежая, вообще не приедающаяся палитра — максимальный комфорт при долгой работе.',
+        grad: 'linear-gradient(135deg, #059669 0%, #0284c7 100%)',
+        accent: '#047857',
+        soft: 'rgba(5, 150, 105, 0.09)',
+        border: 'rgba(5, 150, 105, 0.25)',
+        link: '#047857',
+        bgSubtle: '#f3f5f6',
+      },
+      {
+        id: 'sunset',
+        name: 'Коралл и Персик',
+        desc: 'Тёплый живой градиент без холодного сиреневого — энергично и современно.',
+        grad: 'linear-gradient(135deg, #e11d48 0%, #f97316 100%)',
+        accent: '#ea580c',
+        soft: 'rgba(234, 88, 12, 0.09)',
+        border: 'rgba(234, 88, 12, 0.25)',
+        link: '#c2410c',
+        bgSubtle: '#f6f5f4',
+      },
+      {
+        id: 'sapphire',
+        name: 'Сапфир и Голубой',
+        desc: 'Чистый технологичный стиль — высокая читаемость и спокойный деловой контраст.',
+        grad: 'linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%)',
+        accent: '#1d4ed8',
+        soft: 'rgba(29, 78, 216, 0.08)',
+        border: 'rgba(29, 78, 216, 0.24)',
+        link: '#1d4ed8',
+        bgSubtle: '#f3f5f8',
+      },
+      {
+        id: 'lavender',
+        name: 'Текущая · Лаванда',
+        desc: 'Исходная палитра EKAXXX (для прямого сравнения с новыми вариантами).',
+        grad: 'linear-gradient(135deg, #6889ff 0%, #a77bf3 52%, #ee6ba9 100%)',
+        accent: '#7c5ce6',
+        soft: 'rgba(124, 92, 230, 0.10)',
+        border: 'rgba(124, 92, 230, 0.28)',
+        link: '#6c4ce0',
+        bgSubtle: '#f6f4fc',
+      },
+    ];
+
+    let active = THEMES[0];
+    const cardsEl = document.getElementById('themeCards');
+    const frame = document.getElementById('previewFrame');
+    const summary = document.getElementById('activeThemeSummary');
+
+    function applyToFrame() {
+      try {
+        const doc = frame.contentDocument;
+        if (!doc) return;
+        const root = doc.documentElement;
+        root.style.setProperty('--gradient-brand', active.grad);
+        root.style.setProperty('--accent-violet', active.accent);
+        root.style.setProperty('--accent-soft', active.soft);
+        root.style.setProperty('--accent-border', active.border);
+        root.style.setProperty('--accent-link', active.link);
+        root.style.setProperty('--bg-subtle', active.bgSubtle);
+        // Auto-dismiss 18+ gate inside preview
+        const gate = doc.getElementById('ageGateModal');
+        if (gate) gate.classList.remove('is-open');
+      } catch (_) {}
+      summary.textContent = `Активная палитра: ${active.name}`;
+    }
+
+    function renderCards() {
+      cardsEl.innerHTML = THEMES.map((t) => `
+        <button type="button" class="th-card${t.id === active.id ? ' is-active' : ''}" data-tid="${t.id}">
+          <div class="th-swatch" style="background: ${t.grad};"></div>
+          <div class="th-name">${t.name}</div>
+          <div class="th-desc">${t.desc}</div>
+        </button>
+      `).join('');
+      cardsEl.querySelectorAll('[data-tid]').forEach((b) => {
+        b.addEventListener('click', () => {
+          active = THEMES.find((x) => x.id === b.dataset.tid) || THEMES[0];
+          renderCards();
+          applyToFrame();
+        });
+      });
+    }
+
+    document.querySelectorAll('#pageTabs .th-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#pageTabs .th-tab').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        frame.src = btn.dataset.src;
+      });
+    });
+
+    frame.addEventListener('load', applyToFrame);
+    renderCards();
+  </script>
+</body>
+</html>

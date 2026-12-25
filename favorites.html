@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=20261225-final">
-  <link rel="stylesheet" href="css/main.css?v=20261225-final4">
+  <link rel="stylesheet" href="css/tokens.css?v=20261225-final5">
+  <link rel="stylesheet" href="css/main.css?v=20261225-final5">
 </head>
 <body>
 
@@ -85,6 +85,7 @@
 
         <nav class="header-nav" aria-label="Основные категории">
           <a href="home.html#catalog" class="header-nav__link" href="home.html#catalog">Поиск</a>
+          <a href="map.html" class="header-nav__link">На карте</a>
           <a href="home.html#new-profiles" class="header-nav__link" data-nav-filter="new">Новенькие</a>
           <a href="home.html#catalog" class="header-nav__link" data-nav-filter="premium">Премиум</a>
           <a href="home.html#catalog" class="header-nav__link" data-nav-filter="elite">Элитные</a>
@@ -127,7 +128,7 @@
       </div>
     </div>
   </header>
-  <main class="container" style="padding: 28px 0 64px;">
+  <main class="page-main"><div class="container">
     <nav class="breadcrumbs" aria-label="Хлебные крошки" style="margin-bottom: 14px;">
       <a href="home.html">Главная</a>
       <span>/</span>
@@ -147,7 +148,8 @@
 
     <!-- Filled State -->
     <section id="favGridWrap" class="cards-grid" aria-label="Список избранных анкет">
-        <article class="profile-card" data-order="1" data-new="10" data-id="3640" data-district="Центр" data-metro="Площадь 1905 года" data-price="5000" data-age="23" data-height="166" data-type="Блондинка" data-services="classic,mbr,kuni,gfe,massage" data-extra="verified,video,apartments,outcall" data-search="прекрасная эля 3640 +79124826419 площадь 1905 года центр">
+<!-- Card 1 -->
+          <article class="profile-card" data-order="1" data-new="10" data-id="3640" data-district="Центр" data-metro="Площадь 1905 года" data-price="5000" data-age="23" data-height="166" data-type="Блондинка" data-services="classic,mbr,kuni,gfe,massage" data-extra="verified,video,apartments,outcall" data-search="прекрасная эля 3640 +79124826419 площадь 1905 года центр">
             <a href="product.html" class="profile-card__media">
               <picture>
                 <source srcset="img/catalog/item-1.webp 1x, img/catalog/item-1@2x.webp 2x" type="image/webp">
@@ -163,7 +165,7 @@
                   <span>Видео</span>
                 </span>
               </div>
-              <button type="button" class="card-fav-btn is-active" data-fav-id="3640" aria-label="В избранное">
+              <button type="button" class="card-fav-btn" data-fav-id="3640" aria-label="В избранное">
                 <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 16.4C10 16.4 3.4 12.1 3.4 7.3C3.4 5.2 5 3.6 7 3.6C8.3 3.6 9.4 4.2 10 5.2C10.6 4.2 11.7 3.6 13 3.6C15 3.6 16.6 5.2 16.6 7.3C16.6 12.1 10 16.4 10 16.4Z" stroke="currentColor" stroke-width="1.7"/></svg>
               </button>
             </a>
@@ -182,7 +184,9 @@
               </div>
             </div>
           </article>
-        <article class="profile-card" data-order="2" data-new="9" data-id="8916" data-district="Центр" data-metro="Геологическая" data-price="6000" data-age="24" data-height="168" data-type="Блондинка" data-services="classic,deep,kuni,gfe" data-extra="verified,video,apartments,outcall" data-search="лика 8916 +79127012233 геологическая центр">
+
+          <!-- Card 2 -->
+          <article class="profile-card" data-order="2" data-new="9" data-id="8916" data-district="Центр" data-metro="Геологическая" data-price="6000" data-age="24" data-height="168" data-type="Блондинка" data-services="classic,deep,kuni,gfe" data-extra="verified,video,apartments,outcall" data-search="лика 8916 +79127012233 геологическая центр">
             <a href="product.html" class="profile-card__media">
               <picture>
                 <source srcset="img/catalog/item-2.webp 1x, img/catalog/item-2@2x.webp 2x" type="image/webp">
@@ -198,7 +202,7 @@
                   <span>Видео</span>
                 </span>
               </div>
-              <button type="button" class="card-fav-btn is-active" data-fav-id="8916" aria-label="В избранное">
+              <button type="button" class="card-fav-btn" data-fav-id="8916" aria-label="В избранное">
                 <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 16.4C10 16.4 3.4 12.1 3.4 7.3C3.4 5.2 5 3.6 7 3.6C8.3 3.6 9.4 4.2 10 5.2C10.6 4.2 11.7 3.6 13 3.6C15 3.6 16.6 5.2 16.6 7.3C16.6 12.1 10 16.4 10 16.4Z" stroke="currentColor" stroke-width="1.7"/></svg>
               </button>
             </a>
@@ -217,7 +221,9 @@
               </div>
             </div>
           </article>
-        <article class="profile-card" data-order="3" data-new="7" data-id="4102" data-district="Автовокзал" data-metro="Чкаловская" data-price="3500" data-age="21" data-height="163" data-type="Брюнетка" data-services="classic,mbr,massage" data-extra="verified,apartments" data-search="клеопатра 4102 +79221148890 чкаловская автовокзал">
+
+          <!-- Card 3 -->
+          <article class="profile-card" data-order="3" data-new="7" data-id="4102" data-district="Автовокзал" data-metro="Чкаловская" data-price="3500" data-age="21" data-height="163" data-type="Брюнетка" data-services="classic,mbr,massage" data-extra="verified,apartments" data-search="клеопатра 4102 +79221148890 чкаловская автовокзал">
             <a href="product.html" class="profile-card__media">
               <picture>
                 <source srcset="img/catalog/item-3.webp 1x, img/catalog/item-3@2x.webp 2x" type="image/webp">
@@ -229,7 +235,7 @@
                   <span>Фото проверено</span>
                 </span>
               </div>
-              <button type="button" class="card-fav-btn is-active" data-fav-id="4102" aria-label="В избранное">
+              <button type="button" class="card-fav-btn" data-fav-id="4102" aria-label="В избранное">
                 <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 16.4C10 16.4 3.4 12.1 3.4 7.3C3.4 5.2 5 3.6 7 3.6C8.3 3.6 9.4 4.2 10 5.2C10.6 4.2 11.7 3.6 13 3.6C15 3.6 16.6 5.2 16.6 7.3C16.6 12.1 10 16.4 10 16.4Z" stroke="currentColor" stroke-width="1.7"/></svg>
               </button>
             </a>
@@ -248,6 +254,325 @@
               </div>
             </div>
           </article>
+
+          <!-- Card 4 -->
+          <article class="profile-card" data-order="4" data-new="12" data-id="5210" data-district="Центр" data-metro="Динамо" data-price="9000" data-age="26" data-height="174" data-type="Брюнетка" data-services="classic,bdsm,deep,gfe" data-extra="verified,video,apartments,outcall" data-search="амалин velvet 5210 +79129901122 динамо центр bdsm">
+            <a href="product.html" class="profile-card__media">
+              <picture>
+                <source srcset="img/catalog/item-4.webp 1x, img/catalog/item-4@2x.webp 2x" type="image/webp">
+                <img src="img/catalog/item-4.jpg" srcset="img/catalog/item-4@2x.jpg 2x" alt="Амалин, 26" class="profile-card__img">
+              </picture>
+              <div class="card-badges">
+                <span class="badge-pill badge-pill--top">TOP</span>
+                <span class="badge-pill badge-pill--verified">
+                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.8 8.8L9.8 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Фото проверено</span>
+                </span>
+                <span class="badge-pill badge-pill--video">
+                  <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3.5 2.5L9.5 6L3.5 9.5V2.5Z" fill="currentColor"/></svg>
+                  <span>Видео</span>
+                </span>
+              </div>
+              <button type="button" class="card-fav-btn" data-fav-id="5210" aria-label="В избранное">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 16.4C10 16.4 3.4 12.1 3.4 7.3C3.4 5.2 5 3.6 7 3.6C8.3 3.6 9.4 4.2 10 5.2C10.6 4.2 11.7 3.6 13 3.6C15 3.6 16.6 5.2 16.6 7.3C16.6 12.1 10 16.4 10 16.4Z" stroke="currentColor" stroke-width="1.7"/></svg>
+              </button>
+            </a>
+            <div class="profile-card__body">
+              <a href="product.html" class="profile-card__title-row">
+                <span class="profile-card__name">Амалин</span><span class="profile-card__age">, 26</span>
+              </a>
+              <span class="profile-card__cat">BDSM</span>
+              <div class="profile-card__loc">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.5"/><path d="M5.2 10.5L6.8 5.5L8 8.6L9.2 5.5L10.8 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Динамо</span>
+              </div>
+              <div class="profile-card__rates">
+                <div class="profile-card__rate"><span class="profile-card__price">9 000 ₽</span><span class="profile-card__unit">1 час</span></div>
+                <div class="profile-card__rate"><span class="profile-card__price">44 000 ₽</span><span class="profile-card__unit">Ночь</span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="profile-card" data-order="5" data-new="6" data-id="6034" data-district="Ботанический" data-metro="Ботаническая" data-price="3000" data-age="22" data-height="165" data-type="Шатенка" data-services="classic,massage,kuni" data-extra="verified,apartments" data-search="соня 6034 +79045512030 ботаническая ботанический массаж">
+            <a href="product.html" class="profile-card__media">
+              <picture>
+                <source srcset="img/catalog/item-5.webp 1x, img/catalog/item-5@2x.webp 2x" type="image/webp">
+                <img src="img/catalog/item-5.jpg" srcset="img/catalog/item-5@2x.jpg 2x" alt="Соня, 22" class="profile-card__img">
+              </picture>
+              <div class="card-badges">
+                <span class="badge-pill badge-pill--verified">
+                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.8 8.8L9.8 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Фото проверено</span>
+                </span>
+              </div>
+              <button type="button" class="card-fav-btn" data-fav-id="6034" aria-label="В избранное">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 16.4C10 16.4 3.4 12.1 3.4 7.3C3.4 5.2 5 3.6 7 3.6C8.3 3.6 9.4 4.2 10 5.2C10.6 4.2 11.7 3.6 13 3.6C15 3.6 16.6 5.2 16.6 7.3C16.6 12.1 10 16.4 10 16.4Z" stroke="currentColor" stroke-width="1.7"/></svg>
+              </button>
+            </a>
+            <div class="profile-card__body">
+              <a href="product.html" class="profile-card__title-row">
+                <span class="profile-card__name">Соня Релакс</span><span class="profile-card__age">, 22</span>
+              </a>
+              <span class="profile-card__cat">Массажистки</span>
+              <div class="profile-card__loc">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.5"/><path d="M5.2 10.5L6.8 5.5L8 8.6L9.2 5.5L10.8 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Ботаническая</span>
+              </div>
+              <div class="profile-card__rates">
+                <div class="profile-card__rate"><span class="profile-card__price">3 000 ₽</span><span class="profile-card__unit">1 час</span></div>
+                <div class="profile-card__rate"><span class="profile-card__price">15 000 ₽</span><span class="profile-card__unit">Ночь</span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="profile-card" data-order="6" data-new="11" data-id="6189" data-district="ВИЗ" data-metro="Площадь 1905 года" data-price="5500" data-age="20" data-height="170" data-type="Блондинка" data-services="classic,mbr,deep,gfe" data-extra="verified,video,outcall,apartments" data-search="дарина 6189 +79123349012 виз площадь 1905 года">
+            <a href="product.html" class="profile-card__media">
+              <picture>
+                <source srcset="img/catalog/item-6.webp 1x, img/catalog/item-6@2x.webp 2x" type="image/webp">
+                <img src="img/catalog/item-6.jpg" srcset="img/catalog/item-6@2x.jpg 2x" alt="Дарина, 20" class="profile-card__img">
+              </picture>
+              <div class="card-badges">
+                <span class="badge-pill badge-pill--verified">
+                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.8 8.8L9.8 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Фото проверено</span>
+                </span>
+                <span class="badge-pill badge-pill--video">
+                  <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3.5 2.5L9.5 6L3.5 9.5V2.5Z" fill="currentColor"/></svg>
+                  <span>Видео</span>
+                </span>
+              </div>
+              <button type="button" class="card-fav-btn" data-fav-id="6189" aria-label="В избранное">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 16.4C10 16.4 3.4 12.1 3.4 7.3C3.4 5.2 5 3.6 7 3.6C8.3 3.6 9.4 4.2 10 5.2C10.6 4.2 11.7 3.6 13 3.6C15 3.6 16.6 5.2 16.6 7.3C16.6 12.1 10 16.4 10 16.4Z" stroke="currentColor" stroke-width="1.7"/></svg>
+              </button>
+            </a>
+            <div class="profile-card__body">
+              <a href="product.html" class="profile-card__title-row">
+                <span class="profile-card__name">Дарина GFE</span><span class="profile-card__age">, 20</span>
+              </a>
+              <span class="profile-card__cat">Индивидуалки</span>
+              <div class="profile-card__loc">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 14C8 14 12.5 10 12.5 6.3C12.5 3.8 10.5 1.8 8 1.8C5.5 1.8 3.5 3.8 3.5 6.3C3.5 10 8 14 8 14Z" stroke="currentColor" stroke-width="1.4"/></svg>
+                <span>ВИЗ · Центр</span>
+              </div>
+              <div class="profile-card__rates">
+                <div class="profile-card__rate"><span class="profile-card__price">5 500 ₽</span><span class="profile-card__unit">1 час</span></div>
+                <div class="profile-card__rate"><span class="profile-card__price">28 000 ₽</span><span class="profile-card__unit">Ночь</span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 7 -->
+          <article class="profile-card" data-order="7" data-new="5" data-id="7140" data-district="Пионерский" data-metro="Уральская" data-price="3000" data-age="27" data-height="164" data-type="Рыжая" data-services="classic,kuni,massage" data-extra="verified,apartments" data-search="викуля 7140 +79086623140 уральская пионерский">
+            <a href="product.html" class="profile-card__media">
+              <picture>
+                <source srcset="img/catalog/item-7.webp 1x, img/catalog/item-7@2x.webp 2x" type="image/webp">
+                <img src="img/catalog/item-7.jpg" srcset="img/catalog/item-7@2x.jpg 2x" alt="Викуля, 27" class="profile-card__img">
+              </picture>
+              <div class="card-badges">
+                <span class="badge-pill badge-pill--verified">
+                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.8 8.8L9.8 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Фото проверено</span>
+                </span>
+              </div>
+              <button type="button" class="card-fav-btn" data-fav-id="7140" aria-label="В избранное">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 16.4C10 16.4 3.4 12.1 3.4 7.3C3.4 5.2 5 3.6 7 3.6C8.3 3.6 9.4 4.2 10 5.2C10.6 4.2 11.7 3.6 13 3.6C15 3.6 16.6 5.2 16.6 7.3C16.6 12.1 10 16.4 10 16.4Z" stroke="currentColor" stroke-width="1.7"/></svg>
+              </button>
+            </a>
+            <div class="profile-card__body">
+              <a href="product.html" class="profile-card__title-row">
+                <span class="profile-card__name">Викуля</span><span class="profile-card__age">, 27</span>
+              </a>
+              <span class="profile-card__cat">Девушки</span>
+              <div class="profile-card__loc">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.5"/><path d="M5.2 10.5L6.8 5.5L8 8.6L9.2 5.5L10.8 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Уральская</span>
+              </div>
+              <div class="profile-card__rates">
+                <div class="profile-card__rate"><span class="profile-card__price">3 000 ₽</span><span class="profile-card__unit">1 час</span></div>
+                <div class="profile-card__rate"><span class="profile-card__price">16 000 ₽</span><span class="profile-card__unit">Ночь</span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 8 -->
+          <article class="profile-card" data-order="8" data-new="8" data-id="7392" data-district="Центр" data-metro="Площадь 1905 года" data-price="10000" data-age="25" data-height="175" data-type="Блондинка" data-services="classic,gfe,kuni,deep" data-extra="verified,video,apartments,outcall" data-search="оливия 7392 +79120057788 площадь 1905 года центр элитные">
+            <a href="product.html" class="profile-card__media">
+              <picture>
+                <source srcset="img/catalog/item-8.webp 1x, img/catalog/item-8@2x.webp 2x" type="image/webp">
+                <img src="img/catalog/item-8.jpg" srcset="img/catalog/item-8@2x.jpg 2x" alt="Оливия, 25" class="profile-card__img">
+              </picture>
+              <div class="card-badges">
+                <span class="badge-pill badge-pill--top">TOP</span>
+                <span class="badge-pill badge-pill--verified">
+                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.8 8.8L9.8 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Фото проверено</span>
+                </span>
+                <span class="badge-pill badge-pill--video">
+                  <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3.5 2.5L9.5 6L3.5 9.5V2.5Z" fill="currentColor"/></svg>
+                  <span>Видео</span>
+                </span>
+              </div>
+              <button type="button" class="card-fav-btn" data-fav-id="7392" aria-label="В избранное">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 16.4C10 16.4 3.4 12.1 3.4 7.3C3.4 5.2 5 3.6 7 3.6C8.3 3.6 9.4 4.2 10 5.2C10.6 4.2 11.7 3.6 13 3.6C15 3.6 16.6 5.2 16.6 7.3C16.6 12.1 10 16.4 10 16.4Z" stroke="currentColor" stroke-width="1.7"/></svg>
+              </button>
+            </a>
+            <div class="profile-card__body">
+              <a href="product.html" class="profile-card__title-row">
+                <span class="profile-card__name">Оливия VIP</span><span class="profile-card__age">, 25</span>
+              </a>
+              <span class="profile-card__cat">Элитные</span>
+              <div class="profile-card__loc">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.5"/><path d="M5.2 10.5L6.8 5.5L8 8.6L9.2 5.5L10.8 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Площадь 1905 года</span>
+              </div>
+              <div class="profile-card__rates">
+                <div class="profile-card__rate"><span class="profile-card__price">10 000 ₽</span><span class="profile-card__unit">1 час</span></div>
+                <div class="profile-card__rate"><span class="profile-card__price">48 000 ₽</span><span class="profile-card__unit">Ночь</span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 9 -->
+          <article class="profile-card" data-order="9" data-new="4" data-id="7518" data-district="Академический" data-metro="Чкаловская" data-price="2500" data-age="19" data-height="161" data-type="Шатенка" data-services="classic,mbr" data-extra="verified,apartments,outcall" data-search="ева 7518 +79227714509 академический чкаловская">
+            <a href="product.html" class="profile-card__media">
+              <picture>
+                <source srcset="img/catalog/item-1.webp 1x, img/catalog/item-1@2x.webp 2x" type="image/webp">
+                <img src="img/catalog/item-1.jpg" srcset="img/catalog/item-1@2x.jpg 2x" alt="Ева, 19" class="profile-card__img">
+              </picture>
+              <div class="card-badges">
+                <span class="badge-pill badge-pill--verified">
+                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.8 8.8L9.8 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Фото проверено</span>
+                </span>
+              </div>
+              <button type="button" class="card-fav-btn" data-fav-id="7518" aria-label="В избранное">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 16.4C10 16.4 3.4 12.1 3.4 7.3C3.4 5.2 5 3.6 7 3.6C8.3 3.6 9.4 4.2 10 5.2C10.6 4.2 11.7 3.6 13 3.6C15 3.6 16.6 5.2 16.6 7.3C16.6 12.1 10 16.4 10 16.4Z" stroke="currentColor" stroke-width="1.7"/></svg>
+              </button>
+            </a>
+            <div class="profile-card__body">
+              <a href="product.html" class="profile-card__title-row">
+                <span class="profile-card__name">Ева</span><span class="profile-card__age">, 19</span>
+              </a>
+              <span class="profile-card__cat">Девушки</span>
+              <div class="profile-card__loc">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 14C8 14 12.5 10 12.5 6.3C12.5 3.8 10.5 1.8 8 1.8C5.5 1.8 3.5 3.8 3.5 6.3C3.5 10 8 14 8 14Z" stroke="currentColor" stroke-width="1.4"/></svg>
+                <span>Академический</span>
+              </div>
+              <div class="profile-card__rates">
+                <div class="profile-card__rate"><span class="profile-card__price">2 500 ₽</span><span class="profile-card__unit">1 час</span></div>
+                <div class="profile-card__rate"><span class="profile-card__price">14 000 ₽</span><span class="profile-card__unit">Ночь</span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 10 -->
+          <article class="profile-card" data-order="10" data-new="3" data-id="7804" data-district="Уралмаш" data-metro="Уралмаш" data-price="3000" data-age="29" data-height="169" data-type="Брюнетка" data-services="classic,deep,massage" data-extra="verified,video,apartments" data-search="кира 7804 +79028831920 уралмаш">
+            <a href="product.html" class="profile-card__media">
+              <picture>
+                <source srcset="img/catalog/item-2.webp 1x, img/catalog/item-2@2x.webp 2x" type="image/webp">
+                <img src="img/catalog/item-2.jpg" srcset="img/catalog/item-2@2x.jpg 2x" alt="Кира, 29" class="profile-card__img">
+              </picture>
+              <div class="card-badges">
+                <span class="badge-pill badge-pill--verified">
+                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.8 8.8L9.8 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Фото проверено</span>
+                </span>
+                <span class="badge-pill badge-pill--video">
+                  <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3.5 2.5L9.5 6L3.5 9.5V2.5Z" fill="currentColor"/></svg>
+                  <span>Видео</span>
+                </span>
+              </div>
+              <button type="button" class="card-fav-btn" data-fav-id="7804" aria-label="В избранное">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 16.4C10 16.4 3.4 12.1 3.4 7.3C3.4 5.2 5 3.6 7 3.6C8.3 3.6 9.4 4.2 10 5.2C10.6 4.2 11.7 3.6 13 3.6C15 3.6 16.6 5.2 16.6 7.3C16.6 12.1 10 16.4 10 16.4Z" stroke="currentColor" stroke-width="1.7"/></svg>
+              </button>
+            </a>
+            <div class="profile-card__body">
+              <a href="product.html" class="profile-card__title-row">
+                <span class="profile-card__name">Кира</span><span class="profile-card__age">, 29</span>
+              </a>
+              <span class="profile-card__cat">Индивидуалки</span>
+              <div class="profile-card__loc">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.5"/><path d="M5.2 10.5L6.8 5.5L8 8.6L9.2 5.5L10.8 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Уралмаш</span>
+              </div>
+              <div class="profile-card__rates">
+                <div class="profile-card__rate"><span class="profile-card__price">3 000 ₽</span><span class="profile-card__unit">1 час</span></div>
+                <div class="profile-card__rate"><span class="profile-card__price">14 500 ₽</span><span class="profile-card__unit">Ночь</span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 11 -->
+          <article class="profile-card" data-order="11" data-new="2" data-id="8015" data-district="Автовокзал" data-metro="Геологическая" data-price="4500" data-age="24" data-height="171" data-type="Блондинка" data-services="classic,mbr,kuni" data-extra="verified,apartments,outcall" data-search="милана 8015 +79126408115 геологическая автовокзал">
+            <a href="product.html" class="profile-card__media">
+              <picture>
+                <source srcset="img/catalog/item-3.webp 1x, img/catalog/item-3@2x.webp 2x" type="image/webp">
+                <img src="img/catalog/item-3.jpg" srcset="img/catalog/item-3@2x.jpg 2x" alt="Милана, 24" class="profile-card__img">
+              </picture>
+              <div class="card-badges">
+                <span class="badge-pill badge-pill--verified">
+                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.8 8.8L9.8 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Фото проверено</span>
+                </span>
+              </div>
+              <button type="button" class="card-fav-btn" data-fav-id="8015" aria-label="В избранное">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 16.4C10 16.4 3.4 12.1 3.4 7.3C3.4 5.2 5 3.6 7 3.6C8.3 3.6 9.4 4.2 10 5.2C10.6 4.2 11.7 3.6 13 3.6C15 3.6 16.6 5.2 16.6 7.3C16.6 12.1 10 16.4 10 16.4Z" stroke="currentColor" stroke-width="1.7"/></svg>
+              </button>
+            </a>
+            <div class="profile-card__body">
+              <a href="product.html" class="profile-card__title-row">
+                <span class="profile-card__name">Милана</span><span class="profile-card__age">, 24</span>
+              </a>
+              <span class="profile-card__cat">Девушки</span>
+              <div class="profile-card__loc">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.5"/><path d="M5.2 10.5L6.8 5.5L8 8.6L9.2 5.5L10.8 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Геологическая</span>
+              </div>
+              <div class="profile-card__rates">
+                <div class="profile-card__rate"><span class="profile-card__price">4 500 ₽</span><span class="profile-card__unit">1 час</span></div>
+                <div class="profile-card__rate"><span class="profile-card__price">22 000 ₽</span><span class="profile-card__unit">Ночь</span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 12 -->
+          <article class="profile-card" data-order="12" data-new="1" data-id="8244" data-district="Ботанический" data-metro="Ботаническая" data-price="6500" data-age="34" data-height="172" data-type="Брюнетка" data-services="classic,massage,bdsm,deep" data-extra="verified,video,apartments" data-search="александра 8244 +79125120099 ботаническая ботанический">
+            <a href="product.html" class="profile-card__media">
+              <picture>
+                <source srcset="img/catalog/item-4.webp 1x, img/catalog/item-4@2x.webp 2x" type="image/webp">
+                <img src="img/catalog/item-4.jpg" srcset="img/catalog/item-4@2x.jpg 2x" alt="Александра, 34" class="profile-card__img">
+              </picture>
+              <div class="card-badges">
+                <span class="badge-pill badge-pill--verified">
+                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.8 8.8L9.8 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Фото проверено</span>
+                </span>
+                <span class="badge-pill badge-pill--video">
+                  <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3.5 2.5L9.5 6L3.5 9.5V2.5Z" fill="currentColor"/></svg>
+                  <span>Видео</span>
+                </span>
+              </div>
+              <button type="button" class="card-fav-btn" data-fav-id="8244" aria-label="В избранное">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 16.4C10 16.4 3.4 12.1 3.4 7.3C3.4 5.2 5 3.6 7 3.6C8.3 3.6 9.4 4.2 10 5.2C10.6 4.2 11.7 3.6 13 3.6C15 3.6 16.6 5.2 16.6 7.3C16.6 12.1 10 16.4 10 16.4Z" stroke="currentColor" stroke-width="1.7"/></svg>
+              </button>
+            </a>
+            <div class="profile-card__body">
+              <a href="product.html" class="profile-card__title-row">
+                <span class="profile-card__name">Александра</span><span class="profile-card__age">, 34</span>
+              </a>
+              <span class="profile-card__cat">Элитные</span>
+              <div class="profile-card__loc">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.5"/><path d="M5.2 10.5L6.8 5.5L8 8.6L9.2 5.5L10.8 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Ботаническая</span>
+              </div>
+              <div class="profile-card__rates">
+                <div class="profile-card__rate"><span class="profile-card__price">6 500 ₽</span><span class="profile-card__unit">1 час</span></div>
+                <div class="profile-card__rate"><span class="profile-card__price">32 000 ₽</span><span class="profile-card__unit">Ночь</span></div>
+              </div>
+            </div>
+          </article>
     </section>
 
     <!-- Empty State -->
@@ -262,6 +587,7 @@
         <button type="button" class="btn-outline" id="favRestoreDemoBtn" style="height: 44px; padding: 0 18px;">Вернуть демо-анкеты</button>
       </div>
     </section>
+    </div>
   </main>
 <!-- ================= FOOTER ================= -->
   <footer class="site-footer">
@@ -331,7 +657,7 @@
   </footer>
 
   <!-- ================= MOBILE BOTTOM APP TABBAR ================= -->
-  <nav class="mob-tabbar" aria-label="Нижняя навигация">
+  <nav class="mob-tabbar mob-tabbar--4" aria-label="Нижняя навигация">
     <button type="button" class="mob-tabbar__item is-active" data-drawer-open="filterDrawer">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
         <path d="M4 7H11M4 12H9M4 17H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
@@ -691,52 +1017,82 @@
     </div>
   </div>
 
-  <script src="js/app.js?v=20261225-final4"></script>
+  <script src="js/app.js?v=20261225-final5"></script>
 
   <script>
-    (function () {
-      const grid = document.getElementById('favGridWrap');
-      const empty = document.getElementById('favEmptyState');
-      const countEl = document.getElementById('favPageCount');
-      const clearBtn = document.getElementById('favClearAllBtn');
-      const restoreBtn = document.getElementById('favRestoreDemoBtn');
-      if (!grid || !empty) return;
-      const initialHTML = grid.innerHTML;
+  (function () {
+    const FAV_KEY = 'ekaxxx_favorites_v1';
+    const grid = document.getElementById('favGridWrap');
+    const empty = document.getElementById('favEmptyState');
+    const countEl = document.getElementById('favPageCount');
+    const clearBtn = document.getElementById('favClearAllBtn');
+    if (!grid) return;
 
-      function updateFavPage() {
-        const cards = grid.querySelectorAll('.profile-card');
-        const n = cards.length;
-        grid.hidden = n === 0;
-        empty.hidden = n > 0;
-        if (clearBtn) clearBtn.style.display = n > 0 ? '' : 'none';
-        if (countEl) {
-          const word = n === 1 ? 'анкета' : (n >= 2 && n <= 4 ? 'анкеты' : 'анкет');
-          countEl.textContent = n + ' ' + word;
+    const allCards = Array.from(grid.querySelectorAll('.profile-card'));
+    const allIds = allCards.map((c) => c.getAttribute('data-id')).filter(Boolean);
+
+    function readFavs() {
+      try {
+        const raw = localStorage.getItem(FAV_KEY);
+        if (raw === null) {
+          const def = allIds.slice(0, 3);
+          localStorage.setItem(FAV_KEY, JSON.stringify(def));
+          return def;
         }
+        const arr = JSON.parse(raw);
+        if (!Array.isArray(arr)) return [];
+        // Keep only IDs that exist in catalog so counter ALWAYS matches visible cards
+        const valid = arr.filter((id) => allIds.includes(String(id)));
+        if (valid.length !== arr.length) localStorage.setItem(FAV_KEY, JSON.stringify(valid));
+        return valid;
+      } catch (_) {
+        return allIds.slice(0, 3);
       }
+    }
 
-      grid.addEventListener('click', (e) => {
-        const btn = e.target.closest('.card-fav-btn');
-        if (!btn) return;
-        const card = btn.closest('.profile-card');
-        if (card) {
-          card.remove();
-          updateFavPage();
-        }
+    function plural(n) {
+      const m10 = n % 10, m100 = n % 100;
+      if (m10 === 1 && m100 !== 11) return n + ' анкета';
+      if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return n + ' анкеты';
+      return n + ' анкет';
+    }
+
+    function renderFavPage() {
+      const favs = readFavs();
+      let visible = 0;
+      allCards.forEach((card) => {
+        const id = card.getAttribute('data-id');
+        const show = favs.includes(id);
+        card.style.display = show ? '' : 'none';
+        const btn = card.querySelector('.card-fav-btn');
+        if (btn) btn.classList.toggle('is-active', show);
+        if (show) visible++;
       });
-
-      clearBtn?.addEventListener('click', () => {
-        grid.innerHTML = '';
-        updateFavPage();
+      if (countEl) countEl.textContent = plural(visible);
+      if (empty) empty.hidden = visible > 0;
+      grid.style.display = visible > 0 ? '' : 'none';
+      if (clearBtn) clearBtn.style.display = visible > 0 ? '' : 'none';
+      document.querySelectorAll('[data-fav-count]').forEach((b) => {
+        b.textContent = String(visible);
+        b.setAttribute('data-count', String(visible));
       });
+    }
 
-      restoreBtn?.addEventListener('click', () => {
-        grid.innerHTML = initialHTML;
-        updateFavPage();
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        localStorage.setItem(FAV_KEY, '[]');
+        renderFavPage();
       });
+    }
 
-      updateFavPage();
-    })();
+    grid.addEventListener('click', (e) => {
+      if (e.target.closest('.card-fav-btn')) {
+        setTimeout(renderFavPage, 20);
+      }
+    });
+
+    renderFavPage();
+  })();
   </script>
 </body>
 </html>

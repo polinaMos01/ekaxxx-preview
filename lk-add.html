@@ -7,9 +7,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=20261225-final">
-  <link rel="stylesheet" href="css/main.css?v=20261225-final4">
-  <link rel="stylesheet" href="css/lk.css?v=20261225-final">
+  <link rel="stylesheet" href="css/tokens.css?v=20261225-final5">
+  <link rel="stylesheet" href="css/main.css?v=20261225-final5">
+  <link rel="stylesheet" href="css/lk.css?v=20261225-final5">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body class="lk-body">
 
@@ -364,18 +365,20 @@
     </label>
   </section>
 
-  <!-- SECTION 5: MAP -->
+  <!-- SECTION 5: INTERACTIVE MAP (draggable pin + address search, like spbrelax) -->
   <section class="lk-card" id="secLocation">
     <h2 class="lk-card__title">Местоположение на карте</h2>
+    <p class="lk-card__sub">Перетащите метку или нажмите на нужную точку на карте Екатеринбурга, чтобы указать примерный район встречи.</p>
     <div class="lk-toolbar__group" style="margin-bottom: 14px;">
-      <input class="form-input" type="text" style="flex: 1 1 260px;" placeholder="Укажите адрес в Екатеринбурге (например: ул. Малышева, 36)">
-      <button type="button" class="btn-outline" style="height: 48px;">Найти</button>
+      <input class="form-input" id="lkMapAddress" type="text" style="flex: 1 1 260px;" placeholder="Введите адрес (например: ул. Малышева, 36)">
+      <button type="button" class="btn-gradient" id="lkMapSearchBtn" style="height: 44px; padding: 0 22px;">Поиск</button>
     </div>
-    <div class="location-map-card" style="margin-top: 0;">
-      <div class="location-map-card__visual" style="height: 240px;">
-        <img src="img/map-screen.jpg" alt="Карта Екатеринбурга">
-        <span class="location-map-card__pin">м. Площадь 1905 года · Центр</span>
-      </div>
+    <input type="hidden" name="lat" id="lkMapLat" value="56.838011">
+    <input type="hidden" name="lng" id="lkMapLng" value="60.597465">
+    <div id="lkAddMap" class="lk-interactive-map" aria-label="Интерактивная карта Екатеринбурга"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--text-muted);">
+      <span>Выбранные координаты: <strong id="lkMapCoords" style="color:var(--text-primary);">56.8380, 60.5975</strong></span>
+      <span>Точный адрес гостям не показывается</span>
     </div>
 
     <div class="form-status" style="margin-top: 16px;"></div>
@@ -446,7 +449,68 @@
     </nav>
   </aside>
 
-  <script src="js/app.js?v=20261225-final4"></script>
-  <script src="js/lk.js?v=20261225-final"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    (function () {
+      const el = document.getElementById('lkAddMap');
+      if (!el || typeof L === 'undefined') return;
+      const latInp = document.getElementById('lkMapLat');
+      const lngInp = document.getElementById('lkMapLng');
+      const coordsOut = document.getElementById('lkMapCoords');
+      const addrInp = document.getElementById('lkMapAddress');
+      const searchBtn = document.getElementById('lkMapSearchBtn');
+
+      const map = L.map(el, { zoomControl: true }).setView([56.838011, 60.597465], 14);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '&copy; OpenStreetMap'
+      }).addTo(map);
+
+      const pinIcon = L.divIcon({
+        className: 'ekaxxx-pin-wrap',
+        html: '<div class="ekaxxx-pin"><span class="ekaxxx-pin__dot"></span><span class="ekaxxx-pin__tag">Я здесь!</span></div>',
+        iconSize: [110, 56],
+        iconAnchor: [55, 22]
+      });
+
+      const marker = L.marker([56.838011, 60.597465], { draggable: true, icon: pinIcon }).addTo(map);
+
+      function updatePos(lat, lng) {
+        latInp.value = lat.toFixed(6);
+        lngInp.value = lng.toFixed(6);
+        if (coordsOut) coordsOut.textContent = `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
+      }
+
+      marker.on('dragend', () => {
+        const p = marker.getLatLng();
+        updatePos(p.lat, p.lng);
+      });
+
+      map.on('click', (e) => {
+        marker.setLatLng(e.latlng);
+        updatePos(e.latlng.lat, e.latlng.lng);
+      });
+
+      async function searchAddr() {
+        const q = (addrInp && addrInp.value || '').trim();
+        if (!q) return;
+        try {
+          const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent('Екатеринбург, ' + q));
+          const data = await r.json();
+          if (data && data[0]) {
+            const lat = parseFloat(data[0].lat), lng = parseFloat(data[0].lon);
+            map.setView([lat, lng], 16);
+            marker.setLatLng([lat, lng]);
+            updatePos(lat, lng);
+          }
+        } catch (_) {}
+      }
+
+      if (searchBtn) searchBtn.addEventListener('click', searchAddr);
+      if (addrInp) addrInp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); searchAddr(); } });
+    })();
+  </script>
+  <script src="js/app.js?v=20261225-final5"></script>
+  <script src="js/lk.js?v=20261225-final5"></script>
 </body>
 </html>

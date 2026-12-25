@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Анкеты на карте Екатеринбурга — EKAXXX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=20261225-final5">
+  <link rel="stylesheet" href="css/main.css?v=20261225-final5">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <style>
+    .map-page { padding: 20px 0 36px; }
+    .map-page__head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .map-page__title { font-family: var(--font-display); font-size: clamp(22px, 2.8vw, 30px); font-weight: 800; margin: 0; }
+    .map-page__sub { font-size: 14px; color: var(--text-secondary); margin: 4px 0 0; }
+    .map-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .map-chip {
+      height: 36px; padding: 0 14px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-default); background: var(--bg-card);
+      color: var(--text-secondary); font-size: 13px; font-weight: 700;
+      transition: all 0.16s ease;
+    }
+    .map-chip:hover { border-color: var(--accent-border); color: var(--accent-violet); }
+    .map-chip.is-active { background: var(--gradient-brand); color: #fff; border-color: transparent; }
+
+    .ekaxxx-map-shell {
+      position: relative; width: 100%; height: calc(100vh - 255px); min-height: 480px;
+      border-radius: var(--radius-lg); overflow: hidden;
+      border: 1px solid var(--border-default); box-shadow: var(--shadow-sm);
+      background: #eef0f6;
+    }
+    #ekaxxxFullMap { width: 100%; height: 100%; z-index: 1; }
+
+    /* Cluster circles (brand gradient like intimkzn.one/map) */
+    .ekaxxx-cluster {
+      background: transparent; border: none;
+    }
+    .ekaxxx-cluster__circle {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--gradient-brand);
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 6px rgba(124, 92, 230, 0.22), 0 8px 20px rgba(24, 20, 42, 0.26);
+      color: #fff; font-family: var(--font-sans); font-size: 16px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.18s ease;
+    }
+    .ekaxxx-cluster__circle:hover { transform: scale(1.08); }
+
+    /* Avatar pins on map */
+    .ekaxxx-map-avatar-pin { background: transparent; border: none; }
+    .ekaxxx-map-avatar {
+      position: relative; width: 52px; height: 52px; border-radius: 50%; padding: 2.5px;
+      background: var(--gradient-brand);
+      box-shadow: 0 0 0 4px rgba(124, 92, 230, 0.18), 0 8px 20px rgba(24, 20, 42, 0.26);
+      transition: transform 0.18s ease;
+    }
+    .ekaxxx-map-avatar:hover { transform: scale(1.1); }
+    .ekaxxx-map-avatar img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+      border: 2px solid #fff; display: block;
+    }
+    .ekaxxx-map-avatar__v {
+      position: absolute; right: -2px; bottom: -2px;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: #fff; color: var(--accent-violet); border: 1.5px solid var(--accent-violet);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    /* Leaflet popup card */
+    .leaflet-popup-content-wrapper {
+      border-radius: 14px !important; padding: 0 !important; overflow: hidden;
+      box-shadow: 0 18px 42px rgba(24, 20, 42, 0.2) !important;
+      border: 1px solid var(--border-subtle);
+    }
+    .leaflet-popup-content { margin: 0 !important; width: 236px !important; }
+    .map-pop-card { display: flex; flex-direction: column; }
+    .map-pop-card__img { width: 100%; height: 160px; object-fit: cover; display: block; }
+    .map-pop-card__body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; }
+    .map-pop-card__name { font-size: 16px; font-weight: 800; color: var(--text-primary); }
+    .map-pop-card__loc { font-size: 12.5px; color: var(--text-secondary); }
+    .map-pop-card__price { font-size: 14px; font-weight: 800; color: var(--accent-violet); }
+    .map-pop-card__btn {
+      margin-top: 4px; height: 36px; border-radius: 8px; background: var(--gradient-brand);
+      color: #fff !important; font-size: 13px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    @media (max-width: 768px) {
+      .map-page { padding: 14px 0 84px; }
+      .ekaxxx-map-shell { height: calc(100vh - 230px); min-height: 420px; border-radius: var(--radius-md); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="header-region">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 17.5C10 17.5 15.625 12.375 15.625 7.8125C15.625 4.7059 13.1066 2.1875 10 2.1875C6.8934 2.1875 4.375 4.7059 4.375 7.8125C4.375 12.375 10 17.5 10 17.5Z" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="10" cy="7.8125" r="2.1875" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+          <span>Екатеринбург</span>
+        </div>
+        <div class="header-actions">
+          <a href="home.html" class="header-icon-btn"><span>Каталог анкет</span></a>
+          <a href="favorites.html" class="header-icon-btn" title="Избранные анкеты">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.5C12 20.5 3.5 15.1 3.5 9.25C3.5 6.45 5.65 4.25 8.35 4.25C10.05 4.25 11.45 5.15 12 6.45C12.55 5.15 13.95 4.25 15.65 4.25C18.35 4.25 20.5 6.45 20.5 9.25C20.5 15.1 12 20.5 12 20.5Z" fill="#f06bb4" fill-opacity="0.22" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Избранное</span>
+            <span class="header-icon-btn__badge" data-fav-count data-count="0">0</span>
+          </a>
+          <a href="lk-profiles.html" class="header-icon-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.75" fill="#9b72f2" fill-opacity="0.24" stroke="currentColor" stroke-width="1.75"/><path d="M5 18.8C5 15.9 7.8 14.2 12 14.2C16.2 14.2 19 15.9 19 18.8C19 19.6 18.3 20.2 17.5 20.2H6.5C5.7 20.2 5 19.6 5 18.8Z" fill="#9b72f2" fill-opacity="0.24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></svg>
+            <span>Вход</span>
+          </a>
+          <a href="lk-add.html" class="btn-gradient"><span>Добавить анкету</span></a>
+        </div>
+      </div>
+
+      <div class="header-bottom">
+        <div class="header-brand-wrap">
+          <a href="home.html" class="brand-logo" aria-label="EKAXXX Екатеринбург">
+            <span>EKA<span class="brand-logo__accent">XXX</span></span>
+            <span class="brand-logo__age">18+</span>
+          </a>
+        </div>
+        <nav class="header-nav" aria-label="Основные разделы">
+          <a href="home.html" class="header-nav__link">Все анкеты</a>
+          <a href="map.html" class="header-nav__link is-active">Анкеты на карте</a>
+          <a href="favorites.html" class="header-nav__link">Избранное</a>
+          <a href="lk-profiles.html" class="header-nav__link">Личный кабинет</a>
+        </nav>
+      </div>
+
+      <div class="mob-topbar">
+        <a href="home.html" class="brand-logo">
+          <span>EKA<span class="brand-logo__accent">XXX</span></span>
+          <span class="brand-logo__age">18+</span>
+        </a>
+        <div class="mob-topbar__actions">
+          <a href="favorites.html" class="mob-icon-btn" aria-label="Избранное">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.5C12 20.5 3.5 15.1 3.5 9.25C3.5 6.45 5.65 4.25 8.35 4.25C10.05 4.25 11.45 5.15 12 6.45C12.55 5.15 13.95 4.25 15.65 4.25C18.35 4.25 20.5 6.45 20.5 9.25C20.5 15.1 12 20.5 12 20.5Z" fill="#f06bb4" fill-opacity="0.22" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="header-icon-btn__badge" data-fav-count data-count="0">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="map-page">
+    <div class="container">
+      <div class="map-page__head">
+        <div>
+          <h1 class="map-page__title">Анкеты на карте Екатеринбурга</h1>
+          <p class="map-page__sub">Анкеты, которые указали примерный район встречи на карте. Нажмите на кластер или фото, чтобы открыть карточку.</p>
+        </div>
+        <span class="live-counter"><span class="live-counter__dot"></span><span id="mapProfilesCount">16 анкет на карте</span></span>
+      </div>
+
+      <div class="map-chips" id="mapFilterChips">
+        <button type="button" class="map-chip is-active" data-mf="all">Все анкеты</button>
+        <button type="button" class="map-chip" data-mf="verified">Фото проверено</button>
+        <button type="button" class="map-chip" data-mf="video">С видео</button>
+        <button type="button" class="map-chip" data-mf="cheap">до 5 000 ₽</button>
+        <button type="button" class="map-chip" data-mf="vip">Элитные от 6 000 ₽</button>
+      </div>
+
+      <div class="ekaxxx-map-shell">
+        <div id="ekaxxxFullMap" aria-label="Интерактивная карта анкет Екатеринбурга"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MOBILE BOTTOM APP TABBAR (4 items: Поиск | Карта | Профиль | Меню) -->
+  <nav class="mob-tabbar mob-tabbar--4" aria-label="Нижняя навигация">
+    <a href="home.html" class="mob-tabbar__item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="15.8" cy="11.5" r="4.2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8"/><path d="M18.9 14.7L21.2 17M3.5 7H10.5M3.5 12H8.8M3.5 17H9.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Поиск</span>
+    </a>
+    <a href="map.html" class="mob-tabbar__item is-active">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.5C12 20.5 18.2 15 18.2 9.8C18.2 6.4 15.4 3.6 12 3.6C8.6 3.6 5.8 6.4 5.8 9.8C5.8 15 12 20.5 12 20.5Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.75"/><circle cx="12" cy="9.8" r="2.4" stroke="currentColor" stroke-width="1.75"/></svg>
+      <span>Карта</span>
+    </a>
+    <a href="lk-profiles.html" class="mob-tabbar__item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.75" fill="#9b72f2" fill-opacity="0.24" stroke="currentColor" stroke-width="1.75"/><path d="M5 18.8C5 15.9 7.8 14.2 12 14.2C16.2 14.2 19 15.9 19 18.8C19 19.6 18.3 20.2 17.5 20.2H6.5C5.7 20.2 5 19.6 5 18.8Z" fill="#9b72f2" fill-opacity="0.24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></svg>
+      <span>Профиль</span>
+    </a>
+    <a href="home.html#catalog" class="mob-tabbar__item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.6"/><path d="M4 12.5H20M4 17.5H15.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <span>Меню</span>
+    </a>
+  </nav>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script>
+    (function () {
+      const PROFILES = [
+        { name: 'Прекрасная Эля', age: 23, metro: 'Площадь 1905 года', price: 5000, night: 24000, img: 'img/catalog/item-1.jpg', lat: 56.8380, lng: 60.5975, verified: true, video: true },
+        { name: 'Лика', age: 24, metro: 'Геологическая', price: 6000, night: 30000, img: 'img/catalog/item-2.jpg', lat: 56.8266, lng: 60.6032, verified: true, video: true },
+        { name: 'Клеопатра', age: 21, metro: 'Динамо', price: 4500, night: 22000, img: 'img/catalog/item-3.jpg', lat: 56.8478, lng: 60.5994, verified: true, video: false },
+        { name: 'Амалия', age: 26, metro: 'Чкаловская', price: 7000, night: 34000, img: 'img/catalog/item-4.jpg', lat: 56.8082, lng: 60.6105, verified: true, video: true },
+        { name: 'Беатрис', age: 22, metro: 'Ботаническая', price: 4000, night: 18000, img: 'img/catalog/item-5.jpg', lat: 56.7975, lng: 60.6315, verified: true, video: false },
+        { name: 'Милана', age: 25, metro: 'Уральская', price: 5000, night: 24000, img: 'img/catalog/item-6.jpg', lat: 56.8576, lng: 60.6001, verified: true, video: true },
+        { name: 'Викуля', age: 27, metro: 'Площадь 1905 года', price: 3500, night: 16000, img: 'img/catalog/item-7.jpg', lat: 56.8355, lng: 60.6062, verified: false, video: true },
+        { name: 'Оливия VIP', age: 25, metro: 'Площадь 1905 года', price: 10000, night: 48000, img: 'img/catalog/item-8.jpg', lat: 56.8398, lng: 60.5912, verified: true, video: true },
+        { name: 'Кира', age: 23, metro: 'Геологическая', price: 5000, night: 24000, img: 'img/catalog/item-2.jpg', lat: 56.8288, lng: 60.5968, verified: true, video: false },
+        { name: 'Ева', age: 21, metro: 'Академический', price: 3000, night: 14000, img: 'img/catalog/item-1.jpg', lat: 56.7862, lng: 60.5320, verified: true, video: true },
+        { name: 'София', age: 24, metro: 'Уралмаш', price: 4500, night: 21000, img: 'img/catalog/item-5.jpg', lat: 56.8876, lng: 60.6134, verified: true, video: false },
+        { name: 'Александра', age: 29, metro: 'Ботаническая', price: 6500, night: 32000, img: 'img/catalog/item-4.jpg', lat: 56.8012, lng: 60.6258, verified: true, video: true },
+        { name: 'Ника', age: 22, metro: 'ВИЗ', price: 4500, night: 20000, img: 'img/catalog/item-3.jpg', lat: 56.8342, lng: 60.5565, verified: true, video: false },
+        { name: 'Лола', age: 23, metro: 'Пионерский', price: 5000, night: 23000, img: 'img/catalog/item-6.jpg', lat: 56.8615, lng: 60.6485, verified: false, video: true },
+        { name: 'Алиса', age: 24, metro: 'Площадь 1905 года', price: 6000, night: 28000, img: 'img/catalog/item-8.jpg', lat: 56.8415, lng: 60.6140, verified: true, video: true },
+        { name: 'Диана', age: 26, metro: 'ЖБИ', price: 4000, night: 19000, img: 'img/catalog/item-7.jpg', lat: 56.8280, lng: 60.6845, verified: true, video: false }
+      ];
+
+      const map = L.map('ekaxxxFullMap', { zoomControl: true }).setView([56.8365, 60.6020], 12);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '&copy; OpenStreetMap'
+      }).addTo(map);
+
+      let clusterGroup = null;
+      const countEl = document.getElementById('mapProfilesCount');
+
+      function renderMarkers(filter) {
+        if (clusterGroup) map.removeLayer(clusterGroup);
+        clusterGroup = L.markerClusterGroup({
+          maxClusterRadius: 56,
+          iconCreateFunction: (cluster) => L.divIcon({
+            className: 'ekaxxx-cluster',
+            html: `<div class="ekaxxx-cluster__circle">${cluster.getChildCount()}</div>`,
+            iconSize: [48, 48]
+          })
+        });
+
+        const list = PROFILES.filter((p) => {
+          if (filter === 'verified') return p.verified;
+          if (filter === 'video') return p.video;
+          if (filter === 'cheap') return p.price <= 5000;
+          if (filter === 'vip') return p.price >= 6000;
+          return true;
+        });
+
+        list.forEach((p) => {
+          const ico = L.divIcon({
+            className: 'ekaxxx-map-avatar-pin',
+            html: `<div class="ekaxxx-map-avatar"><img src="${p.img}" alt="${p.name}">${p.verified ? '<span class="ekaxxx-map-avatar__v"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.8 8.8L9.8 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' : ''}</div>`,
+            iconSize: [52, 52],
+            iconAnchor: [26, 26]
+          });
+          const m = L.marker([p.lat, p.lng], { icon: ico });
+          m.bindPopup(`
+            <div class="map-pop-card">
+              <img src="${p.img}" alt="${p.name}" class="map-pop-card__img">
+              <div class="map-pop-card__body">
+                <div class="map-pop-card__name">${p.name}, ${p.age}</div>
+                <div class="map-pop-card__loc">м. ${p.metro}</div>
+                <div class="map-pop-card__price">${p.price.toLocaleString('ru-RU')} ₽ / час · Ночь ${p.night.toLocaleString('ru-RU')} ₽</div>
+                <a href="product.html" class="map-pop-card__btn">Открыть анкету →</a>
+              </div>
+            </div>
+          `);
+          clusterGroup.addLayer(m);
+        });
+
+        map.addLayer(clusterGroup);
+        if (countEl) countEl.textContent = `${list.length} анкет на карте`;
+      }
+
+      document.querySelectorAll('#mapFilterChips .map-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#mapFilterChips .map-chip').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          renderMarkers(btn.dataset.mf);
+        });
+      });
+
+      renderMarkers('all');
+    })();
+  </script>
+  <script src="js/app.js?v=20261225-final5"></script>
+</body>
+</html>

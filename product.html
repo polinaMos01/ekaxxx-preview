@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=20261225-final">
-  <link rel="stylesheet" href="css/main.css?v=20261225-final4">
+  <link rel="stylesheet" href="css/tokens.css?v=20261225-final5">
+  <link rel="stylesheet" href="css/main.css?v=20261225-final5">
 </head>
 <body>
 
@@ -76,6 +76,7 @@
 
         <nav class="header-nav" aria-label="Категории">
           <a href="home.html#catalog" class="header-nav__link">Поиск</a>
+          <a href="map.html" class="header-nav__link">На карте</a>
           <a href="home.html#new-profiles" class="header-nav__link">Новенькие</a>
           <a href="home.html#top-profiles" class="header-nav__link">Премиум</a>
           <a href="home.html#top-profiles" class="header-nav__link">Элитные</a>
@@ -814,7 +815,7 @@
   </footer>
 
   <!-- ================= MOBILE BOTTOM APP TABBAR ================= -->
-  <nav class="mob-tabbar" aria-label="Нижняя навигация">
+  <nav class="mob-tabbar mob-tabbar--4" aria-label="Нижняя навигация">
     <a href="home.html#catalog" class="mob-tabbar__item">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
         <path d="M4 7H11M4 12H9M4 17H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
@@ -822,6 +823,10 @@
         <path d="M19.3 14.5L21.5 16.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
       </svg>
       <span>Поиск</span>
+    </a>
+    <a href="map.html" class="mob-tabbar__item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.5C12 20.5 18.2 15 18.2 9.8C18.2 6.4 15.4 3.6 12 3.6C8.6 3.6 5.8 6.4 5.8 9.8C5.8 15 12 20.5 12 20.5Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.75"/><circle cx="12" cy="9.8" r="2.4" stroke="currentColor" stroke-width="1.75"/></svg>
+      <span>Карта</span>
     </a>
     <button type="button" class="mob-tabbar__item" data-modal-open="authModal" data-modal-tab="login">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
@@ -1095,6 +1100,6 @@
     </div>
   </div>
 
-  <script src="js/app.js?v=20261225-final4"></script>
+  <script src="js/app.js?v=20261225-final5"></script>
 </body>
 </html>
