@@ -1459,6 +1459,38 @@
     qsa('input[type="tel"]').forEach(bindPhone);
   })();
 
+  /* =========================================================================
+     13. PASSWORD VISIBILITY EYE TOGGLE (all input[type="password"])
+     ========================================================================= */
+  (function initPasswordToggles() {
+    const EYE_OPEN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12C4.6 7.8 8 5.5 12 5.5C16 5.5 19.4 7.8 21.5 12C19.4 16.2 16 18.5 12 18.5C8 18.5 4.6 16.2 2.5 12Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.75"/></svg>';
+    const EYE_OFF = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 3L21 21M10.6 10.6A2.9 2.9 0 0 0 13.4 13.4M9.4 5.8A9.8 9.8 0 0 1 12 5.5C16 5.5 19.4 7.8 21.5 12C20.7 13.6 19.6 15 18.2 16M6.2 7.8C4.6 8.9 3.4 10.3 2.5 12C4.6 16.2 8 18.5 12 18.5C13.6 18.5 15.1 18.1 16.4 17.4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    qsa('input[type="password"]').forEach((inp) => {
+      if (inp.dataset.pwdInit || inp.closest('.pwd-wrap')) return;
+      inp.dataset.pwdInit = '1';
+      const wrap = document.createElement('div');
+      wrap.className = 'pwd-wrap';
+      inp.parentNode.insertBefore(wrap, inp);
+      wrap.appendChild(inp);
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pwd-toggle';
+      btn.setAttribute('aria-label', 'Показать пароль');
+      btn.innerHTML = EYE_OPEN;
+      wrap.appendChild(btn);
+
+      btn.addEventListener('click', () => {
+        const show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        btn.classList.toggle('is-shown', show);
+        btn.setAttribute('aria-label', show ? 'Скрыть пароль' : 'Показать пароль');
+        btn.innerHTML = show ? EYE_OFF : EYE_OPEN;
+      });
+    });
+  })();
+
   syncFavUI();
   initCaptchas();
   qsa('.auth-card').forEach((card) => positionAuthIndicator(card, true));

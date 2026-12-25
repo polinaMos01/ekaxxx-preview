@@ -4419,3 +4419,40 @@ select.lk-select {
   background: var(--gradient-brand);
   color: #fff;
 }
+
+/* ==========================================================================
+   PASSWORD VISIBILITY TOGGLE (.pwd-wrap / .pwd-toggle)
+   ========================================================================== */
+.pwd-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.pwd-wrap > input {
+  padding-right: 44px !important;
+}
+
+.pwd-toggle {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.pwd-toggle:hover {
+  color: var(--accent-violet);
+  background: var(--accent-soft);
+}
+
+.pwd-toggle.is-shown {
+  color: var(--accent-violet);
+}
