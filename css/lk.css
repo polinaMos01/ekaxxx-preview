@@ -2043,3 +2043,69 @@ body.lk-body {
     grid-template-columns: 1fr;
   }
 }
+
+/* Clean Confirm Modal (Delete Account) */
+.confirm-modal {
+  max-width: 400px !important;
+  padding: 28px 26px 24px !important;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.confirm-modal__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(238, 107, 169, 0.12);
+  color: #d9468f;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.confirm-modal__title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0 0 8px;
+  letter-spacing: -0.015em;
+}
+
+.confirm-modal__text {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin: 0 0 22px;
+}
+
+.confirm-modal__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+}
+
+.confirm-modal__btn {
+  height: 44px;
+  width: 100%;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.16s ease, border-color 0.16s ease, filter 0.16s ease;
+}
+
+.confirm-modal__btn--danger {
+  background: linear-gradient(135deg, #e14b86 0%, #c9326a 100%);
+  color: #fff;
+  border: none;
+}
+
+.confirm-modal__btn--danger:hover {
+  filter: brightness(1.06);
+}
