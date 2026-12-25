@@ -1194,6 +1194,196 @@
     }, true);
   })();
 
+  /* =========================================================================
+     11. CUSTOM DATE & TIME PICKERS (.cdate / .ctime) — zero native calendars
+     ========================================================================= */
+  (function initCustomDateTimePickers() {
+    const MONTHS = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+    const pad = (n) => String(n).padStart(2, '0');
+
+    function closeAllPickers(except) {
+      qsa('.cdate.is-open, .ctime.is-open').forEach((el) => {
+        if (el !== except) el.classList.remove('is-open');
+      });
+    }
+
+    function formatRu(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return 'Выберите дату';
+      const [y, m, d] = iso.split('-');
+      return `${d}.${m}.${y}`;
+    }
+
+    function enhanceDate(inp) {
+      if (inp.dataset.cdateInit) return;
+      inp.dataset.cdateInit = '1';
+      const wrap = document.createElement('div');
+      wrap.className = 'cdate';
+      inp.parentNode.insertBefore(wrap, inp);
+      wrap.appendChild(inp);
+      inp.classList.add('cdate__native');
+      inp.tabIndex = -1;
+
+      const trig = document.createElement('button');
+      trig.type = 'button';
+      trig.className = 'cdate__trigger';
+      trig.innerHTML = `<span class="cdate__val">${formatRu(inp.value)}</span><span class="cdate__ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15.5" rx="3.2" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.75"/><path d="M3.5 9.8H20.5M8 3.2V6.4M16 3.2V6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>`;
+
+      const pop = document.createElement('div');
+      pop.className = 'cdate__popover';
+      wrap.appendChild(trig);
+      wrap.appendChild(pop);
+
+      let viewYear, viewMonth;
+      function syncViewFromVal() {
+        const parts = (inp.value || '').split('-').map(Number);
+        const now = new Date();
+        viewYear = parts[0] || now.getFullYear();
+        viewMonth = parts[1] ? parts[1] - 1 : now.getMonth();
+      }
+      syncViewFromVal();
+
+      function renderCal() {
+        const firstDay = new Date(viewYear, viewMonth, 1);
+        const startOffset = (firstDay.getDay() + 6) % 7; // Mon=0
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+        const today = new Date();
+        const todayIso = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+
+        let cells = '';
+        for (let i = 0; i < startOffset; i++) cells += '<span class="cdate__day is-empty"></span>';
+        for (let d = 1; d <= daysInMonth; d++) {
+          const iso = `${viewYear}-${pad(viewMonth + 1)}-${pad(d)}`;
+          const cls = ['cdate__day'];
+          if (iso === inp.value) cls.push('is-selected');
+          if (iso === todayIso) cls.push('is-today');
+          cells += `<button type="button" class="${cls.join(' ')}" data-iso="${iso}">${d}</button>`;
+        }
+
+        pop.innerHTML = `
+          <div class="cdate__head">
+            <button type="button" class="cdate__nav" data-nav="-1" aria-label="Предыдущий месяц">
+              <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M12.5 4.5L7 10L12.5 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <span class="cdate__month">${MONTHS[viewMonth]} ${viewYear}</span>
+            <button type="button" class="cdate__nav" data-nav="1" aria-label="Следующий месяц">
+              <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M7.5 4.5L13 10L7.5 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="cdate__weekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+          <div class="cdate__days">${cells}</div>
+          <div class="cdate__foot">
+            <button type="button" class="cdate__today-btn" data-iso="${todayIso}">Сегодня</button>
+            <span style="font-size:11.5px;color:var(--text-muted);">${formatRu(inp.value)}</span>
+          </div>
+        `;
+      }
+
+      trig.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = !wrap.classList.contains('is-open');
+        closeAllPickers(wrap);
+        if (willOpen) {
+          syncViewFromVal();
+          renderCal();
+          // Keep popover inside viewport horizontally
+          pop.style.left = '0';
+          pop.style.right = 'auto';
+          wrap.classList.add('is-open');
+          const r = pop.getBoundingClientRect();
+          if (r.right > window.innerWidth - 12) {
+            pop.style.left = 'auto';
+            pop.style.right = '0';
+          }
+        } else {
+          wrap.classList.remove('is-open');
+        }
+      });
+
+      pop.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const navBtn = e.target.closest('[data-nav]');
+        if (navBtn) {
+          viewMonth += Number(navBtn.dataset.nav);
+          if (viewMonth < 0) { viewMonth = 11; viewYear -= 1; }
+          if (viewMonth > 11) { viewMonth = 0; viewYear += 1; }
+          renderCal();
+          return;
+        }
+        const dayBtn = e.target.closest('[data-iso]');
+        if (dayBtn) {
+          inp.value = dayBtn.dataset.iso;
+          qs('.cdate__val', trig).textContent = formatRu(inp.value);
+          inp.dispatchEvent(new Event('change', { bubbles: true }));
+          wrap.classList.remove('is-open');
+        }
+      });
+    }
+
+    function enhanceTime(inp) {
+      if (inp.dataset.ctimeInit) return;
+      inp.dataset.ctimeInit = '1';
+      const wrap = document.createElement('div');
+      wrap.className = 'ctime';
+      inp.parentNode.insertBefore(wrap, inp);
+      wrap.appendChild(inp);
+      inp.classList.add('ctime__native');
+      inp.tabIndex = -1;
+
+      const trig = document.createElement('button');
+      trig.type = 'button';
+      trig.className = 'ctime__trigger';
+      trig.innerHTML = `<span class="ctime__val">${inp.value || '18:00'}</span><span class="ctime__ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.75"/><path d="M12 7.5V12L15 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+
+      const pop = document.createElement('div');
+      pop.className = 'ctime__popover';
+      const slots = [];
+      for (let h = 0; h < 24; h++) {
+        slots.push(`${pad(h)}:00`, `${pad(h)}:30`);
+      }
+      function renderTime() {
+        pop.innerHTML = `<div class="ctime__grid">${slots.map((s) => `<button type="button" class="ctime__slot${s === inp.value ? ' is-selected' : ''}" data-t="${s}">${s}</button>`).join('')}</div>`;
+      }
+
+      wrap.appendChild(trig);
+      wrap.appendChild(pop);
+
+      trig.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = !wrap.classList.contains('is-open');
+        closeAllPickers(wrap);
+        if (willOpen) {
+          renderTime();
+          wrap.classList.add('is-open');
+          const sel = qs('.ctime__slot.is-selected', pop);
+          if (sel) sel.scrollIntoView({ block: 'center' });
+        } else {
+          wrap.classList.remove('is-open');
+        }
+      });
+
+      pop.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const btn = e.target.closest('[data-t]');
+        if (btn) {
+          inp.value = btn.dataset.t;
+          qs('.ctime__val', trig).textContent = inp.value;
+          inp.dispatchEvent(new Event('change', { bubbles: true }));
+          wrap.classList.remove('is-open');
+        }
+      });
+    }
+
+    function scanPickers() {
+      qsa('input[type="date"]').forEach(enhanceDate);
+      qsa('input[type="time"]').forEach(enhanceTime);
+    }
+
+    scanPickers();
+    document.addEventListener('click', () => closeAllPickers(null));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllPickers(null); });
+    window.__ekaxxxScanPickers = scanPickers;
+  })();
+
   syncFavUI();
   initCaptchas();
   qsa('.auth-card').forEach((card) => positionAuthIndicator(card, true));

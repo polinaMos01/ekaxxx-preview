@@ -4184,3 +4184,238 @@ select.lk-select {
   color: #e11d48;
   line-height: 1.35;
 }
+
+/* ==========================================================================
+   CUSTOM DATE & TIME PICKERS (.cdate / .ctime) — zero native browser calendars
+   ========================================================================== */
+.cdate,
+.ctime {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 158px;
+}
+
+.form-field .cdate,
+.form-field .ctime {
+  display: flex;
+  width: 100%;
+}
+
+.cdate__native,
+.ctime__native {
+  position: absolute !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.cdate__trigger,
+.ctime__trigger {
+  width: 100%;
+  height: 44px;
+  padding: 0 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.lk-filter-bar .cdate__trigger {
+  height: 40px;
+  font-size: 13.5px;
+}
+
+.cdate__trigger:hover,
+.ctime__trigger:hover {
+  border-color: var(--accent-border);
+}
+
+.cdate.is-open .cdate__trigger,
+.ctime.is-open .ctime__trigger {
+  border-color: var(--accent-violet);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.cdate__ico,
+.ctime__ico {
+  color: var(--accent-violet);
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.cdate__popover,
+.ctime__popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 700;
+  width: 288px;
+  max-width: calc(100vw - 24px);
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  border: 1px solid var(--border-default);
+  box-shadow: 0 18px 46px rgba(24, 20, 42, 0.15);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-4px) scale(0.98);
+  transition: opacity 0.16s ease, transform 0.18s var(--ease-out-expo), visibility 0.16s ease;
+}
+
+.cdate.is-open .cdate__popover,
+.ctime.is-open .ctime__popover {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.cdate__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.cdate__month {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.cdate__nav {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.cdate__nav:hover {
+  background: var(--accent-soft);
+  color: var(--accent-violet);
+}
+
+.cdate__weekdays,
+.cdate__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+
+.cdate__weekdays {
+  margin-bottom: 6px;
+}
+
+.cdate__weekdays span {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding: 3px 0;
+}
+
+.cdate__day {
+  height: 34px;
+  border-radius: var(--radius-xs);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.cdate__day:hover:not(.is-selected):not(.is-empty) {
+  background: var(--accent-soft);
+  color: var(--accent-violet);
+}
+
+.cdate__day.is-today:not(.is-selected) {
+  border: 1px solid var(--accent-border);
+  color: var(--accent-violet);
+  font-weight: 800;
+}
+
+.cdate__day.is-selected {
+  background: var(--gradient-brand);
+  color: #fff;
+  font-weight: 800;
+}
+
+.cdate__day.is-empty {
+  pointer-events: none;
+}
+
+.cdate__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cdate__today-btn {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent-violet);
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.cdate__today-btn:hover {
+  background: var(--accent-soft);
+}
+
+.ctime__popover {
+  width: 240px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.ctime__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.ctime__slot {
+  height: 34px;
+  border-radius: var(--radius-xs);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.ctime__slot:hover {
+  background: var(--accent-soft);
+  color: var(--accent-violet);
+}
+
+.ctime__slot.is-selected {
+  background: var(--gradient-brand);
+  color: #fff;
+}
