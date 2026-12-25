@@ -2280,7 +2280,7 @@ body.is-demo-mode .comm-mode-demo[data-demo-only] {
 }
 
 .footer-nav-col a:hover {
-  color: #f472b6;
+  color: var(--accent-rose);
 }
 
 .footer-actions-col {
@@ -2617,6 +2617,13 @@ body.is-demo-mode .comm-mode-demo[data-demo-only] {
   border: 1px solid var(--border-subtle);
   transform: scale(0.96) translateY(10px);
   transition: transform 0.24s var(--ease-out-expo);
+}
+
+.auth-card h2,
+.auth-card .modal-title {
+  padding-right: 44px;
+  line-height: 1.25;
+  overflow-wrap: break-word;
 }
 
 .modal-backdrop.is-open .auth-card,
@@ -3028,9 +3035,9 @@ body.is-demo-mode .comm-mode-demo[data-demo-only] {
   font-size: 20px;
   font-weight: 700;
   letter-spacing: 0.22em;
-  color: #3b1d70;
+  color: var(--accent-violet);
   user-select: none;
-  text-decoration: line-through rgba(192, 38, 211, 0.35);
+  text-decoration: line-through var(--accent-border);
 }
 
 .captcha-refresh {
@@ -3293,14 +3300,14 @@ input[type="checkbox"]:not(.sr-only):not([hidden]):focus,
 input[type="checkbox"]:not(.sr-only):not([hidden]):focus-visible {
   outline: none;
   border-color: var(--accent-violet);
-  box-shadow: 0 0 0 3px rgba(167, 123, 243, 0.16);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 input[type="checkbox"]:not(.sr-only):not([hidden]):checked {
   border-color: transparent;
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M2.8 7.3L5.6 10.1L11.2 4.1' stroke='white' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"),
-    linear-gradient(135deg, #6E8BFF 0%, #A77BF3 55%, #F06BB4 100%);
+    var(--gradient-brand);
   background-size: 12px 12px, 100% 100%;
   box-shadow: none;
 }
@@ -3835,7 +3842,29 @@ a[href="favorites.html"] svg [fill-opacity],
   }
 
   .review-metrics {
-    grid-template-columns: repeat(2, 1fr);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0;
+  }
+
+  .review-metrics > div {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .review-metric__label {
+    margin-bottom: 0;
+    font-size: 12px;
+  }
+
+  .review-metric__val {
+    font-size: 12px;
   }
 
   .tariffs-matrix {
