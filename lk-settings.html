@@ -132,7 +132,7 @@
     <div class="form-status"></div>
     <div style="margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
       <button type="submit" class="btn-gradient" style="height: 44px; padding: 0 24px; font-size: 14.5px;">Сохранить изменения</button>
-      <button type="button" class="btn-danger-outline" style="height: 44px; padding: 0 20px; font-size: 14.5px;" data-lk-toggle data-toast="Запрос на удаление аккаунта отправлен">Удалить аккаунт</button>
+      <button type="button" class="btn-danger-outline" style="height: 44px; padding: 0 20px; font-size: 14.5px;" data-modal-open="deleteAccountModal">Удалить аккаунт</button>
     </div>
   </section>
 </form>
@@ -165,6 +165,31 @@
   
 
   
+  <!-- Delete Account Confirmation Modal -->
+  <div class="modal-backdrop" id="deleteAccountModal" role="dialog" aria-modal="true" aria-labelledby="delAccTitle">
+    <div class="auth-card" style="max-width: 440px;">
+      <button type="button" class="modal-close-btn" data-modal-close aria-label="Закрыть">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px;">
+        <div style="width: 52px; height: 52px; border-radius: 14px; background: #fff1f2; border: 1px solid #fecdd3; color: #e11d48; display: inline-flex; align-items: center; justify-content: center;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8.5V13M12 16.5H12.01M10.3 3.9L2.9 17.2C2.2 18.5 3.1 20 4.6 20H19.4C20.9 20 21.8 18.5 21.1 17.2L13.7 3.9C13 2.6 11 2.6 10.3 3.9Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 id="delAccTitle" style="font-size: 20px; font-weight: 800; margin: 0; color: var(--text-primary);">Вы точно хотите удалить аккаунт?</h3>
+        <p style="font-size: 13.5px; line-height: 1.55; color: var(--text-secondary); margin: 0;">Это действие необратимо. После подтверждения:</p>
+        <ul style="text-align: left; width: 100%; margin: 0; padding: 12px 14px 12px 28px; border-radius: var(--radius-sm); background: #fff8f8; border: 1px solid #ffe4e6; font-size: 13px; line-height: 1.55; color: var(--text-secondary); display: grid; gap: 6px; list-style: disc;">
+          <li>Все ваши анкеты будут сняты с публикации и удалены.</li>
+          <li>Остаток баланса и история операций будут безвозвратно удалены.</li>
+          <li>Восстановить аккаунт и данные после удаления будет невозможно.</li>
+        </ul>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; margin-top: 6px;">
+          <button type="button" class="btn-outline" style="height: 44px; width: 100%;" data-modal-close>Нет, отмена</button>
+          <button type="button" class="btn-danger-outline" style="height: 44px; width: 100%; background: #e11d48; border-color: #e11d48; color: #fff;" data-modal-close data-lk-toggle data-toast="Аккаунт поставлен в очередь на удаление">Да, удалить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Mobile LK Slide-out Drawer -->
   <div class="lk-drawer-backdrop" id="lkMenuBackdrop"></div>
   <aside class="lk-drawer" id="lkMenuDrawer" aria-label="Меню личного кабинета">
