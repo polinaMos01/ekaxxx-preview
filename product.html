@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css?v=20261225-final">
-  <link rel="stylesheet" href="css/main.css?v=20261225-final">
+  <link rel="stylesheet" href="css/main.css?v=20261225-final3">
 </head>
 <body>
 
@@ -332,16 +332,20 @@
             <p class="contact-note">Сообщите девушке, что вы нашли анкету на сайте EKAXXX</p>
           </div>
 
-          <!-- Video Verification / Intro Card -->
-          <div class="profile-video-box" data-modal-open="videoModal" role="button" tabindex="0" aria-label="Открыть видео-визитку анкеты">
-            <img src="img/product/image-full-2.jpg" alt="Видео-визитка Эли" class="profile-video-box__thumb">
-            <span class="profile-video-box__play" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 3.5L12.5 8L5 12.5V3.5Z" fill="#fff"/></svg>
-            </span>
-            <div class="profile-video-box__info">
-              <h3>Видео-визитка анкеты · 0:24</h3>
-              <p>Оригинальное видео без фильтров и ретуши · Проверено модератором</p>
-            </div>
+          <!-- Profile Videos (2 clean video cards, Play button centered, no text) -->
+          <div class="profile-videos-grid">
+            <button type="button" class="profile-video-card" data-modal-open="videoModal" aria-label="Воспроизвести видео 1">
+              <img src="img/product/image-full-2.jpg" alt="Видео 1" class="profile-video-card__img">
+              <span class="profile-video-card__play" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M8 5.5L19 12L8 18.5V5.5Z" fill="currentColor"/></svg>
+              </span>
+            </button>
+            <button type="button" class="profile-video-card" data-modal-open="videoModal" aria-label="Воспроизвести видео 2">
+              <img src="img/catalog/item-1@2x.jpg" alt="Видео 2" class="profile-video-card__img">
+              <span class="profile-video-card__play" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M8 5.5L19 12L8 18.5V5.5Z" fill="currentColor"/></svg>
+              </span>
+            </button>
           </div>
 
           <div class="profile-divider"></div>
