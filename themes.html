@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=20261225-final6">
-  <link rel="stylesheet" href="css/main.css?v=20261225-final6">
+  <link rel="stylesheet" href="css/tokens.css?v=20261225-final7">
+  <link rel="stylesheet" href="css/main.css?v=20261225-final7">
   <style>
     body { background: #f3f4f6; }
     .th-wrap { max-width: 1360px; margin: 0 auto; padding: 24px 20px 48px; }
@@ -76,55 +76,100 @@
         name: 'Бордо и Рубин',
         desc: 'Статусный премиум-оттенок. Спокойный для глаз, дорого смотрится на светлом фоне.',
         grad: 'linear-gradient(135deg, #9f1239 0%, #e11d48 100%)',
+        gradHover: 'linear-gradient(135deg, #881337 0%, #be123c 100%)',
+        wash: 'radial-gradient(65% 130% at 24% 100%, rgba(190, 18, 60, 0.06) 0%, rgba(225, 29, 72, 0.03) 45%, rgba(255, 255, 255, 0) 100%)',
         accent: '#be123c',
-        soft: 'rgba(190, 18, 60, 0.08)',
-        border: 'rgba(190, 18, 60, 0.24)',
+        orchid: '#9f1239',
+        rose: '#e11d48',
+        soft: '#fff1f2',
+        border: '#fecdd3',
+        borderSubtle: '#f1f2f5',
+        borderDefault: '#e2e4ea',
+        borderStrong: '#cbd0dc',
         link: '#9f1239',
-        bgSubtle: '#f5f5f7',
+        bgSubtle: '#f6f6f8',
+        bgElevated: '#f1f2f5',
+        rgb: '190, 18, 60',
       },
       {
         id: 'emerald',
         name: 'Изумруд и Океан',
         desc: 'Свежая, вообще не приедающаяся палитра — максимальный комфорт при долгой работе.',
         grad: 'linear-gradient(135deg, #059669 0%, #0284c7 100%)',
+        gradHover: 'linear-gradient(135deg, #047857 0%, #0369a1 100%)',
+        wash: 'radial-gradient(65% 130% at 24% 100%, rgba(5, 150, 105, 0.06) 0%, rgba(2, 132, 199, 0.03) 45%, rgba(255, 255, 255, 0) 100%)',
         accent: '#047857',
-        soft: 'rgba(5, 150, 105, 0.09)',
-        border: 'rgba(5, 150, 105, 0.25)',
+        orchid: '#0284c7',
+        rose: '#0d9488',
+        soft: '#ecfdf5',
+        border: '#a7f3d0',
+        borderSubtle: '#edf2f2',
+        borderDefault: '#dce5e5',
+        borderStrong: '#c2d3d3',
         link: '#047857',
-        bgSubtle: '#f3f5f6',
+        bgSubtle: '#f4f7f7',
+        bgElevated: '#eaf1f1',
+        rgb: '5, 150, 105',
       },
       {
         id: 'sunset',
         name: 'Коралл и Персик',
         desc: 'Тёплый живой градиент без холодного сиреневого — энергично и современно.',
         grad: 'linear-gradient(135deg, #e11d48 0%, #f97316 100%)',
+        gradHover: 'linear-gradient(135deg, #be123c 0%, #ea580c 100%)',
+        wash: 'radial-gradient(65% 130% at 24% 100%, rgba(249, 115, 22, 0.06) 0%, rgba(225, 29, 72, 0.03) 45%, rgba(255, 255, 255, 0) 100%)',
         accent: '#ea580c',
-        soft: 'rgba(234, 88, 12, 0.09)',
-        border: 'rgba(234, 88, 12, 0.25)',
+        orchid: '#f97316',
+        rose: '#e11d48',
+        soft: '#fff7ed',
+        border: '#fed7aa',
+        borderSubtle: '#f4f1ee',
+        borderDefault: '#e8e2dc',
+        borderStrong: '#d5cbc2',
         link: '#c2410c',
-        bgSubtle: '#f6f5f4',
+        bgSubtle: '#f7f5f3',
+        bgElevated: '#f2ede9',
+        rgb: '234, 88, 12',
       },
       {
         id: 'sapphire',
         name: 'Сапфир и Голубой',
         desc: 'Чистый технологичный стиль — высокая читаемость и спокойный деловой контраст.',
         grad: 'linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%)',
+        gradHover: 'linear-gradient(135deg, #1e40af 0%, #0284c7 100%)',
+        wash: 'radial-gradient(65% 130% at 24% 100%, rgba(29, 78, 216, 0.06) 0%, rgba(14, 165, 233, 0.03) 45%, rgba(255, 255, 255, 0) 100%)',
         accent: '#1d4ed8',
-        soft: 'rgba(29, 78, 216, 0.08)',
-        border: 'rgba(29, 78, 216, 0.24)',
+        orchid: '#0ea5e9',
+        rose: '#0284c7',
+        soft: '#eff6ff',
+        border: '#bfdbfe',
+        borderSubtle: '#eef2f7',
+        borderDefault: '#dce4ef',
+        borderStrong: '#c2cfe0',
         link: '#1d4ed8',
-        bgSubtle: '#f3f5f8',
+        bgSubtle: '#f3f6fa',
+        bgElevated: '#eaf0f7',
+        rgb: '29, 78, 216',
       },
       {
         id: 'lavender',
         name: 'Текущая · Лаванда',
         desc: 'Исходная палитра EKAXXX (для прямого сравнения с новыми вариантами).',
-        grad: 'linear-gradient(135deg, #6889ff 0%, #a77bf3 52%, #ee6ba9 100%)',
+        grad: 'linear-gradient(100deg, #6e8bff 0%, #a77bf3 48%, #f06bb4 100%)',
+        gradHover: 'linear-gradient(100deg, #5b79f5 0%, #9665eb 48%, #e558a5 100%)',
+        wash: 'radial-gradient(65% 130% at 24% 100%, rgba(167, 123, 243, 0.08) 0%, rgba(110, 139, 255, 0.04) 45%, rgba(255, 255, 255, 0) 100%)',
         accent: '#7c5ce6',
-        soft: 'rgba(124, 92, 230, 0.10)',
-        border: 'rgba(124, 92, 230, 0.28)',
-        link: '#6c4ce0',
-        bgSubtle: '#f6f4fc',
+        orchid: '#a77bf3',
+        rose: '#eb5ca8',
+        soft: '#f5f1ff',
+        border: '#d9ccff',
+        borderSubtle: '#eeebf7',
+        borderDefault: '#ded8ee',
+        borderStrong: '#c6bddf',
+        link: '#7c5ce6',
+        bgSubtle: '#f7f6fc',
+        bgElevated: '#f0edfa',
+        rgb: '124, 92, 230',
       },
     ];
 
@@ -138,12 +183,45 @@
         const doc = frame.contentDocument;
         if (!doc) return;
         const root = doc.documentElement;
-        root.style.setProperty('--gradient-brand', active.grad);
-        root.style.setProperty('--accent-violet', active.accent);
-        root.style.setProperty('--accent-soft', active.soft);
-        root.style.setProperty('--accent-border', active.border);
-        root.style.setProperty('--accent-link', active.link);
-        root.style.setProperty('--bg-subtle', active.bgSubtle);
+        const vars = {
+          '--gradient-brand': active.grad,
+          '--gradient-brand-hover': active.gradHover,
+          '--gradient-header-wash': active.wash,
+          '--accent-violet': active.accent,
+          '--accent-orchid': active.orchid,
+          '--accent-rose': active.rose,
+          '--accent-link': active.link,
+          '--accent-stat': active.accent,
+          '--accent-soft': active.soft,
+          '--accent-border': active.border,
+          '--color-video-ink': active.accent,
+          '--bg-subtle': active.bgSubtle,
+          '--bg-elevated': active.bgElevated,
+          '--border-subtle': active.borderSubtle,
+          '--border-default': active.borderDefault,
+          '--border-strong': active.borderStrong,
+          '--shadow-brand': `0 6px 18px rgba(${active.rgb}, 0.24)`,
+          '--shadow-brand-glow': `0 12px 28px -4px rgba(${active.rgb}, 0.34)`,
+          '--shadow-card-hover': `0 16px 32px -10px rgba(${active.rgb}, 0.16), 0 4px 12px rgba(26, 24, 41, 0.05)`,
+        };
+        Object.entries(vars).forEach(([k, v]) => root.style.setProperty(k, v));
+
+        // Override any hardcoded purple SVG inline fills & map halos inside iframe
+        let ov = doc.getElementById('ekaxxxThemeOverride');
+        if (!ov) {
+          ov = doc.createElement('style');
+          ov.id = 'ekaxxxThemeOverride';
+          doc.head.appendChild(ov);
+        }
+        ov.textContent = `
+          svg [fill="#9b72f2"], svg [fill="#7c5ce6"], svg [fill="#a77bf3"], svg [fill="#a855f7"], svg [fill="#6e8bff"] { fill: ${active.accent} !important; }
+          svg [fill="#f06bb4"], svg [fill="#eb5ca8"] { fill: ${active.rose} !important; }
+          .ekaxxx-cluster__circle { box-shadow: 0 0 0 6px rgba(${active.rgb}, 0.22), 0 8px 20px rgba(24, 20, 42, 0.26) !important; }
+          .ekaxxx-map-avatar, .product-map-pin__ava { box-shadow: 0 0 0 4px rgba(${active.rgb}, 0.2), 0 8px 20px rgba(24, 20, 42, 0.26) !important; }
+          .ekaxxx-pin__dot { box-shadow: 0 0 0 5px rgba(${active.rgb}, 0.24), 0 6px 14px rgba(24, 20, 42, 0.28) !important; }
+          .ekaxxx-pin__bubble { box-shadow: 0 6px 16px rgba(${active.rgb}, 0.35) !important; }
+        `;
+
         // Auto-dismiss 18+ gate inside preview
         const gate = doc.getElementById('ageGateModal');
         if (gate) gate.classList.remove('is-open');

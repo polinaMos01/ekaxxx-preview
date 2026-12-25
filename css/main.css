@@ -3384,8 +3384,8 @@ select.lk-select {
 .lk-mob-bar svg [fill-opacity],
 .mob-tabbar svg [fill-opacity],
 .footer-action-link svg [fill-opacity] {
-  fill: #9b72f2;
-  fill-opacity: 0.26;
+  fill: var(--accent-violet);
+  fill-opacity: 0.24;
   transition: fill 0.18s ease, fill-opacity 0.18s ease;
 }
 
@@ -3396,20 +3396,20 @@ select.lk-select {
 }
 
 .topbar-chip--video svg [fill-opacity] {
-  fill: #a855f7;
-  fill-opacity: 0.28;
+  fill: var(--accent-violet);
+  fill-opacity: 0.26;
 }
 
 .topbar-chip--city svg [fill-opacity] {
-  fill: #6e8bff;
-  fill-opacity: 0.28;
+  fill: var(--accent-orchid);
+  fill-opacity: 0.26;
 }
 
 a[href="favorites.html"] svg [fill-opacity],
 [data-quick-filter="favorites"] svg [fill-opacity],
 .footer-action-link[href*="#catalog"] svg [fill-opacity] {
-  fill: #f06bb4;
-  fill-opacity: 0.28;
+  fill: var(--accent-rose);
+  fill-opacity: 0.26;
 }
 
 /* Keep icons on gradient buttons crisp white duotone */
@@ -3423,12 +3423,12 @@ a[href="favorites.html"] svg [fill-opacity],
 .lk-nav__item.is-active svg [fill-opacity],
 .mob-tabbar__item.is-active svg [fill-opacity],
 .header-icon-btn:hover svg [fill-opacity] {
-  fill: #7c5cff;
+  fill: var(--accent-violet);
   fill-opacity: 0.34;
 }
 
 .lk-nav__item--logout svg [fill-opacity] {
-  fill: #9b72f2;
+  fill: var(--accent-violet);
   fill-opacity: 0.22;
 }
 
