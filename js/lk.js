@@ -144,6 +144,7 @@
       row.style.marginTop = '8px';
       row.innerHTML = '<input type="date" class="form-input" value="2026-12-25"><input type="time" class="form-input" value="21:00">';
       timeList.appendChild(row);
+      if (window.__ekaxxxScanPickers) window.__ekaxxxScanPickers();
     });
   }
 

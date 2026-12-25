@@ -2977,16 +2977,6 @@ body.is-demo-mode .comm-mode-demo[data-demo-only] {
   box-shadow: 0 0 0 3px rgba(192, 38, 211, 0.12);
 }
 
-.pwd-toggle {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--text-muted);
-  display: inline-flex;
-  padding: 4px;
-}
-
 .auth-link {
   font-size: 14px;
   font-weight: 600;
@@ -4455,4 +4445,51 @@ select.lk-select {
 
 .pwd-toggle.is-shown {
   color: var(--accent-violet);
+}
+
+/* Prevent iOS Safari zoom on input focus */
+@media (max-width: 768px) {
+  .form-input,
+  .form-textarea {
+    font-size: 16px;
+  }
+}
+
+.footer-legal__btn {
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+
+.footer-legal__btn:hover {
+  color: #fff;
+}
+
+/* Ultra-narrow screens (320px–360px, e.g. iPhone SE) */
+@media (max-width: 360px) {
+  .cards-grid {
+    gap: 10px;
+  }
+  .profile-card__body {
+    padding: 10px 9px 11px;
+  }
+  .profile-card__name,
+  .profile-card__age {
+    font-size: 13.5px;
+  }
+  .profile-card__price {
+    font-size: 13px;
+  }
+  .profile-card__unit {
+    font-size: 10.5px;
+  }
+  .badge-pill {
+    font-size: 10px;
+    padding: 3px 6px;
+  }
 }
