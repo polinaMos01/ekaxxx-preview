@@ -223,10 +223,10 @@
         { name: 'Диана', age: 26, metro: 'ЖБИ', price: 4000, night: 19000, img: 'img/catalog/item-7.jpg', lat: 56.8280, lng: 60.6845, verified: true, video: false }
       ];
 
-      const map = L.map('ekaxxxFullMap', { zoomControl: true }).setView([56.8365, 60.6020], 12);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 18,
-        attribution: '&copy; OpenStreetMap'
+      const map = L.map('ekaxxxFullMap', { zoomControl: true, attributionControl: false }).setView([56.8365, 60.6020], 12);
+      L.tileLayer('https://tile{s}.maps.2gis.com/tiles?x={x}&y={y}&z={z}&v=1', {
+        subdomains: '0123',
+        maxZoom: 18
       }).addTo(map);
 
       let clusterGroup = null;

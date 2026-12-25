@@ -460,10 +460,10 @@
       const addrInp = document.getElementById('lkMapAddress');
       const searchBtn = document.getElementById('lkMapSearchBtn');
 
-      const map = L.map(el, { zoomControl: true }).setView([56.838011, 60.597465], 14);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 18,
-        attribution: '&copy; OpenStreetMap'
+      const map = L.map(el, { zoomControl: true, attributionControl: false }).setView([56.838011, 60.597465], 14);
+      L.tileLayer('https://tile{s}.maps.2gis.com/tiles?x={x}&y={y}&z={z}&v=1', {
+        subdomains: '0123',
+        maxZoom: 18
       }).addTo(map);
 
       const pinIcon = L.divIcon({

@@ -1135,7 +1135,7 @@
       attributionControl: false,
       scrollWheelZoom: false
     });
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18 }).addTo(map);
+    L.tileLayer('https://tile{s}.maps.2gis.com/tiles?x={x}&y={y}&z={z}&v=1', { subdomains: '0123', maxZoom: 18 }).addTo(map);
     const pinIcon = L.divIcon({
       className: 'product-map-pin',
       html: '<div class="product-map-pin__wrap"><div class="product-map-pin__ava"><img src="img/catalog/item-1.jpg" alt="Прекрасная Эля"><span class="product-map-pin__check"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.8 8.8L9.8 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><span class="product-map-pin__label">Я здесь!</span></div>',
