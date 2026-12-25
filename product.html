@@ -7,8 +7,40 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=20261225-final6">
-  <link rel="stylesheet" href="css/main.css?v=20261225-final6">
+  <link rel="stylesheet" href="css/tokens.css?v=20261225-final7">
+  <link rel="stylesheet" href="css/main.css?v=20261225-final7">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    .product-live-map { width: 100%; height: 100%; z-index: 1; }
+    .product-map-pin { background: transparent; border: none; }
+    .product-map-pin__wrap { display: flex; flex-direction: column; align-items: center; }
+    .product-map-pin__ava {
+      position: relative; width: 54px; height: 54px; border-radius: 50%; padding: 2.5px;
+      background: var(--gradient-brand);
+      box-shadow: 0 0 0 4px rgba(124, 92, 230, 0.2), 0 8px 20px rgba(24, 20, 42, 0.28);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .product-map-pin__ava img {
+      width: 49px !important; height: 49px !important; max-width: none !important;
+      object-fit: cover; object-position: center top; border-radius: 50%;
+      border: 2px solid #fff; display: block;
+    }
+    .product-map-pin__check {
+      position: absolute; right: -2px; bottom: -2px;
+      width: 19px; height: 19px; border-radius: 50%;
+      background: #fff; color: var(--accent-violet); border: 1.5px solid var(--accent-violet);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .product-map-pin__label {
+      margin-top: 5px; padding: 3px 10px; border-radius: 999px;
+      background: var(--gradient-brand); color: #fff;
+      font-family: var(--font-sans); font-size: 11px; font-weight: 700;
+      white-space: nowrap; box-shadow: 0 4px 12px rgba(24, 20, 42, 0.22);
+    }
+    .location-map-card__visual--rich { height: 270px; }
+    .location-map-expand { z-index: 450; }
+    .location-map-zoom { z-index: 450; }
+  </style>
 </head>
 <body>
 
@@ -590,31 +622,20 @@
             <p class="tariffs-footnote">Есть экспресс 30 мин — 3 000 ₽ · Такси на выезд оплачивается отдельно</p>
           </div>
 
-          <!-- District Map Preview (with Avatar Pin, Zoom +/- and Expand) -->
+          <!-- District Live Interactive Map (Avatar Pin + "Я здесь!", Real Zoom +/- and Full Map Link) -->
           <div class="location-map-card" data-map-card>
             <div class="location-map-card__head">
               <h3 class="location-map-card__title">Локация на карте</h3>
               <span class="location-map-card__metro">м. Площадь 1905 года · Центр</span>
             </div>
             <div class="location-map-card__visual location-map-card__visual--rich">
-              <div class="location-map-card__stage" data-map-stage>
-                <picture>
-                  <source srcset="img/map-screen.webp" type="image/webp">
-                  <img src="img/map-screen.jpg" alt="Карта района Площадь 1905 года, Екатеринбург">
-                </picture>
-              </div>
-              <div class="location-map-avatar" title="Прекрасная Эля — м. Площадь 1905 года">
-                <img src="img/catalog/item-1.jpg" alt="Прекрасная Эля">
-                <span class="location-map-avatar__check" aria-hidden="true">
-                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.8 8.8L9.8 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-              </div>
-              <button type="button" class="location-map-expand" data-lightbox-src="img/map-screen.jpg" aria-label="Развернуть карту">
+              <div id="productLiveMap" class="product-live-map" aria-label="Интерактивная карта района м. Площадь 1905 года, Екатеринбург"></div>
+              <a href="map.html" class="location-map-expand" title="Открыть общую карту анкет" aria-label="Открыть общую карту анкет">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 3H21V9M9 21H3V15M21 3L14 10M3 21L10 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </button>
+              </a>
               <div class="location-map-zoom">
-                <button type="button" class="location-map-zoom__btn" data-map-zoom="in" aria-label="Приблизить карту">+</button>
-                <button type="button" class="location-map-zoom__btn" data-map-zoom="out" aria-label="Отдалить карту">−</button>
+                <button type="button" class="location-map-zoom__btn" id="productMapZoomIn" aria-label="Приблизить карту">+</button>
+                <button type="button" class="location-map-zoom__btn" id="productMapZoomOut" aria-label="Отдалить карту">−</button>
               </div>
             </div>
             <div class="location-map-card__foot">
@@ -1100,6 +1121,33 @@
     </div>
   </div>
 
-  <script src="js/app.js?v=20261225-final6"></script>
+  <script src="js/app.js?v=20261225-final7"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+  (function () {
+    const mapEl = document.getElementById('productLiveMap');
+    if (!mapEl || typeof L === 'undefined') return;
+    const coords = [56.838011, 60.597465];
+    const map = L.map('productLiveMap', {
+      center: coords,
+      zoom: 14,
+      zoomControl: false,
+      attributionControl: false,
+      scrollWheelZoom: false
+    });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18 }).addTo(map);
+    const pinIcon = L.divIcon({
+      className: 'product-map-pin',
+      html: '<div class="product-map-pin__wrap"><div class="product-map-pin__ava"><img src="img/catalog/item-1.jpg" alt="Прекрасная Эля"><span class="product-map-pin__check"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.8 8.8L9.8 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><span class="product-map-pin__label">Я здесь!</span></div>',
+      iconSize: [74, 82],
+      iconAnchor: [37, 41]
+    });
+    L.marker(coords, { icon: pinIcon }).addTo(map);
+    const zin = document.getElementById('productMapZoomIn');
+    const zout = document.getElementById('productMapZoomOut');
+    if (zin) zin.addEventListener('click', () => map.zoomIn());
+    if (zout) zout.addEventListener('click', () => map.zoomOut());
+  })();
+  </script>
 </body>
 </html>
