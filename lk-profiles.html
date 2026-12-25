@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css?v=20261224-3">
   <link rel="stylesheet" href="css/main.css?v=20261224-14">
-  <link rel="stylesheet" href="css/lk.css?v=20261224-12">
+  <link rel="stylesheet" href="css/lk.css?v=20261225-1">
 </head>
 <body class="lk-body">
 
@@ -242,16 +242,18 @@
       </div>
 
       <div class="lk-top-schedule">
-        <div class="lk-top-schedule__row">
+        <div class="lk-top-schedule__status">
           <strong>ТОП: до 24.12.2026 18:20 · Сейчас анкета находится в ТОП</strong>
         </div>
-        <div class="lk-top-schedule__row" data-sched-row>
-          <span>Запланировано: <strong>25.12.2026 17:00</strong> — Анкета будет поднята в ТОП</span>
-          <button type="button" class="lk-tool-btn lk-tool-btn--danger" data-lk-remove="[data-sched-row]">Убрать</button>
-        </div>
-        <div class="lk-top-schedule__row" data-sched-row>
-          <span>Ежедневно в <strong>20:00</strong> — Анкета будет подниматься в ТОП каждый день</span>
-          <button type="button" class="lk-tool-btn lk-tool-btn--danger" data-lk-remove="[data-sched-row]">Убрать</button>
+        <div class="lk-top-schedule__grid">
+          <div class="lk-top-schedule__card" data-sched-row>
+            <div class="lk-top-schedule__text">Запланировано: <strong>25.12.2026 17:00</strong> — Анкета будет поднята в ТОП</div>
+            <button type="button" class="lk-tool-btn lk-tool-btn--danger lk-top-schedule__btn" data-lk-remove="[data-sched-row]">Убрать</button>
+          </div>
+          <div class="lk-top-schedule__card" data-sched-row>
+            <div class="lk-top-schedule__text">Ежедневно в <strong>20:00</strong> — Анкета будет подниматься в ТОП каждый день</div>
+            <button type="button" class="lk-tool-btn lk-tool-btn--danger lk-top-schedule__btn" data-lk-remove="[data-sched-row]">Убрать</button>
+          </div>
         </div>
       </div>
     </div>
