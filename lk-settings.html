@@ -94,7 +94,7 @@
           <input type="file" id="lkAvatarInput" accept="image/*" hidden>
           <span>Загрузить аватар</span>
         </label>
-        <button type="button" class="btn-danger-outline" style="height: 40px; padding: 0 18px; font-size: 14px;" id="lkAvatarRemove" data-lk-toggle data-toast="Аватар удалён">Удалить аватар</button>
+        <button type="button" class="btn-danger-outline" style="height: 40px; padding: 0 18px; font-size: 14px;" data-modal-open="deleteAvatarModal">Удалить аватар</button>
       </div>
     </div>
   </section>
@@ -165,6 +165,24 @@
   
 
   
+  <!-- Delete Avatar Confirmation Modal -->
+  <div class="modal-backdrop" id="deleteAvatarModal" role="dialog" aria-modal="true" aria-labelledby="delAvatarTitle">
+    <div class="auth-card confirm-modal">
+      <button type="button" class="modal-close-btn" data-modal-close aria-label="Закрыть">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <div class="confirm-modal__icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7H20M9.5 7V5.2C9.5 4.5 10 4 10.7 4H13.3C14 4 14.5 4.5 14.5 5.2V7M6.5 7L7.3 18.6C7.4 19.7 8.3 20.5 9.4 20.5H14.6C15.7 20.5 16.6 19.7 16.7 18.6L17.5 7" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.2 11.2V16.2M13.8 11.2V16.2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+      </div>
+      <h3 id="delAvatarTitle" class="confirm-modal__title">Удалить аватар?</h3>
+      <p class="confirm-modal__text">Фотография профиля будет удалена и заменена на инициалы аккаунта.</p>
+      <div class="confirm-modal__actions">
+        <button type="button" class="btn-outline confirm-modal__btn" data-modal-close>Нет, оставить</button>
+        <button type="button" class="confirm-modal__btn confirm-modal__btn--danger" id="lkAvatarRemove" data-modal-close data-lk-toggle data-toast="Аватар удалён">Да, удалить</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Delete Account Confirmation Modal -->
   <div class="modal-backdrop" id="deleteAccountModal" role="dialog" aria-modal="true" aria-labelledby="delAccTitle">
     <div class="auth-card confirm-modal">
