@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css?v=20261224-3">
   <link rel="stylesheet" href="css/main.css?v=20261224-14">
-  <link rel="stylesheet" href="css/lk.css?v=20261225-1">
+  <link rel="stylesheet" href="css/lk.css?v=20261225-2">
 </head>
 <body class="lk-body">
 
@@ -243,15 +243,29 @@
 
       <div class="lk-top-schedule">
         <div class="lk-top-schedule__status">
-          <strong>Анкета в ТОП до 26.12.2026 18:20</strong>
+          <span class="lk-sched-badge lk-sched-badge--top">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2L14.7 8.7L20.8 9.6L16.4 13.9L17.4 20L12 17.1L6.6 20L7.6 13.9L3.2 9.6L9.3 8.7L12 3.2Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            <span>В ТОП</span>
+          </span>
+          <span class="lk-top-schedule__until">активно до <strong class="lk-sched-date">26.12.2026 · 18:20</strong></span>
         </div>
         <div class="lk-top-schedule__grid">
           <div class="lk-top-schedule__card" data-sched-row>
-            <div class="lk-top-schedule__text">Запланировано: <strong>25.12.2026 17:00</strong> — Анкета будет поднята в ТОП</div>
+            <span class="lk-sched-badge lk-sched-badge--plan">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.5V12L15 14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Запланировано</span>
+            </span>
+            <div class="lk-sched-date">25.12.2026 в 17:00</div>
+            <div class="lk-top-schedule__text">Разовое поднятие в ТОП</div>
             <button type="button" class="lk-tool-btn lk-tool-btn--danger lk-top-schedule__btn" data-lk-remove="[data-sched-row]">Убрать</button>
           </div>
           <div class="lk-top-schedule__card" data-sched-row>
-            <div class="lk-top-schedule__text">Ежедневно в <strong>20:00</strong> — Анкета будет подниматься в ТОП каждый день</div>
+            <span class="lk-sched-badge lk-sched-badge--repeat">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 2.8L20.5 6.2L17 9.6M4 11V9.5C4 7.7 5.5 6.2 7.3 6.2H20.5M7 21.2L3.5 17.8L7 14.4M20 13V14.5C20 16.3 18.5 17.8 16.7 17.8H3.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Автоподнятие</span>
+            </span>
+            <div class="lk-sched-date">Ежедневно в 20:00</div>
+            <div class="lk-top-schedule__text">Повторяется каждый день</div>
             <button type="button" class="lk-tool-btn lk-tool-btn--danger lk-top-schedule__btn" data-lk-remove="[data-sched-row]">Убрать</button>
           </div>
         </div>
