@@ -218,38 +218,35 @@
     }
   });
 
-  /* Form validation demo (Login / Register / Forgot / Review / Report) */
+  /* Form validation demo (Login / Register / Forgot / Review / Report / All LK Forms) */
   document.addEventListener('submit', (e) => {
     const form = e.target.closest('[data-demo-form]');
     if (!form) return;
     e.preventDefault();
     const status = qs('.form-status', form);
+    if (status) {
+      status.className = 'form-status';
+      status.textContent = '';
+    }
     const captchaBox = qs('[data-captcha]', form);
     if (captchaBox) {
       const expected = qs('[data-captcha-code]', captchaBox).textContent.trim().toUpperCase();
       const actual = (qs('[data-captcha-input]', captchaBox).value || '').trim().toUpperCase();
       if (actual !== expected) {
-        if (status) {
-          status.className = 'form-status is-error';
-          status.textContent = 'Неверный код с картинки. Проверьте символы капчи.';
-        }
+        showToast('Неверный код с картинки. Проверьте символы капчи.');
         return;
       }
     }
     const pwd1 = qs('input[name="password1"], input[name="password"]', form);
     const pwd2 = qs('input[name="password2"], input[name="password_confirm"]', form);
     if (pwd1 && pwd2 && pwd1.value !== pwd2.value) {
-      if (status) {
-        status.className = 'form-status is-error';
-        status.textContent = 'Пароли не совпадают.';
-      }
+      showToast('Пароли не совпадают.');
       return;
     }
-    if (status) {
-      status.className = 'form-status is-success';
-      status.textContent = form.getAttribute('data-success-msg') || 'Готово! Данные отправлены.';
-    }
-    showToast('Форма проверена');
+    const msg = form.getAttribute('data-success-msg') || 'Готово! Данные сохранены.';
+    const modal = form.closest('.modal-backdrop');
+    if (modal) closeModal(modal);
+    showToast(msg);
   });
 
   /* 4. Slide-out Drawers (Mobile Filter Drawer + Menu Drawer) */
