@@ -176,6 +176,10 @@
 
       <div class="ekaxxx-map-shell">
         <div id="ekaxxxFullMap" aria-label="Интерактивная карта анкет Екатеринбурга"></div>
+        <div class="location-map-zoom" style="z-index: 45; top: 14px; right: 14px; bottom: auto;">
+          <button type="button" class="location-map-zoom__btn" id="fullMapZoomIn" aria-label="Приблизить карту">+</button>
+          <button type="button" class="location-map-zoom__btn" id="fullMapZoomOut" aria-label="Отдалить карту">−</button>
+        </div>
       </div>
     </div>
   </main>
@@ -223,11 +227,15 @@
         { name: 'Диана', age: 26, metro: 'ЖБИ', price: 4000, night: 19000, img: 'img/catalog/item-7.jpg', lat: 56.8280, lng: 60.6845, verified: true, video: false }
       ];
 
-      const map = L.map('ekaxxxFullMap', { zoomControl: true, attributionControl: false }).setView([56.8365, 60.6020], 12);
+      const map = L.map('ekaxxxFullMap', { zoomControl: false, attributionControl: false }).setView([56.8365, 60.6020], 12);
       L.tileLayer('https://tile{s}.maps.2gis.com/tiles?x={x}&y={y}&z={z}&v=1', {
         subdomains: '0123',
         maxZoom: 18
       }).addTo(map);
+      const zin = document.getElementById('fullMapZoomIn');
+      const zout = document.getElementById('fullMapZoomOut');
+      if (zin) zin.addEventListener('click', () => map.zoomIn());
+      if (zout) zout.addEventListener('click', () => map.zoomOut());
 
       let clusterGroup = null;
       const countEl = document.getElementById('mapProfilesCount');

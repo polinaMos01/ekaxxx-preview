@@ -375,7 +375,13 @@
     </div>
     <input type="hidden" name="lat" id="lkMapLat" value="56.838011">
     <input type="hidden" name="lng" id="lkMapLng" value="60.597465">
-    <div id="lkAddMap" class="lk-interactive-map" aria-label="Интерактивная карта Екатеринбурга"></div>
+    <div style="position: relative;">
+      <div id="lkAddMap" class="lk-interactive-map" aria-label="Интерактивная карта Екатеринбурга"></div>
+      <div class="location-map-zoom" style="z-index: 45;">
+        <button type="button" class="location-map-zoom__btn" id="lkMapZoomIn" aria-label="Приблизить карту">+</button>
+        <button type="button" class="location-map-zoom__btn" id="lkMapZoomOut" aria-label="Отдалить карту">−</button>
+      </div>
+    </div>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--text-muted);">
       <span>Выбранные координаты: <strong id="lkMapCoords" style="color:var(--text-primary);">56.8380, 60.5975</strong></span>
       <span>Точный адрес гостям не показывается</span>
@@ -460,11 +466,15 @@
       const addrInp = document.getElementById('lkMapAddress');
       const searchBtn = document.getElementById('lkMapSearchBtn');
 
-      const map = L.map(el, { zoomControl: true, attributionControl: false }).setView([56.838011, 60.597465], 14);
+      const map = L.map(el, { zoomControl: false, attributionControl: false }).setView([56.838011, 60.597465], 14);
       L.tileLayer('https://tile{s}.maps.2gis.com/tiles?x={x}&y={y}&z={z}&v=1', {
         subdomains: '0123',
         maxZoom: 18
       }).addTo(map);
+      const zin = document.getElementById('lkMapZoomIn');
+      const zout = document.getElementById('lkMapZoomOut');
+      if (zin) zin.addEventListener('click', () => map.zoomIn());
+      if (zout) zout.addEventListener('click', () => map.zoomOut());
 
       const pinIcon = L.divIcon({
         className: 'ekaxxx-pin-wrap',
