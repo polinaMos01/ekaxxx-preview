@@ -3401,6 +3401,7 @@ select.lk-select {
   fill-opacity: 0.28;
 }
 
+a[href="favorites.html"] svg [fill-opacity],
 [data-quick-filter="favorites"] svg [fill-opacity],
 .footer-action-link[href*="#catalog"] svg [fill-opacity] {
   fill: #f06bb4;
