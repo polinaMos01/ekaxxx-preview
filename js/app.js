@@ -1493,6 +1493,21 @@
     });
   })();
 
+  /* =========================================================================
+     14. INTERACTIVE MAP CARD ZOOM (+/-)
+     ========================================================================= */
+  qsa('[data-map-card]').forEach((card) => {
+    const stage = qs('[data-map-stage]', card);
+    if (!stage) return;
+    let scale = 1;
+    qsa('[data-map-zoom]', card).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        scale = btn.dataset.mapZoom === 'in' ? Math.min(1.8, +(scale + 0.2).toFixed(2)) : Math.max(1, +(scale - 0.2).toFixed(2));
+        stage.style.transform = `scale(${scale})`;
+      });
+    });
+  });
+
   syncFavUI();
   initCaptchas();
   qsa('.auth-card').forEach((card) => positionAuthIndicator(card, true));

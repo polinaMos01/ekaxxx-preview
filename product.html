@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css?v=20261225-final">
-  <link rel="stylesheet" href="css/main.css?v=20261225-final3">
+  <link rel="stylesheet" href="css/main.css?v=20261225-final4">
 </head>
 <body>
 
@@ -589,14 +589,32 @@
             <p class="tariffs-footnote">Есть экспресс 30 мин — 3 000 ₽ · Такси на выезд оплачивается отдельно</p>
           </div>
 
-          <!-- District Map Preview -->
-          <div class="location-map-card">
-            <div class="location-map-card__visual">
-              <picture>
-                <source srcset="img/map-screen.webp" type="image/webp">
-                <img src="img/map-screen.jpg" alt="Карта района Площадь 1905 года, Екатеринбург">
-              </picture>
-              <span class="location-map-card__pin">м. Площадь 1905 года · Центр</span>
+          <!-- District Map Preview (with Avatar Pin, Zoom +/- and Expand) -->
+          <div class="location-map-card" data-map-card>
+            <div class="location-map-card__head">
+              <h3 class="location-map-card__title">Локация на карте</h3>
+              <span class="location-map-card__metro">м. Площадь 1905 года · Центр</span>
+            </div>
+            <div class="location-map-card__visual location-map-card__visual--rich">
+              <div class="location-map-card__stage" data-map-stage>
+                <picture>
+                  <source srcset="img/map-screen.webp" type="image/webp">
+                  <img src="img/map-screen.jpg" alt="Карта района Площадь 1905 года, Екатеринбург">
+                </picture>
+              </div>
+              <div class="location-map-avatar" title="Прекрасная Эля — м. Площадь 1905 года">
+                <img src="img/catalog/item-1.jpg" alt="Прекрасная Эля">
+                <span class="location-map-avatar__check" aria-hidden="true">
+                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.8 8.8L9.8 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </div>
+              <button type="button" class="location-map-expand" data-lightbox-src="img/map-screen.jpg" aria-label="Развернуть карту">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 3H21V9M9 21H3V15M21 3L14 10M3 21L10 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="location-map-zoom">
+                <button type="button" class="location-map-zoom__btn" data-map-zoom="in" aria-label="Приблизить карту">+</button>
+                <button type="button" class="location-map-zoom__btn" data-map-zoom="out" aria-label="Отдалить карту">−</button>
+              </div>
             </div>
             <div class="location-map-card__foot">
               <span>Екатеринбург, Ленинский район (ориентир — пр. Ленина)</span>
@@ -1077,6 +1095,6 @@
     </div>
   </div>
 
-  <script src="js/app.js?v=20261225-final2"></script>
+  <script src="js/app.js?v=20261225-final4"></script>
 </body>
 </html>
