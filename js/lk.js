@@ -190,6 +190,27 @@
     });
   });
 
+  /* 9. Payment quick amount presets (500 / 1000 / 2500 / 5000) */
+  qsa('[data-amount-presets]').forEach((group) => {
+    const form = group.closest('form');
+    const inp = form && qs('[data-amount-input]', form);
+    if (!inp) return;
+    const btns = qsa('[data-amount-val]', group);
+    function syncPresets() {
+      const val = String(inp.value || '').trim();
+      btns.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-amount-val') === val));
+    }
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        inp.value = btn.getAttribute('data-amount-val');
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+        syncPresets();
+      });
+    });
+    inp.addEventListener('input', syncPresets);
+    syncPresets();
+  });
+
   qsa('[data-bl-comment-form]').forEach((form) => {
     form.addEventListener('submit', (e) => {
       e.preventDefault();

@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css?v=20261224-3">
   <link rel="stylesheet" href="css/main.css?v=20261224-14">
-  <link rel="stylesheet" href="css/lk.css?v=20261224-12">
+  <link rel="stylesheet" href="css/lk.css?v=20261225-4">
 </head>
 <body class="lk-body">
 
@@ -93,7 +93,16 @@
     <p class="lk-pay-card__text">Оплата по СБП проходит как покупка, а не перевод. При оплате этим методом начисляется <strong>бонус +5%</strong>.</p>
     <p class="lk-pay-card__text">В редких случаях зачисление занимает до 1 часа. Если банк блокирует оплату, используйте Озон Банк, Т-Банк или МТС Банк.</p>
     <form class="lk-pay-card__foot" data-demo-form data-success-msg="Переход на страницу оплаты Freekassa...">
-      <input type="number" class="form-input" placeholder="Введите сумму (₽)" min="100" value="1500" required>
+      <div class="lk-amount-field">
+        <input type="number" class="form-input lk-amount-field__input" placeholder="Введите сумму" min="100" value="1000" required data-amount-input>
+        <span class="lk-amount-field__rub" aria-hidden="true">₽</span>
+      </div>
+      <div class="lk-amount-presets" data-amount-presets>
+        <button type="button" class="lk-amount-preset" data-amount-val="500">500</button>
+        <button type="button" class="lk-amount-preset is-active" data-amount-val="1000">1 000</button>
+        <button type="button" class="lk-amount-preset" data-amount-val="2500">2 500</button>
+        <button type="button" class="lk-amount-preset" data-amount-val="5000">5 000</button>
+      </div>
       <div class="form-status"></div>
       <button type="submit" class="btn-gradient" style="height: 44px; width: 100%;">Оплатить</button>
     </form>
@@ -196,6 +205,6 @@
   </aside>
 
   <script src="js/app.js?v=20261224-14"></script>
-  <script src="js/lk.js?v=20261224-6"></script>
+  <script src="js/lk.js?v=20261225-4"></script>
 </body>
 </html>

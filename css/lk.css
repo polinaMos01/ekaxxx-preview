@@ -1944,3 +1944,66 @@ body.lk-body {
 .lk-bl-toggle[aria-expanded="true"] .lk-bl-toggle__chev {
   transform: rotate(180deg);
 }
+
+.lk-top-schedule__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 2px;
+}
+
+.lk-amount-field {
+  position: relative;
+  width: 100%;
+}
+
+.lk-amount-field__input {
+  padding-right: 38px !important;
+}
+
+.lk-amount-field__rub {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--accent-violet);
+  pointer-events: none;
+  user-select: none;
+}
+
+.lk-amount-presets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+}
+
+.lk-amount-preset {
+  height: 32px;
+  padding: 0 6px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-default);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.lk-amount-preset:hover {
+  border-color: var(--accent-border);
+  color: var(--accent-violet);
+  background: var(--accent-soft);
+}
+
+.lk-amount-preset.is-active {
+  border-color: transparent;
+  background: var(--gradient-brand);
+  color: #fff;
+}
