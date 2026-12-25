@@ -2345,6 +2345,10 @@ body.is-demo-mode .comm-mode-demo[data-demo-only] {
   grid-template-columns: repeat(3, 1fr);
 }
 
+.mob-tabbar--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
 .mob-tabbar__item {
   display: flex;
   flex-direction: column;

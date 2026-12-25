@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=20261225-final5">
-  <link rel="stylesheet" href="css/main.css?v=20261225-final5">
+  <link rel="stylesheet" href="css/tokens.css?v=20261225-final6">
+  <link rel="stylesheet" href="css/main.css?v=20261225-final6">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
   <style>
@@ -59,10 +59,13 @@
       background: var(--gradient-brand);
       box-shadow: 0 0 0 4px rgba(124, 92, 230, 0.18), 0 8px 20px rgba(24, 20, 42, 0.26);
       transition: transform 0.18s ease;
+      display: flex; align-items: center; justify-content: center;
+      overflow: visible;
     }
     .ekaxxx-map-avatar:hover { transform: scale(1.1); }
     .ekaxxx-map-avatar img {
-      width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+      width: 47px !important; height: 47px !important; max-width: none !important;
+      object-fit: cover; object-position: center top; border-radius: 50%;
       border: 2px solid #fff; display: block;
     }
     .ekaxxx-map-avatar__v {
@@ -285,6 +288,6 @@
       renderMarkers('all');
     })();
   </script>
-  <script src="js/app.js?v=20261225-final5"></script>
+  <script src="js/app.js?v=20261225-final6"></script>
 </body>
 </html>
