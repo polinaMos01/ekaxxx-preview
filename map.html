@@ -228,8 +228,9 @@
       ];
 
       const map = L.map('ekaxxxFullMap', { zoomControl: false, attributionControl: false }).setView([56.8365, 60.6020], 12);
-      L.tileLayer('https://tile{s}.maps.2gis.com/tiles?x={x}&y={y}&z={z}&v=1', {
+      L.tileLayer('https://tile{s}.maps.2gis.com/tiles?x={x}&y={y}&z={z}&v=1&ts=online_hd', {
         subdomains: '0123',
+        tileSize: 256,
         maxZoom: 18
       }).addTo(map);
       const zin = document.getElementById('fullMapZoomIn');
